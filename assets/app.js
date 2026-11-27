@@ -90,6 +90,7 @@
   // lista de conferencia
   $('.okc').forEach(function (box) {
     var cks = $('input', box), done = box.querySelector('.okd'), tag = box.querySelector('.okn');
+    if (!tag || !cks.length) return;
     function st() { var n = cks.filter(function (x) { return x.checked; }).length; tag.textContent = n + ' de ' + cks.length + ' conferidos'; tag.classList.toggle('all', n === cks.length); done.hidden = n < cks.length; }
     cks.forEach(function (c) { c.addEventListener('change', st); }); st();
   });

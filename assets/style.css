@@ -756,3 +756,48 @@ ol.tl.big li, .er, .rcard { scroll-margin-top: 80px; }
 }
 
 .sg span.nb { font-size: inherit; letter-spacing: 0; text-transform: none; color: inherit; margin: 0; font-weight: inherit; }
+
+/* ===== tela de skills ===== */
+.more { grid-template-columns: repeat(2, 1fr); }
+.xlink { display: inline-flex; align-items: center; gap: 1.4mm; margin-top: 2.5mm; font-weight: 600; color: #9A4528; text-decoration: none; }
+.xlink svg.ci { width: 4mm; height: 4mm; }
+.xlink:hover { text-decoration: underline; }
+.skhero { position: relative; background: #141413; color: #FAF9F5; border-radius: 5mm; padding: 9mm 10mm; overflow: hidden; }
+.skhero .tag { font-size: 8pt; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #D97757; }
+.skhero h1 { font-family: 'Source Serif 4',Georgia,serif; font-weight: 600; font-size: 22pt; line-height: 1.12; margin: 2mm 0 3mm; max-width: 120mm; }
+.skhero p { color: #D8D6CC; font-size: 10.5pt; margin: 0; max-width: 115mm; }
+.skhero > svg.clawd { position: absolute; right: 10mm; bottom: 8mm; width: 22mm; }
+.skvs { display: grid; grid-template-columns: 1fr auto 1fr; gap: 4mm; align-items: center; }
+.skv { background: #F0EEE6; border: .4mm dashed #B0AEA5; border-radius: 3.5mm; padding: 4mm; }
+.skv.good { background: #E4EADB; border: .4mm solid #788C5D; }
+.skv .pl { color: #6B6A64; }
+.skv .mono { font-family: 'JetBrains Mono',Consolas,monospace; font-size: 8.6pt; margin: 1.5mm 0 2mm; }
+.skv span { font-weight: 600; font-size: 9pt; }
+.skwhen { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+.skw { border-radius: 3.5mm; padding: 4mm 4.5mm; }
+.skw b { display: flex; align-items: center; gap: 1.6mm; font-size: 10.5pt; margin-bottom: 2mm; }
+.skw b svg.ci { width: 5mm; height: 5mm; }
+.skw.yes { background: #E4EADB; } .skw.yes svg.ci { color: #15803D; } .skw.yes ul.plain li::before { background: #788C5D; }
+.skw.no { background: #FBEDE7; } .skw.no svg.ci { color: #9A4528; }
+.skgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; }
+.skc { background: #fff; border: .4mm solid #D9D6CB; border-radius: 3.5mm; padding: 4mm; display: flex; flex-direction: column; gap: 1.5mm; font-size: 8.6pt; color: #3D3D3A; }
+.skc b { color: #141413; font-size: 10pt; margin-top: 1mm; }
+.skex { margin: auto 0 0; padding-top: 2mm; border-top: .3mm solid #E8E6DC; font-size: 8.2pt; color: #141413; }
+.skex i { display: block; font-style: normal; font-size: 7pt; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #9A4528; }
+.skfile { border-radius: 3.5mm; overflow: hidden; border: .4mm solid #141413; }
+.skfile .wbar { background: #262624; border-bottom-color: #3A3936; } .skfile .wbar i { background: #5A5853; } .skfile .wbar .url { background: #141413; color: #D8D6CC; }
+.skcode { background: #141413; color: #FAF9F5; font-family: 'JetBrains Mono',Consolas,monospace; font-size: 8.6pt; line-height: 1.75; padding: 3.5mm 4mm; }
+.skl { display: flex; gap: 3mm; } .skl.sp { height: 1.2em; }
+.skn { color: #6B6A64; width: 4mm; text-align: right; flex: none; }
+.k1, .k2, .k3 { border-radius: 1mm; padding: 0 1.2mm; color: #fff; }
+.k1 { background: #2563EB; } .k2 { background: #C2410C; } .k3 { background: #15803D; }
+.skkey { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin-top: 3.5mm; font-size: 8.4pt; color: #3D3D3A; }
+.skkey i { display: block; height: 1.4mm; border-radius: 1mm; margin-bottom: 2mm; }
+.skkey b { display: block; color: #141413; font-size: 9.6pt; margin-bottom: .6mm; }
+@media (hover: hover) { .skc, .xlink svg { transition: transform .22s cubic-bezier(.2,.7,.3,1), border-color .18s ease; } .skc:hover .bd { transform: scale(1.1) rotate(-6deg); } .xlink:hover svg { transform: translateX(3px); } }
+@media (max-width: 820px) {
+  .skhero { padding: 6mm 5mm; } .skhero h1 { font-size: 18pt; } .skhero > svg.clawd { width: 14mm; right: 5mm; top: 5mm; bottom: auto; } .skhero h1, .skhero p { max-width: 78%; }
+  .skvs, .skwhen, .skgrid, .skkey, .more { grid-template-columns: 1fr; }
+  .skvs svg.fa { transform: rotate(90deg); justify-self: center; }
+}
+@media (min-width: 601px) and (max-width: 820px) { .skgrid, .skkey, .skwhen, .more { grid-template-columns: 1fr 1fr; } }
