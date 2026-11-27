@@ -507,3 +507,45 @@ button.lg:hover b, button.lg:focus b { color: #2563EB; }
 .gs b { display: block; line-height: 1.1; }
 .rs-app { height: 100mm; }
 @media (max-width: 820px) { .rs-app { height: auto; } }
+
+/* regra de ouro: os tres blocos com a mesma estrutura */
+.gflow { gap: 2.5mm; margin-top: 2mm; }
+.gs { padding: 5mm 4.5mm; gap: 3.5mm; align-items: center; }
+.gs .bd.lg { width: 13mm; height: 13mm; padding: 3.2mm; }
+.gs > div { display: flex; flex-direction: column; justify-content: center; min-height: 13mm; }
+.gs small { line-height: 1.2; margin-bottom: .6mm; }
+.gs b { font-size: 14pt; line-height: 1.05; }
+.gs .ob { position: absolute; top: -2.3mm; right: 3.5mm; margin: 0; background: #FAF9F5; color: #141413; box-shadow: 0 0 0 .5mm #141413; padding: .9mm 2.2mm; }
+.gflow svg.fa { width: 7mm; }
+
+/* movimento leve ao passar o cursor */
+@media (hover: hover) {
+  .goal, .pcard, .more a, .pn2, .rule, .fn, .use, .gs, .tabs a, .fc, .cp, .links a, .bd, .tile, .xbox, .vsb, button.lg, .toc a.tl, .er, .ck, svg.clawd, .brand svg, .hero .logo, .totop, .rs, .bubble, .card, .okc, .errc, .goal > svg.ci, .pn2 svg.ci {
+    transition: transform .22s cubic-bezier(.2,.7,.3,1), box-shadow .22s ease, background-color .18s ease, border-color .18s ease, color .18s ease;
+  }
+  .goal:hover { transform: translateY(-3px); box-shadow: 0 8px 22px rgba(20,20,19,.10); border-color: #D97757; }
+  .goal:hover .bd { transform: scale(1.1) rotate(-6deg); }
+  .goal:hover > svg.ci { transform: translateX(4px); }
+  .pcard:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(20,20,19,.16); }
+  .more a:hover, .use:hover, .fn:hover, .rule:hover, .gs:hover, .xbox:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(20,20,19,.10); }
+  .more a:hover .bd, .use:hover .bd, .fn:hover .bd, .rule:hover .bd, .gs:hover .bd { transform: scale(1.1) rotate(-6deg); }
+  .pn2:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(20,20,19,.10); }
+  .pn2:hover svg.ci { transform: translateX(-4px); }
+  .pn2.nx:hover svg.ci { transform: translateX(4px); }
+  .tabs a:hover, .fc:hover { transform: translateY(-1.5px); }
+  .cp:hover { transform: translateY(-1px) scale(1.04); }
+  .cp:active, .fc:active, .tabs a:active { transform: scale(.96); }
+  .links a:hover { transform: translateX(4px); }
+  .brand:hover svg, .hero:hover .logo { transform: rotate(30deg); }
+  .hero .logo { transition-duration: .9s; }
+  .ctip:hover svg.clawd, .hcl:hover svg.clawd, footer:hover svg.clawd { animation: hop .5s ease; }
+  .ctip:hover .bubble { transform: translateY(-2px); border-color: #D97757; }
+  button.lg:hover { transform: translateY(-2px); }
+  .er:hover { transform: translateX(3px); }
+  .ck:hover { transform: translateX(2px); }
+  .totop:hover { transform: translateY(-3px); }
+  .vsb:hover { transform: translateY(-2px); }
+}
+@keyframes hop { 0%, 100% { transform: translateY(0); } 35% { transform: translateY(-5px); } 70% { transform: translateY(1px); } }
+
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: none; }
