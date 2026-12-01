@@ -299,7 +299,8 @@ V = []
 goals = ''.join('<a class="goal" href="#%s">%s<span><b>%s</b><small>Guia %d · %s</small></span>%s</a>' % (gid(i), badge(g['icon']), esc(g['goal']), i + 1, esc(g['short']), ico('right', 'i ci')) for i, g in enumerate(G))
 path = ''.join('<div class="pstep"><div class="pn">%d</div>%s</div>' % (i + 1, t) for i, t in enumerate(['Escolha a tarefa.', 'Siga o passo a passo.', 'Copie um prompt, cole no Claude e ajuste.', 'Confira o resultado. É obrigatório.']))
 V.append('<section class="view" id="inicio" data-title="Início">'
-         '<div class="hero">%s<div class="eyebrow">Remo Polímeros · Manual interno</div><h1 tabindex="-1">Manual de uso do Claude</h1><p>Regras, passos e prompts prontos para as tarefas do dia a dia.</p><div class="hcl">%s<span>Oi! Eu sou o Clawd. Escolha uma tarefa abaixo.</span></div><div class="hlinks"><button class="cont tourb" id="tourb" type="button">Conheça o manual em 2 minutos</button><a class="cont" id="cont" href="#inicio" hidden></a><a class="cont favl" id="favl" href="#prompts?f=fav" hidden></a></div></div>'
+         '<div class="hero">%s<div class="eyebrow">Remo Polímeros · Manual interno</div><h1 tabindex="-1">Manual de uso do Claude</h1><p>Regras, passos e prompts prontos para as tarefas do dia a dia.</p><div class="hcl">%s<span>Oi! Eu sou o Clawd. Escolha uma tarefa abaixo.</span></div><div class="hlinks"><a class="cont" id="cont" href="#inicio" hidden></a><a class="cont favl" id="favl" href="#prompts?f=fav" hidden></a></div>'
+         '<button class="tthumb" id="tourb" type="button" aria-label="Assistir: conheça o manual em 2 minutos, com narração"><span class="tts">@@CLAWD@@<span class="ttb">Oi! Eu mostro como usar o manual.</span><span class="ttp"></span></span><span class="ttl"><b>Conheça o manual em 2 minutos</b><small>Vídeo com narração · 1 min 13 s</small></span></button></div>'
          '%s'
          '<div class="lbl" id="guias">O que você quer fazer?</div><div class="goals">%s</div>'
          '<div class="lbl">Como usar este manual</div><p class="lead2">Este manual reúne as regras, os passos e os prompts de cada tarefa. Use sempre que tiver uma dúvida. Prompt é o texto que você escreve para o Claude: o seu pedido.</p><div class="path">%s</div>'
@@ -420,7 +421,7 @@ for vid, args in [('regras', ('inicio', 'Início', 'primeiros', 'Primeiros passo
             V[i] = v[:-len('</section>')] + pnav(*args) + '</section>'
 
 HS = ('<form class="hs" id="hs" role="search"><label class="sr" for="hq">Buscar no manual</label>%s'
-      '<input id="hq" type="search" placeholder="Buscar tarefa ou prompt. Exemplo: planilha" autocomplete="off"><button type="submit">Buscar</button></form>') % ico('search', 'i hsi')
+      '<input id="hq" type="search" placeholder="Buscar. Exemplo: planilha" autocomplete="off"><button type="submit">Buscar</button></form>') % ico('search', 'i hsi')
 mark = '<p>Regras, passos e prompts prontos para as tarefas do dia a dia.</p>'
 assert mark in V[0]
 V[0] = V[0].replace(mark, mark + HS, 1)
@@ -443,7 +444,7 @@ navh += '<div class="nh">Guias</div>' + ''.join('<a href="#%s" data-v="%s"><span
 navh += '<div class="nh">Mais</div>' + ''.join('<a href="#%s" data-v="%s">%s%s</a>' % (a, a, ico(b, 'i ni'), c) for a, b, c in [('skills', 'gear', 'Skills'), ('aprender', 'bulb', 'Aprender sozinho'), ('prompts', 'chat', 'Prompts prontos')])
 navh += '<a href="#prompts?f=fav" id="favnav">%sMeus favoritos<span class="favn" id="favn"></span></a>' % ico('star', 'i ni')
 
-body = '\n'.join(V).replace('@@MUST@@', MUST).replace('<nav class="crumb">', '<nav class="crumb" aria-label="Você está em">')
+body = '\n'.join(V).replace('@@MUST@@', MUST).replace('@@CLAWD@@', clawd('tclw')).replace('<nav class="crumb">', '<nav class="crumb" aria-label="Você está em">')
 body = re.sub(r'(?<![\w/#-])e-mail(s?)(?![^<>]*>)', r'<span class="nb">e-mail\1</span>', body)
 brand = '<a class="brand" href="#inicio">%s<span>Manual do Claude</span></a>' % spark('spark')
 page = '''<!doctype html>
