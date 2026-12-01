@@ -163,7 +163,7 @@
   views.forEach(function (v) {
     var label = v.getAttribute('data-title'), g = v.id.indexOf('guia-') === 0;
     if (v.id === 'buscar') return;
-    add(v.id, g ? 'Guia' : 'Seção', g ? txt(v.querySelector('.name')) : label, txt(v.querySelector('.obj, .shs, .hero p, .skhero p')), g ? label.split(' · ')[0] : '', $('.rule, .use, .fn, .gold h3, .gold p, .bubble, .xbox li', v).map(txt).join(' '));
+    add(v.id, g ? 'Guia' : 'Seção', g ? txt(v.querySelector('.name')) : label, txt(v.querySelector('.obj, .shs, .hero p, .skhero p')), g ? label.split(' · ')[0] : '', $('.rule, .use, .fn, .gold h3, .gold p, .bubble, .xbox li, .altb .ct, .altb p', v).map(txt).join(' '));
     if (!g) $('.lbl[id]', v).forEach(function (l) { var nx = l.nextElementSibling; add(l.id, 'Seção', txt(l), nx && /lead2/.test(nx.className) ? txt(nx) : '', label, nx ? txt(nx) : ''); });
     $('.gloss > div', v).forEach(function (x) { add(x.id, 'Seção', txt(x.querySelector('dt')), txt(x.querySelector('dd')), 'Palavras'); });
     $('.okc[id]', v).forEach(function (x) { add(x.id, 'Seção', 'Como conferir', $('.ck span, li', x).map(txt).join(' '), label); });

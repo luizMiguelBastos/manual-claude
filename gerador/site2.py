@@ -181,6 +181,10 @@ G = [
         ('O pedido de aprovação inclui apagar arquivos', 'Nunca aprove a exclusão sem conferir.'),
         ('Você liberou uma pasta grande demais', 'Escolha só a pasta da tarefa.')],
   tip='Antes de enviar, veja se a aprovação está em “Manual”. E escreva sempre “Não apague nenhum arquivo” no prompt.',
+  alt=dict(id='cowork-navegador', title='O Cowork também usa o navegador',
+           intro='Além das pastas, o Cowork pode abrir sites e sistemas no navegador para você: resumir uma página, tirar dados para uma tabela ou preencher um formulário.',
+           note='Mantenha a aprovação em “Manual” também nessas tarefas.',
+           link=('#cowork-chrome', 'Ver como usar no Guia 7')),
   extra=('Skills e tarefas agendadas', ['Uma skill é uma instrução pronta para uma tarefa repetida.', 'Uma tarefa agendada executa o mesmo prompt num dia e horário fixos. Ela aparece em “Agendados”, na barra lateral.', 'Uma tarefa agendada pode rodar sem você estar na tela. Comece sem agendar: faça a tarefa à mão 2 ou 3 vezes antes.', 'Confira o resultado de cada execução. A conferência continua obrigatória.'])),
  dict(icon='globe', goal='Faço uma tarefa repetitiva num site', title='Claude in Chrome: usar o Claude no navegador', short='Claude in Chrome',
   when='Você faz uma tarefa repetitiva num site ou num sistema que abre no navegador Chrome.',
@@ -206,7 +210,12 @@ G = [
         ('Unidade ou data errada', 'Confira a unidade (kg ou tonelada) e o formato da data.'),
         ('Site ou arquivo que você não conhece', 'Uma página pode ter um texto escondido que tenta dar ordens ao Claude. Use a extensão só em sites e documentos da sua rotina de trabalho.'),
         ('A extensão não vê a tela', 'O sistema está fora do navegador. A extensão só alcança páginas abertas no Chrome.')],
-  tip='Escreva o limite no prompt: “Não salve”, “Não envie”, “Não exclua”.'),
+  tip='Escreva o limite no prompt: “Não salve”, “Não envie”, “Não exclua”.',
+  alt=dict(id='cowork-chrome', title='Também dá para pedir pelo Cowork',
+           intro='Você não precisa abrir o painel do Claude no Chrome. Dá para fazer o mesmo pedido no Cowork, no aplicativo do Claude. Há dois jeitos:',
+           items=[('globe', 'Com a extensão no seu Chrome', 'O Claude usa o Chrome que você já tem aberto, com os sites em que você já entrou. A extensão precisa estar instalada e conectada.'),
+                  ('side', 'Com o navegador do próprio aplicativo', 'Não precisa de extensão. O Claude não vê os sites em que você já entrou: num sistema com senha, você entra nele ali dentro.')],
+           note='A escolha fica em Configurações › Cowork › Navegador preferido. Na empresa, cada opção pode estar liberada ou não: se uma não aparecer para você, use a outra. A regra não muda: o Claude preenche, você confere e salva.')),
 ]
 
 RULES = [('lock', 'Só a conta da empresa.', 'Nunca a conta pessoal.'), ('check', 'Confira todo número', 'antes de enviar.'), ('plane', 'Quem envia responde', 'pelo conteúdo.'), ('link', 'Não compartilhe', 'chat nem link sem necessidade.')]
@@ -242,6 +251,12 @@ def guide_view(i, g):
     st = ''.join('<li id="s-%d-%d"%s><b>%s%s</b><span>%s</span></li>' % (n, k, ' class="warn"' if t.startswith('Aviso') else ' class="must"' if OBR in d else '', esc(t), ' <i class="ob">Obrigatório</i>' if OBR in d else '', esc(d.replace(' ' + OBR, ''))) for k, (t, d) in enumerate(g['steps']))
     o.append('<div class="lbl" id="passos-%d">Passo a passo</div><ol class="tl big">%s</ol>' % (n, st))
     o.append(tipc(esc(g['tip'])))
+    if g.get('alt'):
+        a = g['alt']
+        items = '<div class="uses alti">%s</div>' % ''.join('<div class="use">%s<b>%s</b><span>%s</span></div>' % (badge(ic), esc(t), esc(d)) for ic, t, d in a.get('items', []))
+        link = '<a class="xlink" href="%s">%s %s</a>' % (a['link'][0], esc(a['link'][1]), ico('right', 'i ci')) if a.get('link') else ''
+        o.append('<div class="xbox altb" id="%s"><div class="ch">%s<span class="ct">%s</span></div><p class="altp">%s</p>%s<p class="altn">%s</p>%s</div>'
+                 % (a['id'], badge('globe', 'sm dk'), esc(a['title']), esc(a['intro']), items if a.get('items') else '', esc(a['note']), link))
     o.append('<div class="lbl" id="prompts-%d">Prompts prontos</div><div class="pgrid">%s</div>' % (n, ''.join(pcard(a, b, 'p-%d-%d' % (n, k)) for k, (a, b) in enumerate(g['prompts']))))
     if g.get('extra'):
         o.append('<div class="xbox"><div class="ch">%s<span class="ct">%s</span></div><ul class="plain">%s</ul><a class="xlink" href="#skills">Ver tudo sobre skills %s</a></div>' % (badge('gear', 'sm dk'), esc(g['extra'][0]), ''.join('<li>%s</li>' % esc(t) for t in g['extra'][1]), ico('right', 'i ci')))
