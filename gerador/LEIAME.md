@@ -19,7 +19,7 @@ O comando reescreve `index.html`, `404.html`, `assets/style.css`, `assets/app.js
 | `site2.py` | O programa principal. Tem o texto dos 7 guias, Regras, Primeiros passos, Skills, Aprender sozinho e Prompts prontos. |
 | `site2.css`, `css_final.css`, `css_tour.css` | Os estilos, juntados nessa ordem em `assets/style.css`. |
 | `site2.js` | A navegação, a busca, o copiar, os favoritos e a lista de conferência. Vira `assets/app.js`. |
-| `tour.js` | O guia animado com o Clawd (“Conheça o manual em 2 minutos”). O roteiro das 9 cenas está no começo do arquivo. |
+| `tour.js` | O guia animado com o mascote do Claude (“Conheça o manual em 2 minutos”). O roteiro das 9 cenas está no começo do arquivo. |
 | `tour_audio/` | A narração do guia, um MP3 por cena (`1.mp3` a `9.mp3`). |
 | `build2.py`, `build_manual2.py` | Peças compartilhadas: ícones, fluxos, ilustrações das telas e estilos de base. |
 | `manual.md` | Texto de apoio lido pelo `build_manual2.py` (tabela de “Aprender sozinho”). |

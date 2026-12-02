@@ -24,7 +24,7 @@ def clawd(cls='clawd'):
 
 
 def tipc(text):
-    return '<div class="ctip">%s<div class="bubble"><b>Dica do Clawd</b>%s</div></div>' % (clawd(), text)
+    return '<div class="ctip">%s<div class="bubble"><b>Dica do Claude</b>%s</div></div>' % (clawd(), text)
 
 
 PARTS = {'ctx': 'Contexto', 'tar': 'Tarefa', 'fmt': 'Formato', 'exe': 'Exemplo'}
@@ -317,8 +317,8 @@ V = []
 goals = ''.join('<a class="goal" href="#%s">%s<span><b>%s</b><small>Guia %d · %s</small></span>%s</a>' % (gid(i), badge(g['icon']), esc(g['goal']), i + 1, esc(g['short']), ico('right', 'i ci')) for i, g in enumerate(G))
 path = ''.join('<div class="pstep"><div class="pn">%d</div>%s</div>' % (i + 1, t) for i, t in enumerate(['Escolha a tarefa.', 'Siga o passo a passo.', 'Copie um prompt, cole no Claude e ajuste.', 'Confira o resultado. É obrigatório.']))
 V.append('<section class="view" id="inicio" data-title="Início">'
-         '<div class="hero">%s<div class="eyebrow">Remo Polímeros · Manual interno</div><h1 tabindex="-1">Manual de uso do Claude</h1><p>Regras, passos e prompts prontos para as tarefas do dia a dia.</p><div class="hcl">%s<span>Oi! Eu sou o Clawd. Escolha uma tarefa abaixo.</span></div><div class="hlinks"><a class="cont" id="cont" href="#inicio" hidden></a><a class="cont favl" id="favl" href="#prompts?f=fav" hidden></a></div></div>'
-         '<button class="tthumb" id="tourb" type="button" aria-label="Assistir: conheça o manual em 2 minutos, com narração"><span class="tts">@@CLAWD@@<span class="ttb">Oi! Eu mostro como usar o manual.</span><span class="ttp"></span></span><span class="ttl"><i class="tteye">Vídeo com narração · 1 min 13 s</i><b>Conheça o manual em 2 minutos</b><small>O Clawd mostra como achar a sua tarefa, copiar um prompt pronto e conferir o resultado.</small><span class="ttgo">Assistir agora</span></span></button>'
+         '<div class="hero">%s<div class="eyebrow">Remo Polímeros · Manual interno</div><h1 tabindex="-1">Manual de uso do Claude</h1><p>Regras, passos e prompts prontos para as tarefas do dia a dia.</p><div class="hcl">%s<span>Oi! Eu sou o Claude. Escolha uma tarefa abaixo.</span></div><div class="hlinks"><a class="cont" id="cont" href="#inicio" hidden></a><a class="cont favl" id="favl" href="#prompts?f=fav" hidden></a></div></div>'
+         '<button class="tthumb" id="tourb" type="button" aria-label="Assistir: conheça o manual em 2 minutos, com narração"><span class="tts">@@CLAWD@@<span class="ttb">Oi! Eu mostro como usar o manual.</span><span class="ttp"></span></span><span class="ttl"><i class="tteye">Vídeo com narração · 1 min 13 s</i><b>Conheça o manual em 2 minutos</b><small>O Claude mostra como achar a sua tarefa, copiar um prompt pronto e conferir o resultado.</small><span class="ttgo">Assistir agora</span></span></button>'
          '%s'
          '<div class="lbl" id="guias">O que você quer fazer?</div><div class="goals">%s</div>'
          '<div class="lbl">Como usar este manual</div><p class="lead2">Este manual reúne as regras, os passos e os prompts de cada tarefa. Use sempre que tiver uma dúvida. Prompt é o texto que você escreve para o Claude: o seu pedido.</p><div class="path">%s</div>'
@@ -504,7 +504,7 @@ page = '''<!doctype html>
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Clawd, o mascote do Claude, ao lado do título Manual de uso do Claude">
+<meta property="og:image:alt" content="O mascote do Claude ao lado do título Manual de uso do Claude">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">

@@ -1,4 +1,4 @@
-/* Guia em video do manual: cenas animadas com o Clawd. A narracao (assets/tour/N.mp3) e opcional. */
+/* Guia em video do manual: cenas animadas com o mascote do Claude. A narracao (assets/tour/N.mp3) e opcional. */
 (function () {
   'use strict';
   var d = document, dlg = d.getElementById('tour'), open = d.getElementById('tourb');
@@ -10,7 +10,7 @@
   function p(i, cls, html) { return '<div class="tp ' + cls + '" style="--i:' + i + '">' + html + '</div>'; }
   var G = ['Planilhas', 'Comparar planilhas', 'PDF e imagem', 'Modelo Word', 'E-mail', 'Cowork', 'Claude in Chrome'];
   var S = [
-    { say: 'Oi! Eu sou o Clawd. Em menos de dois minutos, eu mostro como usar este manual.',
+    { say: 'Oi! Eu sou o Claude. Em menos de dois minutos, eu mostro como usar este manual.',
       html: '<div class="t1">' + p(0, 'tspark', spark) + p(1, 'teye', 'Remo Polímeros · Manual interno') + p(2, 'th1', 'Manual de uso do Claude') + p(3, 'tsub', 'Regras, passos e prompts prontos para as tarefas do dia a dia.') + '</div>' },
     { say: 'O manual ajuda você a usar o Claude no trabalho. São sete guias, de planilhas e PDFs a e-mails, pastas de arquivos e sites.',
       html: '<div class="t2">' + G.map(function (g, i) { return p(i, 'tg', '<i>' + (i + 1) + '</i><b>' + g + '</b>'); }).join('') + '</div>' },
