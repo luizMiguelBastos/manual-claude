@@ -303,9 +303,12 @@ LEARN = [('Escolha uma tarefa pequena de hoje', 'Algo que você já sabe fazer. 
 
 
 def anatomy():
-    segs = [('ctx', 'Trabalho na Remo Polímeros.'), ('tar', 'Responda este e-mail'), ('fmt', 'em tom formal, em até 5 linhas,'), ('exe', 'e informe que o retorno sai em 2 dias.')]
+    segs = [('ctx', 'Trabalho no Comercial da Remo Polímeros. O cliente perguntou pelo pedido 4521, que atrasou por falta de matéria-prima.'),
+            ('tar', 'Responda o e-mail dele informando que o novo prazo de entrega é 15/12 e pedindo desculpas pelo atraso.'),
+            ('fmt', 'Tom formal e cordial, em até 6 linhas, com assunto e a assinatura “Equipe Comercial”. Não prometa desconto nem outro prazo.'),
+            ('exe', 'Siga o estilo deste e-mail que já enviamos: [cole um e-mail antigo]')]
     key = [('ctx', 'users', 'Contexto', 'Quem você é e qual a situação.'), ('tar', 'bolt', 'Tarefa', 'O que o Claude deve fazer.'), ('fmt', 'doc', 'Formato', 'Tom, tamanho e tipo de saída.'), ('exe', 'star', 'Exemplo', 'Algo para o Claude seguir: um texto parecido ou um dado que precisa aparecer.')]
-    return ('<div class="anat"><div class="line">%s</div><div class="akey">%s</div></div>'
+    return ('<div class="anat"><div class="line">%s</div><div class="akey">%s</div></div><p class="capt">Use como molde: troque a situação, os dados e o e-mail de exemplo pelos seus. Aqui vale dar detalhe. Os prompts prontos dos guias são curtos porque você completa os [colchetes].</p>'
             % (' '.join('<span class="seg c-%s">%s</span>' % s for s in segs), ''.join('<div class="ak"><span class="akb c-%s">%s</span><b>%s</b>%s</div>' % (c, ico(i), t, d) for c, i, t, d in key)))
 
 
@@ -338,7 +341,7 @@ V.append('<section class="view" id="primeiros" data-title="Primeiros passos"><na
          '<div class="lbl" id="pp-comeco">Antes de começar</div><ol class="tl big">%s</ol>'
          '<div class="lbl" id="pp-tela">A tela do Claude</div>%s'
          '<div class="lbl" id="pp-partes">As 4 partes de um prompt bom</div><p class="lead2">Prompt é o texto que você escreve para o Claude: o seu pedido. Cada cor é uma parte. Quanto mais partes você informar, melhor a resposta.</p>%s'
-         '<div class="vs"><div class="vsb bad"><div class="pl">Prompt fraco</div><div class="mono">Responda este e-mail.</div><div class="res">%s Resposta genérica</div></div>%s<div class="vsb good"><div class="pl">Prompt bom</div><div class="mono">Trabalho na Remo Polímeros. Responda este e-mail em tom formal, em até 5 linhas, e informe que o retorno sai em 2 dias.</div><div class="res">%s Resposta no tom e no tamanho certos</div></div></div>'
+         '<div class="vs"><div class="vsb bad"><div class="pl">Prompt fraco</div><div class="mono">Responda este e-mail.</div><div class="res">%s Resposta genérica</div></div>%s<div class="vsb good"><div class="pl">Prompt bom</div><div class="mono">Trabalho no Comercial da Remo Polímeros. Responda o e-mail do cliente sobre o pedido 4521: o novo prazo é 15/12. Tom formal, até 6 linhas, sem prometer desconto.</div><div class="res">%s Resposta no tom e no tamanho certos</div></div></div>'
          '@@PREF@@'
          '<div class="lbl" id="pp-ajuste">Como ajustar a resposta</div><div class="iter">%s</div>%s'
          '<div class="lbl" id="pp-palavras">Palavras que você vai ver</div><dl class="gloss">%s</dl>'
