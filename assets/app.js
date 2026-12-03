@@ -59,7 +59,7 @@
   // copiar, com retorno visivel
   function copyText(text, btn) {
     function done() {
-      toast(text.indexOf('[') >= 0 ? 'Prompt copiado. Troque o que está entre [colchetes] antes de enviar.' : 'Prompt copiado. Cole no Claude.');
+      toast(text.indexOf('Use só os arquivos, páginas e textos que eu enviar') === 0 ? 'Texto copiado. Cole nas preferências do Claude, como está.' : text.indexOf('[') >= 0 ? 'Exemplo copiado. Troque os [colchetes] e ajuste ao seu caso antes de enviar.' : 'Exemplo copiado. Ajuste ao seu caso antes de enviar.');
       if (!btn) return;
       var s = btn.querySelector('span'), old = s.getAttribute('data-t') || s.textContent;
       s.setAttribute('data-t', old); s.textContent = 'Copiado'; btn.classList.add('ok');
@@ -96,16 +96,16 @@
   function filt(g) {
     var n = 0;
     $('.pcard', lib).forEach(function (c) { var s = g === '0' || (g === 'fav' ? c.querySelector('.fav').getAttribute('aria-pressed') === 'true' : c.getAttribute('data-g') === g); c.style.display = s ? '' : 'none'; if (s) n++; });
-    curF = g; lempty.querySelector('p').textContent = g === 'fav' ? 'Você ainda não guardou nenhum prompt. Clique na estrela de um prompt para guardar.' : 'Nenhum prompt neste filtro.';
+    curF = g; lempty.querySelector('p').textContent = g === 'fav' ? 'Você ainda não guardou nenhum exemplo. Clique na estrela de um exemplo para guardar.' : 'Nenhum exemplo neste filtro.';
     $('.fc').forEach(function (b) { var on = b.getAttribute('data-g') === g; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-    cnt.textContent = n + (n === 1 ? ' prompt' : ' prompts'); lempty.hidden = n > 0;
+    cnt.textContent = n + (n === 1 ? ' exemplo' : ' exemplos'); lempty.hidden = n > 0;
   }
   $('.fc').forEach(function (b) { b.addEventListener('click', function () { filt(b.getAttribute('data-g')); }); });
   // favoritos: ficam guardados neste navegador
   var favs = {};
   try { JSON.parse(localStorage.getItem('manual-fav') || '[]').forEach(function (k) { favs[k] = 1; }); } catch (e) {}
   function favKey(c) { return c.querySelector('.pt').textContent.replace(/\s+/g, ' ').trim(); }
-  function paintFav() { $('.pcard').forEach(function (c) { var b = c.querySelector('.fav'), on = !!favs[favKey(c)]; b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.setAttribute('aria-label', on ? 'Tirar dos favoritos' : 'Guardar nos favoritos'); b.title = on ? 'Tirar dos favoritos' : 'Guardar nos favoritos'; });
+  function paintFav() { $('.pcard').forEach(function (c) { var b = c.querySelector('.fav'), on = !!favs[favKey(c)]; if (!b) return; b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.setAttribute('aria-label', on ? 'Tirar dos favoritos' : 'Guardar nos favoritos'); b.title = on ? 'Tirar dos favoritos' : 'Guardar nos favoritos'; });
     var n = $('.pcard', lib).filter(function (c) { return !!favs[favKey(c)]; }).length, fn = d.getElementById('favn'), fl = d.getElementById('favl');
     if (fn) fn.textContent = n ? n : '';
     if (fl) { fl.hidden = !n; fl.textContent = 'Meus favoritos (' + n + ')'; }
@@ -113,7 +113,7 @@
   $('.pcard .fav').forEach(function (b) {
     b.addEventListener('click', function () {
       var k = favKey(b.closest('.pcard'));
-      if (favs[k]) { delete favs[k]; toast('Prompt tirado dos favoritos.'); } else { favs[k] = 1; toast('Guardado. Veja em Prompts prontos, em Favoritos.'); }
+      if (favs[k]) { delete favs[k]; toast('Exemplo tirado dos favoritos.'); } else { favs[k] = 1; toast('Guardado. Veja em Exemplos de prompt, em Favoritos.'); }
       try { localStorage.setItem('manual-fav', JSON.stringify(Object.keys(favs))); } catch (e) {}
       paintFav(); if (curF === 'fav') { filt('fav'); if (!b.offsetParent) { var fb = d.querySelector('.fc[data-g="fav"]'); if (fb) fb.focus(); } }
     });

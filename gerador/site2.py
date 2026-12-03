@@ -58,7 +58,7 @@ G = [
          ('Anexe a planilha', 'Clique no “+”, no canto de baixo da caixa de mensagem, e escolha o arquivo. Espere o arquivo aparecer na caixa antes de enviar.'),
          ('Anexe um relatório de exemplo, se quiser um relatório', 'Clique no “+” de novo e escolha um relatório antigo, já pronto. Ele mostra ao Claude o formato que você quer: colunas, abas e totais.'),
          ('Diga o que é a planilha', 'Uma frase basta. Exemplo: “Esta planilha tem os pedidos de novembro.”'),
-         ('Escreva o prompt', 'Copie um prompt da parte “Prompts prontos”, cole na caixa de mensagem, troque o que estiver entre [colchetes] e aperte Enter.'),
+         ('Escreva o prompt', 'Copie um exemplo da parte “Exemplos de prompt” e cole na caixa de mensagem. Troque o que estiver entre [colchetes], ajuste ao seu caso e aperte Enter.'),
          ('Peça uma coisa de cada vez', 'Espere a resposta antes do próximo prompt.'),
          ('Ajuste no mesmo chat', 'Faltou uma coluna ou um total? Peça a mudança. Não comece de novo.'),
          ('Baixe o arquivo e abra no Excel', 'Clique no arquivo .xlsx que aparece na resposta e abra no Excel.'),
@@ -72,11 +72,11 @@ G = [
            ('Gráfico', 'Some a coluna [Valor] por [mês] e gere um gráfico de barras, com os meses em ordem. Mostre também a tabela com os números usados.'),
            ('Relatório', 'Gere um .xlsx com os dados da planilha no mesmo formato do relatório de exemplo: mesmas abas, colunas e totais. Não copie números do exemplo.')],
   check=['Abra o arquivo no Excel. Ele abre sem erro e tem as abas que você pediu?', 'Some uma coluna no Excel e compare com o total que o Claude deu. Faça isso com 2 totais.', 'Compare a quantidade de linhas com a planilha original. Nenhuma linha pode sumir.', 'Se pediu uma fórmula, teste no Excel com um caso que você conhece.'],
-  errs=[('A soma veio errada', 'O Claude pode errar somas longas. No Excel, selecione a coluna e veja a soma no rodapé da janela. Se for diferente, escreva: “O total certo é X. Corrija.”'),
+  errs=[('A soma veio errada', 'O Claude pode errar somas longas. No Excel, selecione a coluna e veja a soma no rodapé da janela. Se for diferente, escreva, por exemplo: “O total certo é X. Corrija.”'),
         ('O relatório saiu em outro formato', 'Anexe um relatório pronto como exemplo e peça o mesmo formato.'),
         ('As datas ou os nomes estão bagunçados', 'Peça a limpeza dos dados antes da análise.'),
         ('O Claude respondeu sobre outra planilha', 'O arquivo não foi anexado ou o chat era antigo. Abra um chat novo e anexe de novo.')],
-  tip='Use primeiro o prompt “Entender”. Assim você vê se o Claude entendeu os dados antes de analisar.',
+  tip='Antes de analisar, peça ao Claude para explicar a planilha, como no exemplo “Entender”. Assim você vê se ele entendeu os dados.',
   extra=('Skills: quando a tarefa se repete', ['Uma skill é uma instrução pronta para uma tarefa repetida.', 'Um relatório que você monta toda semana, sempre no mesmo formato, é um bom candidato a skill.', 'Com a skill pronta, o prompt fica curto. Exemplo: “Gere o relatório semanal de pedidos.”'])),
  dict(icon='search', goal='Preciso comparar duas listas', title='Comparar duas planilhas', short='Comparar planilhas',
   when='Você precisa comparar duas listas e achar as diferenças.',
@@ -85,7 +85,7 @@ G = [
   steps=[('Separe as duas planilhas', 'As duas precisam ter o mesmo tipo de dado. Exemplo: os pedidos do mesmo período.'),
          ('Anexe as duas no mesmo chat', 'Clique no “+” e escolha os dois arquivos. O Claude só compara arquivos que estão no mesmo chat.'),
          ('Escolha a chave', 'A chave é a coluna que existe nas duas planilhas e identifica cada linha. Exemplo: o número do pedido.'),
-         ('Escreva o prompt numa mensagem só', 'Diga a chave, os campos que precisam ser iguais e peça os 3 tipos de diferença: o que falta, o que está duplicado e o que tem valor diferente. O prompt “Por chave” já traz tudo.'),
+         ('Escreva o prompt numa mensagem só', 'Diga a chave, os campos que precisam ser iguais e peça os 3 tipos de diferença: o que falta, o que está duplicado e o que tem valor diferente. O exemplo “Por chave” mostra um jeito de pedir isso.'),
          ('Peça o arquivo', 'Um .xlsx só com as diferenças e uma coluna de motivo.'),
          ('Confira alguns casos', 'Confira 2 diferenças e 2 linhas sem diferença nas planilhas originais. Esta etapa é obrigatória.')],
   prompts=[('Por chave', 'Compare as duas planilhas pela coluna [número do pedido] e confira só [quantidade e valor]. Liste o que falta, o que está duplicado e o que tem valor diferente, dizendo em qual planilha.'),
@@ -97,7 +97,7 @@ G = [
         ('O Claude disse que não há diferenças', 'Confira alguns casos antes de aceitar.'),
         ('As colunas têm nomes diferentes nas duas planilhas', 'Diga os dois nomes. Exemplo: “Pedido” numa e “Nº do pedido” na outra.'),
         ('O mesmo número aparece como diferente', 'Pode ser o formato: 1042 e 001042. Peça ao Claude para ignorar zeros à esquerda e espaços.')],
-  tip='Não sabe qual coluna usar como chave? Use o prompt sobre a chave na parte “Aprender sozinho”.'),
+  tip='Não sabe qual coluna usar como chave? Pergunte ao próprio Claude. A parte “Aprender sozinho” tem um exemplo dessa pergunta.'),
  dict(icon='doc', goal='Tenho um PDF ou uma foto', title='PDF e imagem: tirar os dados para uma tabela', short='PDF e imagem',
   when='Você digita dados de um PDF, de uma foto ou de um print.',
   flow=[('doc', 'PDF ou imagem', 'Pedido, nota, comprovante, foto ou print.'), ('search', 'O Claude lê', 'Você diz quais campos quer extrair.'), ('db', 'Tabela', 'Vários documentos numa só planilha .xlsx.'), ('check', 'Você confere', 'Compare os campos com o documento original.')],
@@ -106,7 +106,7 @@ G = [
          ('Liste os campos', 'Diga exatamente o que você quer. Exemplo: CNPJ, data, produto e valor.'),
          ('Informe o formato da tabela', 'Exemplo: uma linha por produto.'),
          ('Para vários documentos, anexe todos', 'Peça uma só planilha, com os mesmos campos para todos.'),
-         ('Peça para marcar o que ficou incerto', 'O prompt “Extrair” já pede isso: o Claude escreve “incerto” no campo que não deu para ler.'),
+         ('Peça para marcar o que ficou incerto', 'Peça para o Claude escrever “incerto” no campo que não deu para ler. O exemplo “Extrair” mostra como.'),
          ('Peça o arquivo', 'Peça a tabela em .xlsx e abra no Excel.'),
          ('Confira com o original', 'Comece pelos números: CNPJ, quantidades e valores. Esta etapa é obrigatória.')],
   prompts=[('Resumir', 'Resuma este documento em [5] linhas: que documento é, quem emitiu, a data e os valores e prazos principais. Não dê opinião.'),
@@ -118,8 +118,8 @@ G = [
         ('O texto é manuscrito', 'O Claude lê manuscrito com erro. Confira tudo.'),
         ('Os documentos têm formatos diferentes', 'Use a mesma lista de campos para todos os documentos.'),
         ('A foto está torta, escura ou cortada', 'Tire a foto de novo, de frente e com luz.'),
-        ('Faltaram linhas na tabela', 'Conte os itens no documento e na tabela. Escreva: “Faltaram itens. Confira de novo.”')],
-  tip='Guarde o prompt que funcionou: clique na estrela do prompt. Na próxima vez, é só anexar o documento e colar.'),
+        ('Faltaram linhas na tabela', 'Conte os itens no documento e na tabela. Escreva, por exemplo: “Faltaram itens. Confira de novo.”')],
+  tip='Clique na estrela do exemplo que mais ajuda. Na próxima vez, ache o exemplo em Favoritos, anexe o documento e ajuste os campos ao novo caso.'),
  dict(icon='doc', goal='Preciso preencher um documento', title='Preencher um modelo Word', short='Modelo Word',
   when='Você preenche uma ficha ou um formulário da empresa com informações que chegam sem padrão.',
   flow=[('chat', 'Informação solta', 'Uma mensagem ou um e-mail sem padrão.'), ('gear', 'O Claude organiza', 'Campos padronizados, e o que está faltando.'), ('doc', 'Modelo preenchido', 'O modelo da empresa preenchido, em .docx.'), ('check', 'Você confere e envia', 'Confira nomes, datas e números.')],
@@ -127,8 +127,8 @@ G = [
   steps=[('Anexe o modelo Word', 'Clique no “+” e escolha o arquivo .docx do modelo oficial da empresa.'),
          ('Cole as informações no chat', 'Pode ser uma mensagem ou um e-mail, do jeito que chegou.'),
          ('Peça para organizar em campos', 'O Claude separa cliente, produto, quantidade e o que mais você pedir.'),
-         ('Complete o que falta', 'O Claude escreve “não encontrado” nos campos sem informação. Informe o que falta antes de continuar.'),
-         ('Peça o preenchimento', 'Copie o prompt “Preencher”. Ele já pede para manter a aparência do modelo e gerar o arquivo .docx.'),
+         ('Complete o que falta', 'Peça para o Claude escrever “não encontrado” nos campos sem informação. Informe o que falta antes de continuar.'),
+         ('Peça o preenchimento', 'Peça para o Claude preencher o modelo, manter a aparência e os textos fixos, deixar em branco o que você não informou e gerar o arquivo .docx. O exemplo “Preencher” mostra um jeito de pedir.'),
          ('Abra no Word e confira', 'Confira todos os nomes, datas e números. Esta etapa é obrigatória.'),
          ('Salve em PDF, se precisar', 'No Word, use “Salvar como PDF” depois da conferência.')],
   prompts=[('Padronizar', 'Organize as informações acima nestes campos: [cliente, assunto, produto, quantidade e prazo], um por linha. Escreva “não encontrado” no que faltar.'),
@@ -136,9 +136,9 @@ G = [
            ('O que falta', 'Compare o modelo anexado com as informações que eu colei e liste os campos do modelo que ainda não têm informação. Não preencha nada ainda.'),
            ('Campos em branco', 'Liste os campos que ficaram em branco no .docx que você gerou, na ordem do documento.')],
   check=['O nome do cliente está escrito igual ao da mensagem original?', 'Cada data e cada número batem com a mensagem original?', 'Nenhum campo foi preenchido com informação que você não deu?', 'Logotipo, cabeçalho e tabelas estão iguais aos do modelo?'],
-  errs=[('O campo veio com um dado que você não informou', 'O Claude completou por conta própria. Apague o dado e escreva: “Deixe em branco o que eu não informei.”'),
+  errs=[('O campo veio com um dado que você não informou', 'O Claude completou por conta própria. Apague o dado e escreva, por exemplo: “Deixe em branco o que eu não informei.”'),
         ('A aparência do documento mudou', 'Escreva “mantenha o layout” no prompt. Layout é a aparência: margens, logotipo e tabelas.')],
-  tip='Antes de preencher, use o prompt “O que falta”.'),
+  tip='Antes de preencher, peça a lista dos campos que ainda não têm informação, como no exemplo “O que falta”.'),
  dict(icon='plane', goal='Preciso escrever um e-mail', title='Escrever e revisar um e-mail', short='E-mail',
   when='Você escreve um e-mail ou precisa revisar um texto antes de enviar.',
   flow=[('chat', 'Você descreve', 'A situação, o destinatário, o tom e o tamanho.'), ('bolt', 'O Claude escreve', 'Um rascunho no tom que você pediu.'), ('wrench', 'Você ajusta', 'Peça mudanças no mesmo chat.'), ('check', 'Você confere e envia', 'Confira nomes, datas e números.')],
@@ -156,7 +156,7 @@ G = [
            ('Modelo', 'Escreva um modelo de e-mail para eu usar toda vez que [situação]. Escreva em MAIÚSCULAS as partes que mudam a cada envio, como NOME DO CLIENTE e DATA.')],
   check=['O nome do destinatário está certo?', 'Datas, prazos e valores são os que você informou?', 'O e-mail não promete nada que você não pode cumprir?', 'Não sobrou nenhum [colchete] nem texto de exemplo?'],
   errs=[('O tom saiu errado', 'Informe o tom, o tamanho e o destinatário no prompt.'),
-        ('O Claude inventou um prazo ou um valor', 'Ele completa o que você não informou. Informe o dado ou escreva: “Deixe o prazo em branco para eu preencher.”')],
+        ('O Claude inventou um prazo ou um valor', 'Ele completa o que você não informou. Informe o dado ou escreva, por exemplo: “Deixe o prazo em branco para eu preencher.”')],
   tip='Escreve o mesmo e-mail toda semana? Peça um modelo e guarde num arquivo seu.'),
  dict(icon='gear', goal='Tenho uma pasta cheia de arquivos', title='Cowork: trabalhar com uma pasta de arquivos', short='Cowork',
   when='Você repete a mesma tarefa com vários arquivos, um por um.',
@@ -180,7 +180,7 @@ G = [
         ('Você aprovou sem ler', 'Leia cada pedido de aprovação antes de aprovar.'),
         ('O pedido de aprovação inclui apagar arquivos', 'Nunca aprove a exclusão sem conferir.'),
         ('Você liberou uma pasta grande demais', 'Escolha só a pasta da tarefa.')],
-  tip='Antes de enviar, veja se a aprovação está em “Manual”. E escreva sempre “Não apague nenhum arquivo” no prompt.',
+  tip='Antes de enviar, veja se a aprovação está em “Manual”. Ajuste o pedido ao seu caso, mas escreva sempre “Não apague nenhum arquivo”.',
   alt=dict(id='cowork-navegador', title='O Cowork também usa o navegador',
            intro='Além das pastas, o Cowork pode abrir sites e sistemas no navegador para você: resumir uma página, tirar dados para uma tabela ou preencher um formulário.',
            note='Mantenha a aprovação em “Manual” também nessas tarefas.',
@@ -195,7 +195,7 @@ G = [
          ('Abra a página no Chrome', 'A extensão só age em páginas abertas no Chrome. Um sistema que abre numa janela própria, fora do Chrome, não é alcançado.'),
          ('Abra o painel do Claude', 'Clique no ícone do Claude, no alto do Chrome, ao lado da barra de endereço. O painel abre ao lado da página.'),
          ('Confira a permissão do site', 'A extensão pode pedir permissão para agir no site. Libere só os sites da tarefa. Mesmo com permissão, quem salva é você.'),
-         ('Escreva o prompt, com o limite', 'Diga o que fazer, de onde vêm os dados e o que não fazer. Exemplo: “Não salve.”'),
+         ('Escreva o prompt, com o limite', 'Diga o que fazer e de onde vêm os dados. Escreva sempre o limite, como “Não salve” ou “Não clique em nada”.'),
          ('Acompanhe as ações', 'Acompanhe o que o Claude faz na página. Pare a tarefa se algo sair do esperado.'),
          ('Confira com a fonte ao lado', 'Compare cada campo com o documento de origem. Esta etapa é obrigatória.'),
          ('Confirme você mesmo', 'Clique em Salvar ou Enviar só depois da conferência.')],
@@ -210,7 +210,7 @@ G = [
         ('Unidade ou data errada', 'Confira a unidade (kg ou tonelada) e o formato da data.'),
         ('Site ou arquivo que você não conhece', 'Uma página pode ter um texto escondido que tenta dar ordens ao Claude. Use a extensão só em sites e documentos da sua rotina de trabalho.'),
         ('A extensão não vê a tela', 'O sistema está fora do navegador. A extensão só alcança páginas abertas no Chrome.')],
-  tip='Escreva o limite no prompt: “Não salve”, “Não envie”, “Não exclua”.',
+  tip='Ajuste o pedido ao seu caso, mas escreva sempre o limite: “Não salve”, “Não envie”, “Não exclua”.',
   alt=dict(id='cowork-chrome', title='Também dá para pedir pelo Cowork',
            intro='Você não precisa abrir o painel do Claude no Chrome. Dá para fazer o mesmo pedido no Cowork, no aplicativo do Claude. Há dois jeitos:',
            items=[('globe', 'Com a extensão no seu Chrome', 'O Claude usa o Chrome que você já tem aberto, com os sites em que você já entrou. A extensão precisa estar instalada e conectada.'),
@@ -232,8 +232,8 @@ def ph(t):
     return re.sub(r'\[[^\]\n]+\]', lambda m: '<span class="ph">%s</span>' % m.group(0), esc(t))
 
 
-def pcard(label, text, pid, g=None):
-    return '<div class="pcard" id="%s"%s><div class="pl">%s</div><p class="pt">%s</p><div class="pact"><button class="cp" type="button">%s<span>Copiar</span></button><button class="fav" type="button" aria-pressed="false" aria-label="Guardar nos favoritos">%s</button></div></div>' % (pid, ' data-g="%s"' % g if g else '', esc(label), ph(text), ico('copy', 'i ci'), ico('star'))
+def pcard(label, text, pid, g=None, fav=True):
+    return '<div class="pcard" id="%s"%s><div class="pl">%s</div><p class="pt">%s</p><div class="pact"><button class="cp" type="button">%s<span>Copiar</span></button>%s</div></div>' % (pid, ' data-g="%s"' % g if g else '', esc(label), ph(text), ico('copy', 'i ci'), '<button class="fav" type="button" aria-pressed="false" aria-label="Guardar nos favoritos">%s</button>' % ico('star') if fav else '')
 
 
 def guide_view(i, g):
@@ -241,7 +241,7 @@ def guide_view(i, g):
     o = ['<section class="view" id="%s" data-title="Guia %d · %s">' % (gid(i), n, esc(g['short']))]
     o.append('<nav class="crumb" aria-label="Você está em"><a href="#inicio">Início</a><span>›</span><b>Guia %d · %s</b></nav>' % (n, esc(g['short'])))
     o.append('<div class="band"><div class="gnum">%d</div>%s<div class="tag">Guia %d</div><h1 class="name" tabindex="-1">%s</h1><div class="obj"><b>Quando usar:</b> %s</div></div>' % (n, badge(g['icon'], 'dk lg'), n, esc(g['title']), esc(g['when'])))
-    tabs = [('funciona', 'Como funciona'), ('passos', 'Passo a passo'), ('prompts', 'Prompts prontos'), ('conferir', 'Conferir'), ('erros', 'Erros comuns')]
+    tabs = [('funciona', 'Como funciona'), ('passos', 'Passo a passo'), ('prompts', 'Exemplos de prompt'), ('conferir', 'Conferir'), ('erros', 'Erros comuns')]
     o.append('<div class="tabs" role="navigation" aria-label="Partes deste guia">%s</div>' % ''.join('<a href="#%s-%d">%s</a>' % (a, n, b) for a, b in tabs))
     o.append('<div class="lbl" id="funciona-%d">Como funciona</div>%s' % (n, flow(g['flow']).replace('PASSO ', 'ETAPA ')))
     if g.get('uses'):
@@ -257,7 +257,7 @@ def guide_view(i, g):
         link = '<a class="xlink" href="%s">%s %s</a>' % (a['link'][0], esc(a['link'][1]), ico('right', 'i ci')) if a.get('link') else ''
         o.append('<div class="xbox altb" id="%s"><div class="ch">%s<span class="ct">%s</span></div><p class="altp">%s</p>%s<p class="altn">%s</p>%s</div>'
                  % (a['id'], badge('globe', 'sm dk'), esc(a['title']), esc(a['intro']), items if a.get('items') else '', esc(a['note']), link))
-    o.append('<div class="lbl" id="prompts-%d">Prompts prontos</div><div class="pgrid">%s</div>' % (n, ''.join(pcard(a, b, 'p-%d-%d' % (n, k)) for k, (a, b) in enumerate(g['prompts']))))
+    o.append('<div class="lbl" id="prompts-%d">Exemplos de prompt</div><p class="lead2">Um jeito de pedir: copie, troque os [colchetes] e ajuste ao seu caso. Mantenha sempre os limites que o exemplo já traz.</p><div class="pgrid">%s</div>' % (n, ''.join(pcard(a, b, 'p-%d-%d' % (n, k)) for k, (a, b) in enumerate(g['prompts']))))
     if g.get('extra'):
         o.append('<div class="xbox"><div class="ch">%s<span class="ct">%s</span></div><ul class="plain">%s</ul><a class="xlink" href="#skills">Ver tudo sobre skills %s</a></div>' % (badge('gear', 'sm dk'), esc(g['extra'][0]), ''.join('<li>%s</li>' % esc(t) for t in g['extra'][1]), ico('right', 'i ci')))
     ck = ''.join('<label class="ck"><input type="checkbox"><span>%s</span></label>' % ph(t) for t in g['check'])
@@ -292,14 +292,14 @@ def screen():
 
 START = [('Abra o Claude', 'Use o aplicativo Claude do computador ou o site claude.ai, no navegador.'),
          ('Entre com a conta da empresa', 'Nunca com a conta pessoal. No canto de baixo da barra lateral aparecem o seu nome e “REMO”.'),
-         ('Clique na caixa de mensagem', 'É a caixa “Como posso ajudar você hoje?”. Ali você escreve ou cola o prompt.'),
+         ('Clique na caixa de mensagem', 'É a caixa “Como posso ajudar você hoje?”. Ali você escreve o seu pedido ou cola um exemplo do manual para ajustar.'),
          ('Aperte Enter para enviar', 'A resposta aparece logo abaixo, no mesmo chat.')]
 GLOSS = [('Prompt', 'O texto que você escreve para o Claude: o seu pedido.'), ('Chat', 'A conversa com o Claude. Cada assunto, um chat.'), ('Anexar', 'Enviar um arquivo do computador para o chat, pelo botão “+”.'),
          ('.xlsx, .csv e .docx', '.xlsx e .csv são planilhas, que abrem no Excel. .docx é um arquivo do Word.'), ('Arquivo-modelo', 'Um arquivo pronto que serve de exemplo de formato.'), ('Layout', 'A aparência do documento: margens, logotipo e tabelas.'),
          ('Cowork', 'O modo do Claude que trabalha numa pasta do computador.'), ('Extensão', 'Um programa pequeno instalado dentro do Chrome.'), ('Skill', 'Uma instrução pronta, guardada, para uma tarefa que se repete.')]
 MUST = '<p class="mustbar"><span class="ob">Obrigatório</span><span>O Claude prepara. Você confere o resultado e decide.</span></p>'
-LEARN = [('Escolha uma tarefa pequena de hoje', 'Algo que você já sabe fazer. Assim você consegue conferir.'), ('Peça ao Claude', 'Use um prompt pronto do guia da tarefa.'), ('Não ficou bom? Diga o que faltou', 'No mesmo chat, em uma frase.'),
-         ('Ficou bom? Guarde o prompt', 'Clique na estrela do prompt. Ele vai para os seus favoritos.'), ('Travou? Pergunte ao próprio Claude', 'Use uma das perguntas abaixo.')]
+LEARN = [('Escolha uma tarefa pequena de hoje', 'Algo que você já sabe fazer. Assim você consegue conferir.'), ('Peça ao Claude', 'Parta de um exemplo do guia da tarefa e ajuste ao seu caso.'), ('Não ficou bom? Diga o que faltou', 'No mesmo chat, em uma frase.'),
+         ('Ficou bom? Guarde o exemplo', 'Clique na estrela do exemplo que você usou. Ele vai para os seus favoritos.'), ('Travou? Pergunte ao próprio Claude', 'Parta de uma das perguntas abaixo.')]
 
 
 def anatomy():
@@ -308,21 +308,21 @@ def anatomy():
             ('fmt', 'Tom formal e cordial, em até 6 linhas, com assunto e a assinatura “Equipe Comercial”. Não prometa desconto nem outro prazo.'),
             ('exe', 'Siga o estilo deste e-mail que já enviamos: [cole um e-mail antigo]')]
     key = [('ctx', 'users', 'Contexto', 'Quem você é e qual a situação.'), ('tar', 'bolt', 'Tarefa', 'O que o Claude deve fazer.'), ('fmt', 'doc', 'Formato', 'Tom, tamanho e tipo de saída.'), ('exe', 'star', 'Exemplo', 'Algo para o Claude seguir: um texto parecido ou um dado que precisa aparecer.')]
-    return ('<div class="anat"><div class="line">%s</div><div class="akey">%s</div></div><p class="capt">Use como molde: troque a situação, os dados e o e-mail de exemplo pelos seus. Aqui vale dar detalhe. Os prompts prontos dos guias são curtos porque você completa os [colchetes].</p>'
+    return ('<div class="anat"><div class="line">%s</div><div class="akey">%s</div></div><p class="capt">Use como molde: troque a situação, os dados e o e-mail de exemplo pelos seus. Aqui vale dar detalhe. Os exemplos de prompt dos guias são curtos: são um ponto de partida. Complete com o seu caso, usando estas 4 partes.</p>'
             % (' '.join('<span class="seg c-%s">%s</span>' % s for s in segs), ''.join('<div class="ak"><span class="akb c-%s">%s</span><b>%s</b>%s</div>' % (c, ico(i), t, d) for c, i, t, d in key)))
 
 
 V = []
 # inicio
 goals = ''.join('<a class="goal" href="#%s">%s<span><b>%s</b><small>Guia %d · %s</small></span>%s</a>' % (gid(i), badge(g['icon']), esc(g['goal']), i + 1, esc(g['short']), ico('right', 'i ci')) for i, g in enumerate(G))
-path = ''.join('<div class="pstep"><div class="pn">%d</div>%s</div>' % (i + 1, t) for i, t in enumerate(['Escolha a tarefa.', 'Siga o passo a passo.', 'Copie um prompt, cole no Claude e ajuste.', 'Confira o resultado. É obrigatório.']))
+path = ''.join('<div class="pstep"><div class="pn">%d</div>%s</div>' % (i + 1, t) for i, t in enumerate(['Escolha a tarefa.', 'Siga o passo a passo.', 'Copie um exemplo de prompt e ajuste ao seu caso.', 'Confira o resultado. É obrigatório.']))
 V.append('<section class="view" id="inicio" data-title="Início">'
-         '<div class="hero">%s<div class="eyebrow">Remo Polímeros · Manual interno</div><h1 tabindex="-1">Manual de uso do Claude</h1><p>Regras, passos e prompts prontos para as tarefas do dia a dia.</p><div class="hcl">%s<span>Oi! Eu sou o Claude. Escolha uma tarefa abaixo.</span></div><div class="hlinks"><a class="cont" id="cont" href="#inicio" hidden></a><a class="cont favl" id="favl" href="#prompts?f=fav" hidden></a></div></div>'
-         '<button class="tthumb" id="tourb" type="button" aria-label="Assistir: conheça o manual em 2 minutos, com narração"><span class="tts">@@CLAWD@@<span class="ttb">Oi! Eu mostro como usar o manual.</span><span class="ttp"></span></span><span class="ttl"><i class="tteye">Vídeo com narração · 1 min 13 s</i><b>Conheça o manual em 2 minutos</b><small>O Claude mostra como achar a sua tarefa, copiar um prompt pronto e conferir o resultado.</small><span class="ttgo">Assistir agora</span></span></button>'
+         '<div class="hero">%s<div class="eyebrow">Remo Polímeros · Manual interno</div><h1 tabindex="-1">Manual de uso do Claude</h1><p>Regras, passos e exemplos de prompt para as tarefas do dia a dia.</p><div class="hcl">%s<span>Oi! Eu sou o Claude. Escolha uma tarefa abaixo.</span></div><div class="hlinks"><a class="cont" id="cont" href="#inicio" hidden></a><a class="cont favl" id="favl" href="#prompts?f=fav" hidden></a></div></div>'
+         '<button class="tthumb" id="tourb" type="button" aria-label="Assistir: conheça o manual em 2 minutos, com narração"><span class="tts">@@CLAWD@@<span class="ttb">Oi! Eu mostro como usar o manual.</span><span class="ttp"></span></span><span class="ttl"><i class="tteye">Vídeo com narração · 1 min 13 s</i><b>Conheça o manual em 2 minutos</b><small>O Claude mostra como achar a sua tarefa, partir de um exemplo de prompt e conferir o resultado.</small><span class="ttgo">Assistir agora</span></span></button>'
          '%s'
          '<div class="lbl" id="guias">O que você quer fazer?</div><div class="goals">%s</div>'
-         '<div class="lbl">Como usar este manual</div><p class="lead2">Este manual reúne as regras, os passos e os prompts de cada tarefa. Use sempre que tiver uma dúvida. Prompt é o texto que você escreve para o Claude: o seu pedido.</p><div class="path">%s</div>'
-         '<div class="more"><a href="#primeiros">%s<span><b>Primeiros passos</b>A tela, o prompt e o ajuste da resposta.</span></a><a href="#skills">%s<span><b>Skills</b>Instruções prontas para tarefas que se repetem.</span></a><a href="#aprender">%s<span><b>Aprender sozinho</b>Perguntas para fazer ao próprio Claude.</span></a><a href="#prompts">%s<span><b>Prompts prontos</b>Todos os prompts do manual, com filtro e favoritos.</span></a></div>'
+         '<div class="lbl">Como usar este manual</div><p class="lead2">Este manual reúne as regras, os passos e os exemplos de prompt de cada tarefa. Use sempre que tiver uma dúvida. Prompt é o texto que você escreve para o Claude: o seu pedido. Os exemplos mostram um jeito de pedir: copie, troque os [colchetes] e ajuste ao seu caso. As regras, os limites e a conferência não mudam.</p><div class="path">%s</div>'
+         '<div class="more"><a href="#primeiros">%s<span><b>Primeiros passos</b>A tela, o prompt e o ajuste da resposta.</span></a><a href="#skills">%s<span><b>Skills</b>Instruções prontas para tarefas que se repetem.</span></a><a href="#aprender">%s<span><b>Aprender sozinho</b>Perguntas para fazer ao próprio Claude.</span></a><a href="#prompts">%s<span><b>Exemplos de prompt</b>Todos os exemplos do manual, com filtro e favoritos.</span></a></div>'
          '</section>' % (spark('spark logo'), clawd(), gold(), goals, path, badge('play', 'sm'), badge('gear', 'sm'), badge('bulb', 'sm'), badge('chat', 'sm')))
 # regras
 V.append('<section class="view" id="regras" data-title="Regras de uso"><nav class="crumb"><a href="#inicio">Início</a><span>›</span><b>Regras de uso</b></nav>'
@@ -333,8 +333,8 @@ V.append('<section class="view" id="regras" data-title="Regras de uso"><nav clas
 V[-1] = V[-1].replace('id="regra-de-ouro"', 'id="regra-de-ouro-2"')
 # primeiros passos
 PREF = ('<div class="lbl" id="pp-regra">A regra que vale para todo prompt</div>'
-        '<p class="lead2">Os prompts prontos são curtos. O que vale para todos eles você guarda uma vez só, nas preferências do Claude. Abra Configurações › Geral, procure o campo de preferências pessoais e cole o texto abaixo. O Claude passa a seguir essa regra em todos os chats.</p>'
-        + pcard('Preferências pessoais · cole uma vez', 'Use só os arquivos, páginas e textos que eu enviar. Não invente dados nem complete o que não estiver escrito. Se não encontrar uma informação, escreva “não encontrado”; se não der para ler, escreva “incerto”. Não salve, não envie e não apague nada sem eu pedir.', 'pp-pref')
+        '<p class="lead2">Os exemplos de prompt são curtos. O que vale para qualquer pedido seu você guarda uma vez só, nas preferências do Claude. Abra Configurações › Geral, procure o campo de preferências pessoais e cole o texto abaixo. O Claude passa a seguir essa regra em todos os chats.</p>'
+        + pcard('Preferências pessoais · cole uma vez, como está', 'Use só os arquivos, páginas e textos que eu enviar. Não invente dados nem complete o que não estiver escrito. Se não encontrar uma informação, escreva “não encontrado”; se não der para ler, escreva “incerto”. Não salve, não envie e não apague nada sem eu pedir.', 'pp-pref', fav=False)
         + '<p class="capt">Os nomes do menu podem ser diferentes. Mesmo com a regra guardada, a conferência continua obrigatória.</p>')
 V.append('<section class="view" id="primeiros" data-title="Primeiros passos"><nav class="crumb"><a href="#inicio">Início</a><span>›</span><b>Primeiros passos</b></nav>'
          '<div class="sh"><span class="n">%s</span><div><h1 tabindex="-1">Primeiros passos</h1><p class="shs">A tela, o prompt e o ajuste da resposta.</p></div></div>'
@@ -376,7 +376,7 @@ sk_anat = ('<div class="skfile"><div class="wbar"><i></i><i></i><i></i><span cla
            '<div><i class="c-exe"></i><b>Arquivos de apoio</b>Opcional: um modelo, uma tabela ou um exemplo.</div></div>')
 sk_steps = [('Escolha uma tarefa que se repete', 'Uma tarefa que você faz toda semana, sempre do mesmo jeito.'),
             ('Faça a tarefa uma vez com o Claude', 'Ajuste no chat até o resultado ficar certo.'),
-            ('Peça a skill no mesmo chat', 'Cole o prompt “Criar a partir do chat”. O Claude responde com as instruções da skill.'),
+            ('Peça a skill no mesmo chat', 'Parta do exemplo “Criar a partir do chat” e ajuste ao seu caso. O Claude responde com as instruções da skill, para você revisar antes de salvar.'),
             ('Revise as instruções', 'Leia as instruções que o Claude escreveu. Peça a correção no chat. Exemplo: “No passo 2, agrupe por mês, não por cliente.”'),
             ('Teste com um caso novo', 'Use a skill com outro arquivo e confira o resultado.'),
             ('Para a equipe usar, a skill precisa ser publicada', 'Quem publica é quem administra a conta do Claude na empresa.')]
@@ -391,15 +391,15 @@ sk_vs = ('<div class="skvs"><div class="skv"><div class="pl">Sem skill</div><p c
 V.append('<section class="view" id="skills" data-title="Skills"><nav class="crumb"><a href="#inicio">Início</a><span>›</span><b>Skills</b></nav>'
          '<div class="skhero"><div class="tag">Para depois dos guias</div><h1 tabindex="-1">Skills: instruções prontas para tarefas que se repetem</h1>'
          '<p>Uma skill ensina o Claude a fazer uma tarefa do seu jeito. Você explica uma vez. Depois, o prompt fica curto.</p>%s</div>'
-         '<div class="tabs" role="navigation" aria-label="Partes desta tela"><a href="#sk-o-que">O que muda</a><a href="#sk-quando">Quando vale</a><a href="#sk-tipos">Exemplos</a><a href="#sk-anatomia">Por dentro</a><a href="#sk-usar">Como usar</a><a href="#sk-criar">Como criar</a><a href="#sk-prompts">Prompts</a><a href="#sk-conferir">Conferir</a></div>'
+         '<div class="tabs" role="navigation" aria-label="Partes desta tela"><a href="#sk-o-que">O que muda</a><a href="#sk-quando">Quando vale</a><a href="#sk-tipos">Exemplos</a><a href="#sk-anatomia">Por dentro</a><a href="#sk-usar">Como usar</a><a href="#sk-criar">Como criar</a><a href="#sk-prompts">Exemplos de prompt</a><a href="#sk-conferir">Conferir</a></div>'
          '<div class="lbl" id="sk-o-que">O que muda com uma skill</div>%s'
          '<div class="lbl" id="sk-quando">Quando vale criar uma skill</div><div class="skwhen"><div class="skw yes"><b>%s Vale a pena</b><ul class="plain"><li>A tarefa se repete toda semana ou todo mês.</li><li>O formato da entrega é sempre o mesmo.</li><li>Você explica as mesmas regras toda vez.</li><li>Outras pessoas do setor fazem a mesma tarefa.</li></ul></div>'
-         '<div class="skw no"><b>%s Não vale a pena</b><ul class="plain"><li>A tarefa é feita uma vez só.</li><li>Cada caso pede uma decisão diferente.</li><li>Um prompt pronto já resolve.</li></ul></div></div>'
+         '<div class="skw no"><b>%s Não vale a pena</b><ul class="plain"><li>A tarefa é feita uma vez só.</li><li>Cada caso pede uma decisão diferente.</li><li>Um pedido curto no chat já resolve.</li></ul></div></div>'
          '<div class="lbl" id="sk-tipos">Exemplos de skill</div><div class="skgrid">%s</div>'
          '<div class="lbl" id="sk-anatomia">Como é uma skill por dentro</div><p class="lead2">Você não precisa escrever este arquivo: o Claude escreve para você. Veja só para entender. Uma skill é uma pasta com 4 partes: três ficam no arquivo de instruções (SKILL.md) e a quarta são os arquivos de apoio. Aqui as cores marcam as partes da skill, não as partes do prompt.</p>%s'
          '<div class="lbl" id="sk-usar">Como usar uma skill</div><div class="flow">%s</div>'
          '<div class="lbl" id="sk-criar">Como criar uma skill</div><ol class="tl big">%s</ol>%s'
-         '<div class="lbl" id="sk-prompts">Prompts prontos</div><div class="pgrid">%s</div>'
+         '<div class="lbl" id="sk-prompts">Exemplos de prompt</div><p class="lead2">Um jeito de pedir: copie, troque os [colchetes] e ajuste ao seu caso. Mantenha sempre os limites que o exemplo já traz.</p><div class="pgrid">%s</div>'
          '<div class="g2 ce"><div class="okc" id="sk-conferir"><div class="ch">%s<span class="ct">A skill não dispensa a conferência</span><span class="ob">Obrigatório</span></div><ul class="plain"><li>Confira o resultado de toda execução, como em qualquer tarefa.</li><li>Teste a skill de novo quando o arquivo-modelo ou a planilha mudar.</li></ul></div>'
          '<div class="errc" id="sk-erros"><div class="ch">%s<span class="ct">Erros comuns</span></div>'
          '<div class="er" id="sk-e-0"><b>O Claude não usou a skill</b><span>A descrição está vaga. Diga na descrição quando a skill deve ser usada.</span></div>'
@@ -423,36 +423,36 @@ APFIX = {'Meu prompt não deu certo. Como eu melhoro?': 'Este prompt não deu ce
 AP_TXT = [
     'Eu trabalho com [sua rotina]. Liste até 5 tarefas dessa rotina em que você pode me ajudar e o que eu preciso te dar em cada uma.',
     'Este prompt não deu certo. Eu queria [o resultado esperado]. Diga o que ficou vago e reescreva o prompt. Prompt: [cole o prompt]',
-    'Eu faço [tarefa] todo dia. Em que passos você pode me ajudar? Dê um prompt pronto para cada passo.',
-    'Que análises dá para fazer só com as colunas desta planilha? Liste até 5, com um prompt pronto para cada.',
+    'Eu faço [tarefa] todo dia. Em que passos você pode me ajudar? Dê um exemplo de prompt para cada passo.',
+    'Que análises dá para fazer só com as colunas desta planilha? Liste até 5, com um exemplo de prompt para cada.',
     'Explique passo a passo, em palavras simples, o que esta fórmula faz. Não reescreva a fórmula. Fórmula: [cole a fórmula aqui]',
     'Que coluna eu uso como chave para comparar estas duas planilhas? Ela precisa existir nas duas e não se repetir.',
     'Como eu confiro, sozinho no Excel, se você não deixou passar nenhuma diferença na comparação acima? Dê até 5 passos curtos.',
     'Que campos você consegue extrair deste documento? Liste com um exemplo de valor, sem fazer a extração completa.',
-    'Escreva um prompt para eu extrair [campos] de todo documento do tipo [nota fiscal], numa tabela. Entregue só o prompt, pronto para copiar.',
+    'Escreva um prompt para eu extrair [campos] de todo documento do tipo [nota fiscal], numa tabela. Entregue só o prompt.',
     'Descreva o tom do e-mail abaixo em até 5 regras curtas e me dê uma frase para pedir esse tom nos meus prompts. E-mail: [cole um e-mail]',
     'O que você consegue fazer com os arquivos desta pasta? Liste até 5 tarefas, sem fazer nenhuma agora. Não apague nenhum arquivo.',
-    'Como eu transformo esta tarefa numa tarefa agendada: [tarefa]? Explique os passos e o prompt exato, sem agendar nada agora.',
+    'Como eu transformo esta tarefa numa tarefa agendada: [tarefa]? Explique os passos e sugira o prompt, sem agendar nada agora.',
 ]
 assert len(AP_TXT) == len(rows)
 AP = [(r[0], t) for r, t in zip(rows, AP_TXT)]
 V.append('<section class="view" id="aprender" data-title="Aprender sozinho"><nav class="crumb"><a href="#inicio">Início</a><span>›</span><b>Aprender sozinho</b></nav>'
          '<div class="sh"><span class="n">%s</span><div><h1 tabindex="-1">Aprender sozinho</h1><p class="shs">Ninguém aprende o Claude só lendo. Você aprende usando, 10 minutos por vez.</p></div></div>'
          '<div class="lbl" id="ap-metodo">Um jeito de praticar</div><ol class="tl big">%s</ol><p class="lead2 acc">Você não quebra nada ao perguntar. O único erro é usar a resposta sem conferir.</p>%s'
-         '<div class="lbl" id="ap-perguntas">Perguntas para fazer ao Claude</div><p class="lead2">O Claude ensina a usar o próprio Claude. Troque o que está entre [colchetes] pelo seu caso.</p>@@MUST@@<div class="pgrid light">%s</div></section>'
+         '<div class="lbl" id="ap-perguntas">Perguntas para fazer ao Claude</div><p class="lead2">O Claude ensina a usar o próprio Claude. Use as perguntas como exemplo: troque o que está entre [colchetes] e ajuste ao seu caso.</p>@@MUST@@<div class="pgrid light">%s</div></section>'
          % (ico('bulb', 'i shi'), ''.join('<li id="ap-s-%d"><b>%s</b><span>%s</span></li>' % (k, esc(a), esc(b)) for k, (a, b) in enumerate(LEARN)), tipc('Não achou a resposta neste manual? Pergunte direto ao Claude. A resposta dele também precisa de conferência.'), ''.join(pcard(a, b, 'a-%d' % k) for k, (a, b) in enumerate(AP))))
 # biblioteca
 chips = '<button type="button" class="fc on" data-g="0">Todos</button><button type="button" class="fc fcf" data-g="fav">%s Favoritos</button>' % ico('star', 'i ci') + ''.join('<button type="button" class="fc" data-g="%d">%d · %s</button>' % (i + 1, i + 1, esc(g['short'])) for i, g in enumerate(G)) + '<button type="button" class="fc" data-g="sk">Skills</button><button type="button" class="fc" data-g="ap">Aprender sozinho</button>'
 lib = ''.join(pcard('Guia %d · %s' % (i + 1, a), b, 'l-%d-%d' % (i + 1, k), i + 1) for i, g in enumerate(G) for k, (a, b) in enumerate(g['prompts']))
 lib += ''.join(pcard('Skills · ' + a, b, 'l-sk-%d' % k, 'sk') for k, (a, b) in enumerate(sk_prompts)) + ''.join(pcard('Aprender sozinho', b, 'l-ap-%d' % k, 'ap') for k, (a, b) in enumerate(AP))
-V.append('<section class="view" id="prompts" data-title="Prompts prontos"><nav class="crumb"><a href="#inicio">Início</a><span>›</span><b>Prompts prontos</b></nav>'
-         '<div class="sh"><span class="n">%s</span><div><h1 tabindex="-1">Prompts prontos</h1><p class="shs">Todos os prompts do manual. Clique em Copiar, cole no Claude e troque o que está entre [colchetes]. A estrela guarda o prompt nos seus favoritos.</p></div></div>@@MUST@@'
-         '<div class="filt" role="group" aria-label="Filtrar os prompts">%s</div><p class="cnt" id="cnt" aria-live="polite"></p><div class="pgrid light" id="lib">%s</div>'
-         '<div class="empty" id="lempty" hidden>%s<p>Nenhum prompt neste filtro.</p></div></section>' % (ico('chat', 'i shi'), chips, lib, clawd()))
+V.append('<section class="view" id="prompts" data-title="Exemplos de prompt"><nav class="crumb"><a href="#inicio">Início</a><span>›</span><b>Exemplos de prompt</b></nav>'
+         '<div class="sh"><span class="n">%s</span><div><h1 tabindex="-1">Exemplos de prompt</h1><p class="shs">Todos os exemplos de prompt do manual. Copie, troque o que está entre [colchetes] e ajuste ao seu caso. Mantenha sempre os limites, como “Não salve” e “Não apague nenhum arquivo”. A estrela guarda o exemplo nos seus favoritos.</p></div></div>@@MUST@@'
+         '<div class="filt" role="group" aria-label="Filtrar os exemplos">%s</div><p class="cnt" id="cnt" aria-live="polite"></p><div class="pgrid light" id="lib">%s</div>'
+         '<div class="empty" id="lempty" hidden>%s<p>Nenhum exemplo neste filtro.</p></div></section>' % (ico('chat', 'i shi'), chips, lib, clawd()))
 
 
 
-for vid, args in [('regras', ('inicio', 'Início', 'primeiros', 'Primeiros passos')), ('aprender', ('skills', 'Skills', 'prompts', 'Prompts prontos')), ('prompts', ('aprender', 'Aprender sozinho', 'inicio', 'Início'))]:
+for vid, args in [('regras', ('inicio', 'Início', 'primeiros', 'Primeiros passos')), ('aprender', ('skills', 'Skills', 'prompts', 'Exemplos de prompt')), ('prompts', ('aprender', 'Aprender sozinho', 'inicio', 'Início'))]:
     for i, v in enumerate(V):
         if v.startswith('<section class="view" id="%s"' % vid):
             assert v.endswith('</section>')
@@ -460,13 +460,13 @@ for vid, args in [('regras', ('inicio', 'Início', 'primeiros', 'Primeiros passo
 
 HS = ('<form class="hs" id="hs" role="search"><label class="sr" for="hq">Buscar no manual</label>%s'
       '<input id="hq" type="search" placeholder="Buscar tarefa ou prompt. Exemplo: planilha" autocomplete="off"><button type="submit">Buscar</button></form>') % ico('search', 'i hsi')
-mark = '<p>Regras, passos e prompts prontos para as tarefas do dia a dia.</p>'
+mark = '<p>Regras, passos e exemplos de prompt para as tarefas do dia a dia.</p>'
 assert mark in V[0]
 V[0] = V[0].replace(mark, mark + HS, 1)
 SUG = ['planilha', 'comparar', 'PDF', 'e-mail', 'modelo Word', 'pasta', 'formulário', 'Protheus', 'fórmula', 'skill']
 KINDS = [('', 'Tudo'), ('Guia', 'Guias'), ('Prompt', 'Prompts'), ('Passo', 'Passos'), ('Erro comum', 'Erros comuns'), ('Seção', 'Seções')]
 V.insert(1, '<section class="view" id="buscar" data-title="Buscar"><nav class="crumb"><a href="#inicio">Início</a><span>›</span><b>Buscar</b></nav>'
-         '<div class="sbox">%s<h1 tabindex="-1">O que você procura?</h1><p>Digite uma tarefa, um tipo de arquivo ou uma palavra do prompt.</p>'
+         '<div class="sbox">%s<h1 tabindex="-1">O que você procura?</h1><p>Digite uma tarefa, um tipo de arquivo ou uma palavra de um prompt.</p>'
          '<div class="sfield">%s<label class="sr" for="bq">Buscar no manual</label><input id="bq" type="search" placeholder="Exemplo: comparar planilhas" autocomplete="off" aria-describedby="bcount"><button type="button" id="bclear" aria-label="Limpar a busca" hidden>%s</button></div>'
          '<div class="sug"><span>Sugestões</span>%s</div></div>'
          '<div class="filt" id="bkinds" role="group" aria-label="Filtrar por tipo" hidden>%s</div>'
@@ -479,7 +479,7 @@ V.insert(1, '<section class="view" id="buscar" data-title="Buscar"><nav class="c
 nav = [('inicio', 'home', 'Início'), ('buscar', 'search', 'Buscar'), ('regras', 'lock', 'Regras de uso'), ('primeiros', 'play', 'Primeiros passos')]
 navh = ''.join('<a href="#%s" data-v="%s">%s%s</a>' % (a, a, ico(b, 'i ni'), c) for a, b, c in nav)
 navh += '<div class="nh">Guias</div>' + ''.join('<a href="#%s" data-v="%s"><span class="nn">%d</span>%s</a>' % (gid(i), gid(i), i + 1, esc(g['short'])) for i, g in enumerate(G))
-navh += '<div class="nh">Mais</div>' + ''.join('<a href="#%s" data-v="%s">%s%s</a>' % (a, a, ico(b, 'i ni'), c) for a, b, c in [('skills', 'gear', 'Skills'), ('aprender', 'bulb', 'Aprender sozinho'), ('prompts', 'chat', 'Prompts prontos')])
+navh += '<div class="nh">Mais</div>' + ''.join('<a href="#%s" data-v="%s">%s%s</a>' % (a, a, ico(b, 'i ni'), c) for a, b, c in [('skills', 'gear', 'Skills'), ('aprender', 'bulb', 'Aprender sozinho'), ('prompts', 'chat', 'Exemplos de prompt')])
 navh += '<a href="#prompts?f=fav" id="favnav">%sMeus favoritos<span class="favn" id="favn"></span></a>' % ico('star', 'i ni')
 
 body = '\n'.join(V).replace('@@MUST@@', MUST).replace('@@CLAWD@@', clawd('tclw')).replace('@@PREF@@', PREF).replace('<nav class="crumb">', '<nav class="crumb" aria-label="Você está em">')
@@ -492,14 +492,14 @@ page = '''<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Manual de uso do Claude · Remo Polímeros</title>
-<meta name="description" content="Manual interno da Remo Polímeros: regras, passos e prompts prontos para usar o Claude no trabalho.">
+<meta name="description" content="Manual interno da Remo Polímeros: regras, passos e exemplos de prompt para usar o Claude no trabalho.">
 <meta name="theme-color" content="#141413">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Remo Polímeros">
 <meta property="og:url" content="https://luizmiguelbastos.github.io/manual-claude/">
 <meta property="og:title" content="Manual de uso do Claude · Remo Polímeros">
-<meta property="og:description" content="Regras, passos e prompts prontos para as tarefas do dia a dia.">
+<meta property="og:description" content="Regras, passos e exemplos de prompt para as tarefas do dia a dia.">
 <meta property="og:image" content="https://luizmiguelbastos.github.io/manual-claude/assets/og.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">

@@ -1,5 +1,5 @@
 """Gera assets/og.png (1200x630), favicon-64.png e apple-touch-icon.png com o Edge headless."""
-import os, subprocess, sys
+import os, subprocess, sys, tempfile
 
 
 def clawd(cls='c'):
@@ -23,7 +23,7 @@ h1{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:76px;lin
 p{font-size:29px;line-height:1.35;margin:0;color:#C9C6BC;max-width:560px}
 .bar{position:absolute;left:0;right:0;bottom:0;height:14px;background:#D97757}
 </style></head><body><div class="grid"></div><div class="wrap"><div class="cl">%s</div>
-<div><span class="tag">Remo Polímeros</span><h1>Manual de uso do Claude</h1><p>Regras, passos e prompts prontos para as tarefas do dia a dia.</p></div></div><div class="bar"></div></body></html>''' % (FONTS, clawd('c'))
+<div><span class="tag">Remo Polímeros</span><h1>Manual de uso do Claude</h1><p>Regras, passos e exemplos de prompt para as tarefas do dia a dia.</p></div></div><div class="bar"></div></body></html>''' % (FONTS, clawd('c'))
 
 icon = '''<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;width:%dpx;height:%dpx;overflow:hidden;background:%s}
 body{display:flex;align-items:center;justify-content:center}svg{width:%d%%;fill:#D97757}</style></head><body>%s</body></html>'''
@@ -32,8 +32,8 @@ body{display:flex;align-items:center;justify-content:center}svg{width:%d%%;fill:
 def shot(html, name, w, h, wait=True):
     src = os.path.join(here, '_' + name + '.html')
     open(src, 'w', encoding='utf-8').write(html)
-    dst = os.path.join(out, 'assets', name)
-    args = [EDGE, '--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
+    dst = os.path.abspath(os.path.join(out, 'assets', name))
+    args = [EDGE, '--headless=new', '--user-data-dir=' + os.path.join(tempfile.gettempdir(), 'og_build_edge'), '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
             '--window-size=%d,%d' % (w, h), '--default-background-color=00000000', '--screenshot=' + dst]
     if wait:
         args.append('--virtual-time-budget=6000')
