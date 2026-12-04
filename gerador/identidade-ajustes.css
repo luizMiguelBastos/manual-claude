@@ -106,10 +106,14 @@
     content:""; display:block; position:absolute; left:100%; right:auto; top:50%; bottom:auto;
     width:var(--gap-h, var(--grid-gap)); height:14px; margin:-7px 0 0; border:0; border-radius:0; z-index:2; pointer-events:none;
     background:var(--arw, var(--g-mid));
-    -webkit-mask:var(--chev-r) right center / 9px 14px no-repeat, linear-gradient(#000 0 0) left center / calc(100% - 3px) 2.5px no-repeat;
-            mask:var(--chev-r) right center / 9px 14px no-repeat, linear-gradient(#000 0 0) left center / calc(100% - 3px) 2.5px no-repeat}
+    -webkit-mask:var(--chev-r) right 7px center / 9px 14px no-repeat, linear-gradient(#000 0 0) left 3px center / calc(100% - 20px) 2.5px no-repeat;
+            mask:var(--chev-r) right 7px center / 9px 14px no-repeat, linear-gradient(#000 0 0) left 3px center / calc(100% - 20px) 2.5px no-repeat}
   .pstep, .itc{--arw:var(--coral-300)}
-  #aprender .lbl#ap-metodo + ol.tl.big li{--gap-h:var(--s-4); --arw:var(--coral-300)}
+  /* cards em sequência: vão maior entre eles, para a seta respirar (folga antes da ponta) */
+  #primeiros ol.tl.big, .path, .iter, .flow{column-gap:44px; --gap-h:44px}
+  #primeiros ol.tl.big li, .pstep, .itc, .flow .fn{--gap-h:44px}
+  #aprender .lbl#ap-metodo + ol.tl.big li{--gap-h:34px; --arw:var(--coral-300)}
+  @media (min-width:1280px){ #aprender .lbl#ap-metodo + ol.tl.big{gap:34px} }
 
   /* "Antes de começar": na grade de 2 colunas, só entre os cards da mesma linha */
   #primeiros ol.tl.big li:nth-child(2n)::after, #primeiros ol.tl.big li:last-child::after{display:none}
@@ -123,30 +127,30 @@
 
   /* --- seta para baixo (cards empilhados) --- */
   @media (max-width:599px){
-    #primeiros ol.tl.big{gap:var(--s-5)}
-    #primeiros ol.tl.big li::after, #primeiros ol.tl.big li:nth-child(2n)::after{display:block; left:50%; top:100%; width:14px; height:var(--s-5); margin:0 0 0 -7px;
-      -webkit-mask:var(--chev-d) center bottom / 14px 9px no-repeat, linear-gradient(#000 0 0) center top / 2.5px calc(100% - 3px) no-repeat;
-              mask:var(--chev-d) center bottom / 14px 9px no-repeat, linear-gradient(#000 0 0) center top / 2.5px calc(100% - 3px) no-repeat}
+    #primeiros ol.tl.big{gap:var(--s-7)}
+    #primeiros ol.tl.big li::after, #primeiros ol.tl.big li:nth-child(2n)::after{display:block; left:50%; top:100%; width:14px; height:var(--s-7); margin:0 0 0 -7px; background:var(--arw, var(--g-mid));
+      -webkit-mask:var(--chev-d) center bottom 7px / 14px 9px no-repeat, linear-gradient(#000 0 0) center top 3px / 2.5px calc(100% - 20px) no-repeat;
+              mask:var(--chev-d) center bottom 7px / 14px 9px no-repeat, linear-gradient(#000 0 0) center top 3px / 2.5px calc(100% - 20px) no-repeat}
     #primeiros ol.tl.big li:last-child::after{display:none}
-    .itc:nth-child(-n+3)::after{left:50%; right:auto; top:100%; width:14px; height:var(--s-6); margin:0 0 0 -7px; border:0; border-radius:0; transform:none;
+    .itc:nth-child(-n+3)::after{left:50%; right:auto; top:100%; width:14px; height:var(--s-7); margin:0 0 0 -7px; border:0; border-radius:0; transform:none;
       background:var(--coral-300);
-      -webkit-mask:var(--chev-d) center bottom / 14px 9px no-repeat, linear-gradient(#000 0 0) center top / 2.5px calc(100% - 3px) no-repeat;
-              mask:var(--chev-d) center bottom / 14px 9px no-repeat, linear-gradient(#000 0 0) center top / 2.5px calc(100% - 3px) no-repeat}
+      -webkit-mask:var(--chev-d) center bottom 7px / 14px 9px no-repeat, linear-gradient(#000 0 0) center top 3px / 2.5px calc(100% - 20px) no-repeat;
+              mask:var(--chev-d) center bottom 7px / 14px 9px no-repeat, linear-gradient(#000 0 0) center top 3px / 2.5px calc(100% - 20px) no-repeat}
   }
   @media (max-width:899px){
-    .path, .flow{gap:var(--s-5)}
-    .pstep::before, .flow .fn:not(:last-child)::after{left:50%; top:100%; width:14px; height:var(--s-5); margin:0 0 0 -7px; transform:none;
-      -webkit-mask:var(--chev-d) center bottom / 14px 9px no-repeat, linear-gradient(#000 0 0) center top / 2.5px calc(100% - 3px) no-repeat;
-              mask:var(--chev-d) center bottom / 14px 9px no-repeat, linear-gradient(#000 0 0) center top / 2.5px calc(100% - 3px) no-repeat}
+    .path, .flow{gap:var(--s-7)}
+    .pstep::before, .flow .fn:not(:last-child)::after{left:50%; top:100%; width:14px; height:var(--s-7); margin:0 0 0 -7px; transform:none;
+      -webkit-mask:var(--chev-d) center bottom 7px / 14px 9px no-repeat, linear-gradient(#000 0 0) center top 3px / 2.5px calc(100% - 20px) no-repeat;
+              mask:var(--chev-d) center bottom 7px / 14px 9px no-repeat, linear-gradient(#000 0 0) center top 3px / 2.5px calc(100% - 20px) no-repeat}
     .pstep:last-child::before{display:none}
   }
   @media (min-width:1061px) and (max-width:1279px){ .pstep:nth-child(2)::before{display:none} }
 
   /* --- passo a passo dos guias (lista vertical): seta do número até o próximo número --- */
-  ol.tl.big li::after{left:calc(var(--s-4) + 13px); top:calc(var(--s-4) + 44px); bottom:calc(-1 * var(--s-4) + 3px); width:14px; height:auto;
+  ol.tl.big li::after{left:calc(var(--s-4) + 13px); top:calc(var(--s-4) + 44px); bottom:calc(-1 * var(--s-4) + 2px); width:14px; height:auto;
     background:var(--g-mid);
-    -webkit-mask:var(--chev-d) center bottom / 14px 9px no-repeat, linear-gradient(#000 0 0) center top / 2.5px calc(100% - 3px) no-repeat;
-            mask:var(--chev-d) center bottom / 14px 9px no-repeat, linear-gradient(#000 0 0) center top / 2.5px calc(100% - 3px) no-repeat}
+    -webkit-mask:var(--chev-d) center bottom 7px / 14px 9px no-repeat, linear-gradient(#000 0 0) center top 3px / 2.5px calc(100% - 20px) no-repeat;
+            mask:var(--chev-d) center bottom 7px / 14px 9px no-repeat, linear-gradient(#000 0 0) center top 3px / 2.5px calc(100% - 20px) no-repeat}
   @media (max-width:599px){
     ol.tl.big li::after{left:calc(var(--s-3) + 9px); top:calc(var(--s-3) + 36px); bottom:calc(-1 * var(--s-3) + 3px)}
   }
