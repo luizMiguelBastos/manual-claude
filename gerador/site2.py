@@ -263,7 +263,7 @@ def guide_view(i, g):
         link = '<a class="xlink" href="%s">%s %s</a>' % (a['link'][0], esc(a['link'][1]), ico('right', 'i ci')) if a.get('link') else ''
         o.append('<div class="xbox altb" id="%s"><div class="ch">%s<span class="ct">%s</span></div><p class="altp">%s</p>%s<p class="altn">%s</p>%s</div>'
                  % (a['id'], badge('globe', 'sm dk'), esc(a['title']), esc(a['intro']), items if a.get('items') else '', esc(a['note']), link))
-    o.append('<div class="lbl" id="prompts-%d">Exemplos de prompt</div><p class="lead2">Um jeito de pedir: copie, troque os [colchetes] e ajuste ao seu caso. Mantenha sempre os limites que o exemplo já traz.</p><div class="pgrid">%s</div>' % (n, ''.join(pcard(a, b, 'p-%d-%d' % (n, k)) for k, (a, b) in enumerate(g['prompts']))))
+    o.append('<div class="lbl" id="prompts-%d">Exemplos de prompt</div><p class="lead2 exnote"><b>São exemplos simples, feitos para você se basear.</b> Para ter um bom resultado, adapte ao seu caso: troque os [colchetes], mude as palavras que precisar e acrescente o que faltar. Só não tire os limites que o exemplo já traz, como “Não salve”.</p><div class="pgrid">%s</div>' % (n, ''.join(pcard(a, b, 'p-%d-%d' % (n, k)) for k, (a, b) in enumerate(g['prompts']))))
     if g.get('extra'):
         o.append('<div class="xbox"><div class="ch">%s<span class="ct">%s</span></div><ul class="plain">%s</ul><a class="xlink" href="#skills">Ver tudo sobre skills %s</a></div>' % (badge('gear', 'sm dk'), esc(g['extra'][0]), ''.join('<li>%s</li>' % esc(t) for t in g['extra'][1]), ico('right', 'i ci')))
     ck = ''.join('<label class="ck"><input type="checkbox"><span>%s</span></label>' % ph(t) for t in g['check'])
@@ -297,6 +297,8 @@ def screen():
             % (sb, mn, ''.join('<button type="button" class="lg" data-k="%d"><b><span class="co">%d</span>%s</b>%s</button>' % (i + 1, i + 1, a, b) for i, (a, b) in enumerate(leg))))
 
 
+# ícone de cada card de "Antes de começar" (mesma ordem de START)
+START_ICO = ['globe', 'lock', 'chat', 'plane']
 START = [('Abra o Claude', 'Use o aplicativo Claude do computador ou o site claude.ai, no navegador.'),
          ('Entre com a conta da empresa', 'Nunca com a conta pessoal. No canto de baixo da barra lateral aparecem o seu nome e “REMO”.'),
          ('Clique na caixa de mensagem', 'É a caixa “Como posso ajudar você hoje?”. Ali você escreve o seu pedido ou cola um exemplo do manual para ajustar.'),
@@ -317,7 +319,7 @@ def anatomy():
             ('fmt', 'Tom formal e cordial, em até 6 linhas, com assunto e a assinatura “Equipe Comercial”. Não prometa desconto nem outro prazo.'),
             ('exe', 'Siga o estilo deste e-mail que já enviamos: [cole um e-mail antigo]')]
     key = [('ctx', 'users', 'Contexto', 'Quem você é e qual a situação.'), ('tar', 'bolt', 'Tarefa', 'O que o Claude deve fazer.'), ('fmt', 'doc', 'Formato', 'Tom, tamanho e tipo de saída.'), ('exe', 'star', 'Exemplo', 'Algo para o Claude seguir: um texto parecido ou um dado que precisa aparecer.')]
-    return ('<div class="anat"><div class="line">%s</div><div class="akey">%s</div></div><p class="capt note">Use como molde: troque a situação, os dados e o e-mail de exemplo pelos seus. Aqui vale dar detalhe. Os exemplos de prompt dos guias são curtos: são um ponto de partida. Complete com o seu caso, usando estas 4 partes.</p>'
+    return ('<div class="anat"><div class="line">%s</div><div class="akey">%s</div></div><p class="capt note">Use como molde: troque a situação, os dados e o e-mail de exemplo pelos seus. Aqui vale dar detalhe. Os exemplos de prompt dos guias são simples, feitos para você se basear: adapte ao seu caso, mudando palavras e completando com estas 4 partes.</p>'
             % (' '.join('<span class="seg c-%s">%s</span>' % s for s in segs), ''.join('<div class="ak"><span class="akb c-%s">%s</span><b>%s</b>%s</div>' % (c, ico(i), t, d) for c, i, t, d in key)))
 
 
@@ -332,7 +334,7 @@ V.append('<section class="view" id="inicio" data-title="Início">'
          '<div class="lbl" id="guias">O que você quer fazer?</div><div class="goals">%s</div>'
          '<button class="tthumb" id="tourb" type="button" aria-label="Assistir: conheça o manual em 2 minutos, com narração"><span class="tts">@@CLAWD@@<span class="ttb">Oi! Eu mostro como usar o manual.</span><span class="ttp"></span></span><span class="ttl"><i class="tteye">Vídeo com narração · 1 min 13 s</i><b>Conheça o manual em 2 minutos</b><small>O Claude mostra como achar a sua tarefa, partir de um exemplo de prompt e conferir o resultado.</small><span class="ttgo">Assistir agora</span></span></button>'
          '%s'
-         '<div class="lbl">Como usar este manual</div><p class="lead2">Este manual reúne as regras, os passos e os exemplos de prompt de cada tarefa. Use sempre que tiver uma dúvida.</p><p class="dfn"><b>Prompt</b> é o texto que você escreve para o Claude: o seu pedido.</p><p class="note note--lock">Os exemplos mostram um jeito de pedir: copie, troque os <span class="ph">[colchetes]</span> e ajuste ao seu caso. As regras, os limites e a conferência não mudam.</p><div class="path">%s</div>'
+         '<div class="lbl">Como usar este manual</div><p class="lead2">Este manual reúne as regras, os passos e os exemplos de prompt de cada tarefa. Use sempre que tiver uma dúvida.</p><p class="dfn"><b>Prompt</b> é o texto que você escreve para o Claude: o seu pedido.</p><p class="note note--lock">Os exemplos de prompt são simples, feitos para você se basear. Adapte ao seu caso: troque os <span class="ph">[colchetes]</span> e mude as palavras que precisar. As regras, os limites e a conferência não mudam.</p><div class="path">%s</div>'
          '<div class="more"><a href="#primeiros">%s<span><b>Primeiros passos</b>A tela, o prompt e o ajuste da resposta.</span></a><a href="#skills">%s<span><b>Skills</b>Instruções prontas para tarefas que se repetem.</span></a><a href="#aprender">%s<span><b>Aprender sozinho</b>Perguntas para fazer ao próprio Claude.</span></a><a href="#prompts">%s<span><b>Exemplos de prompt</b>Todos os exemplos do manual, com filtro e favoritos.</span></a></div>'
          '</section>' % (spark('spark logo'), clawd(blink=True), goals, gold(), path, badge('play', 'sm'), badge('gear', 'sm'), badge('bulb', 'sm'), badge('chat', 'sm')))
 # regras
@@ -343,9 +345,9 @@ V.append('<section class="view" id="regras" data-title="Regras de uso"><nav clas
             tipc('Na dúvida, não envie. Confira de novo ou pergunte a um colega.')))
 V[-1] = V[-1].replace('id="regra-de-ouro"', 'id="regra-de-ouro-2"')
 # primeiros passos
-PREF = ('<div class="lbl" id="pp-regra">A regra que vale para todo prompt</div>'
-        '<p class="lead2">Os exemplos de prompt são curtos. O que vale para qualquer pedido seu você guarda uma vez só, nas preferências do Claude. Abra Configurações › Geral, procure o campo de preferências pessoais e cole o texto abaixo. O Claude passa a seguir essa regra em todos os chats.</p>'
-        + pcard('Preferências pessoais · cole uma vez, como está', 'Use só os arquivos, páginas e textos que eu enviar. Não invente dados nem complete o que não estiver escrito. Se não encontrar uma informação, escreva “não encontrado”; se não der para ler, escreva “incerto”. Não salve, não envie e não apague nada sem eu pedir.', 'pp-pref', fav=False)
+PREF = ('<div class="lbl" id="pp-regra">Um exemplo de regra para todo prompt</div>'
+        '<p class="lead2">Se você repete os mesmos cuidados em todo pedido, pode guardá-los uma vez só, nas preferências do Claude. Abra Configurações › Geral e procure o campo de preferências pessoais. O texto abaixo é só um exemplo do que dá para escrever ali: adapte ao seu jeito de trabalhar antes de colar. O Claude passa a seguir essa regra em todos os chats.</p>'
+        + pcard('Exemplo de preferência · adapte antes de colar', 'Use só os arquivos, páginas e textos que eu enviar. Não invente dados nem complete o que não estiver escrito. Se não encontrar uma informação, escreva “não encontrado”; se não der para ler, escreva “incerto”. Não salve, não envie e não apague nada sem eu pedir.', 'pp-pref', fav=False)
         + '<p class="capt note">Os nomes do menu podem ser diferentes. Mesmo com a regra guardada, a conferência continua obrigatória.</p>')
 V.append('<section class="view" id="primeiros" data-title="Primeiros passos"><nav class="crumb"><a href="#inicio">Início</a><span>›</span><b>Primeiros passos</b></nav>'
          '<div class="sh"><span class="n">%s</span><div><h1 tabindex="-1">Primeiros passos</h1><p class="shs">A tela, o prompt e o ajuste da resposta.</p></div></div>'
@@ -357,7 +359,7 @@ V.append('<section class="view" id="primeiros" data-title="Primeiros passos"><na
          '<div class="lbl" id="pp-ajuste">Como ajustar a resposta</div><div class="iter" data-rv>%s</div>%s'
          '<div class="lbl" id="pp-palavras">Palavras que você vai ver</div><dl class="gloss">%s</dl>'
          '<div class="pnav"><a class="pn2" href="#regras">%s<span><small>Anterior</small>Regras de uso</span></a><a class="pn2 nx" href="#guia-1"><span><small>Próximo</small>Guia 1 · Planilhas</span>%s</a></div></section>'
-         % (ico('play', 'i shi'), ''.join('<li id="pp-s-%d"><b>%s</b><span>%s</span></li>' % (k, esc(a).replace('Enter', '<kbd>Enter</kbd>'), esc(b)) for k, (a, b) in enumerate(START)), screen(), anatomy(), ico('x'), B.ARROW, ico('tick'),
+         % (ico('play', 'i shi'), ''.join('<li id="pp-s-%d"><b>%s</b><span>%s</span>%s</li>' % (k, esc(a).replace('Enter', '<kbd>Enter</kbd>'), esc(b), badge(START_ICO[k], 'sm')) for k, (a, b) in enumerate(START)), screen(), anatomy(), ico('x'), B.ARROW, ico('tick'),
             ''.join('<div class="itc"><span class="pn">%d</span><div>%s</div></div>' % (i + 1, t) for i, t in enumerate(['Continue no mesmo chat. Não comece de novo.', 'Peça a mudança em uma frase. Exemplo: <span class="q">Mais curto. Sem a saudação.</span>', 'Repita até o resultado servir. Depois de 3 tentativas sem melhorar, abra um chat novo e explique de novo, com mais detalhe.', '<b>Confira o resultado antes de usar.</b> É obrigatório.'])),
             tipc('Um prompt não deu certo? Cole o prompt no chat e pergunte: “Como eu melhoro este prompt?”'), ''.join('<div id="gl-%d"><dt>%s%s</dt><dd>%s</dd></div>' % (k, badge(GLOSS_ICO[k], 'sm'), esc(a), esc(b)) for k, (a, b) in enumerate(GLOSS)), ico('left', 'i ci'), ico('right', 'i ci')))
 for i, g in enumerate(G):
@@ -432,7 +434,7 @@ V.append('<section class="view" id="skills" data-title="Skills"><nav class="crum
          '<div class="lbl" id="sk-anatomia">Como é uma skill por dentro</div><p class="lead2">Você não precisa escrever este arquivo: o Claude escreve para você. Veja só para entender. Uma skill é uma pasta com 4 partes: três ficam no arquivo de instruções (SKILL.md) e a quarta são os arquivos de apoio. Aqui as cores marcam as partes da skill, não as partes do prompt.</p>%s'
          '<div class="lbl" id="sk-usar">Como usar uma skill</div><div class="flow">%s</div>'
          '<div class="lbl" id="sk-criar">Como criar uma skill</div><ol class="tl big">%s</ol>%s'
-         '<div class="lbl" id="sk-prompts">Exemplos de prompt</div><p class="lead2">Um jeito de pedir: copie, troque os [colchetes] e ajuste ao seu caso. Mantenha sempre os limites que o exemplo já traz.</p><div class="pgrid">%s</div>'
+         '<div class="lbl" id="sk-prompts">Exemplos de prompt</div><p class="lead2 exnote"><b>São exemplos simples, feitos para você se basear.</b> Para ter um bom resultado, adapte ao seu caso: troque os [colchetes], mude as palavras que precisar e acrescente o que faltar. Só não tire os limites que o exemplo já traz, como “Não salve”.</p><div class="pgrid">%s</div>'
          '<div class="g2 ce"><div class="okc" id="sk-conferir"><div class="ch">%s<span class="ct">A skill não dispensa a conferência</span><span class="ob">Obrigatório</span></div><ul class="plain"><li>Confira o resultado de toda execução, como em qualquer tarefa.</li><li>Teste a skill de novo quando o arquivo-modelo ou a planilha mudar.</li></ul></div>'
          '<div class="errc" id="sk-erros"><div class="ch">%s<span class="ct">Erros comuns</span></div>'
          '<div class="er" id="sk-e-0"><b>O Claude não usou a skill</b><span>A descrição está vaga. Diga na descrição quando a skill deve ser usada.</span></div>'
@@ -484,7 +486,7 @@ chips = '<button type="button" class="fc on" data-g="0">Todos</button><button ty
 lib = ''.join(pcard('Guia %d · %s' % (i + 1, a), b, 'l-%d-%d' % (i + 1, k), i + 1) for i, g in enumerate(G) for k, (a, b) in enumerate(g['prompts']))
 lib += ''.join(pcard('Skills · ' + a, b, 'l-sk-%d' % k, 'sk') for k, (a, b) in enumerate(sk_prompts)) + ''.join(pcard('Aprender sozinho', b, 'l-ap-%d' % k, 'ap') for k, (a, b) in enumerate(AP))
 V.append('<section class="view" id="prompts" data-title="Exemplos de prompt"><nav class="crumb"><a href="#inicio">Início</a><span>›</span><b>Exemplos de prompt</b></nav>'
-         '<div class="sh"><span class="n">%s</span><div><h1 tabindex="-1">Exemplos de prompt</h1><p class="shs">Todos os exemplos de prompt do manual. <span class="mp mp-copy">Copie, troque o que está entre [colchetes] e ajuste ao seu caso.</span> <span class="mp mp-lock">Mantenha sempre os limites, como “Não salve” e “Não apague nenhum arquivo”.</span> <span class="mp mp-star">A estrela guarda o exemplo nos seus favoritos.</span></p></div></div>@@MUST@@'
+         '<div class="sh"><span class="n">%s</span><div><h1 tabindex="-1">Exemplos de prompt</h1><p class="shs">Todos os exemplos de prompt do manual. <span class="mp mp-copy">São exemplos simples, para você se basear: adapte ao seu caso, trocando os [colchetes] e mudando as palavras que precisar.</span> <span class="mp mp-lock">Mantenha sempre os limites, como “Não salve” e “Não apague nenhum arquivo”.</span> <span class="mp mp-star">A estrela guarda o exemplo nos seus favoritos.</span></p></div></div>@@MUST@@'
          '<div class="filt" role="group" aria-label="Filtrar os exemplos">%s</div><p class="cnt" id="cnt" aria-live="polite"></p><div class="pgrid light" id="lib">%s</div>'
          '<div class="empty" id="lempty" hidden>%s<p>Nenhum exemplo neste filtro.</p></div></section>' % (ico('chat', 'i shi'), chips, lib, clawd()))
 
