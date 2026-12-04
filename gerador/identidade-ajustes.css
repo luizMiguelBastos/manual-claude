@@ -4,15 +4,33 @@
 
 @media screen{
 
-  /* ===== BALÕES DO CLAUDE: a cauda aponta para o meio do mascote ===== */
-  /* mascote ao lado do balão (Regras, Aprender, Primeiros passos): os dois centrados e a cauda sai do meio */
-  .ctip{align-items:center}
-  .ctip > svg.clawd{margin-bottom:0}
-  .ctip > .bubble::before{bottom:auto; top:calc(50% - 9px); left:-10px; box-shadow:-6px 6px 0 var(--ink), -12px 12px 0 var(--ink)}
-  /* mascote embaixo do balão: a cauda desce em cima da cabeça dele */
-  .hcl > span::before{left:72px}
-  /* passo a passo, a partir de 1280 px: dica ao lado dos passos e mascote embaixo, cauda descendo até a cabeça dele */
-  @media (min-width:1280px){ .passos .bubble::before{top:auto; bottom:-10px; left:46px} }
+  /* ===== BALÕES DO CLAUDE: mascote embaixo e à esquerda, balão em cima e à direita =====
+     A cauda sai do canto de baixo do balão e desce na diagonal, em escada, até a cabeça do mascote.
+     O mesmo desenho em todo o site (Início, dicas dos guias, Regras, Primeiros passos, Aprender). */
+  .ctip, .passos > .ctip, .hcl{display:grid; grid-template-columns:auto minmax(0,1fr); grid-template-rows:auto auto;
+    column-gap:0; row-gap:16px; align-items:end; justify-items:start}
+  .ctip > .bubble, .hcl > span{grid-column:2; grid-row:1; align-self:end; justify-self:start; margin:0}
+  /* o lado direito da cabeça fica embaixo da ponta da cauda: --cw é a largura do mascote (a cabeça tem 3/18 de vão à direita) */
+  .ctip > svg.clawd, .hcl svg.clawd{--cw:72px; grid-column:1; grid-row:2; align-self:start; justify-self:end;
+    margin:0 calc(17px - var(--cw) / 6) 0 0}
+  .hcl svg.clawd{--cw:var(--m-xl)}
+  .ctip > .bubble::before, .hcl > span::before{top:auto; left:-8px; bottom:-8px; box-shadow:-6px 6px 0 var(--ink), -12px 12px 0 var(--ink)}
+  .passos > .ctip{max-width:none}
+  /* colunas estreitas (dica ao lado dos passos e topo do Início): a coluna do mascote é curta e ele avança para a
+     esquerda, assim o balão fica largo e o mascote continua embaixo e à esquerda dele */
+  @media (min-width:1280px){
+    .passos > .ctip{grid-template-columns:30px minmax(0,1fr)}
+    .passos > .ctip > svg.clawd{--cw:54px; width:54px; height:30px}
+  }
+  @media (min-width:1240px){
+    .hcl{grid-template-columns:40px minmax(0,1fr)}
+    .hcl svg.clawd{--cw:var(--m-lg); width:var(--m-lg); height:60px}
+    .hcl > span{max-width:none}
+  }
+  @media (max-width:599px){ .ctip > svg.clawd{--cw:54px} }
+  /* tamanhos do mascote do Início, os mesmos do identidade-inicio.css */
+  @media (max-width:899px){ .hcl svg.clawd{--cw:var(--m-md)} }
+  @media (min-width:1061px) and (max-width:1239px){ .hcl svg.clawd{--cw:var(--m-lg)} }
 
   /* ===== SOMBRA: blocos grandes também ganham profundidade ===== */
   .gold{box-shadow:var(--sh-3)}
