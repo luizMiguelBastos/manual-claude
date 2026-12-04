@@ -1,0 +1,70 @@
+/* identidade-ajustes.css · rodada 2 do "Papel e Pixel" (pedido do Miguel em 04/12/2026):
+   balões do Claude alinhados ao mascote, mais sombra nos blocos, mais interação e negrito nas palavras-chave.
+   Fica antes do identidade-fim.css (foco e movimento reduzido continuam valendo por cima). */
+
+@media screen{
+
+  /* ===== BALÕES DO CLAUDE: a cauda aponta para o meio do mascote ===== */
+  /* mascote ao lado do balão (Regras, Aprender, Primeiros passos): os dois centrados e a cauda sai do meio */
+  .ctip{align-items:center}
+  .ctip > svg.clawd{margin-bottom:0}
+  .ctip > .bubble::before{bottom:auto; top:calc(50% - 9px); left:-10px; box-shadow:-6px 6px 0 var(--ink), -12px 12px 0 var(--ink)}
+  /* mascote embaixo do balão: a cauda desce em cima da cabeça dele */
+  .hcl > span::before{left:72px}
+  /* passo a passo, a partir de 1280 px: dica ao lado dos passos e mascote embaixo, cauda descendo até a cabeça dele */
+  @media (min-width:1280px){ .passos .bubble::before{top:auto; bottom:-10px; left:46px} }
+
+  /* ===== SOMBRA: blocos grandes também ganham profundidade ===== */
+  .gold{box-shadow:var(--sh-3)}
+  :where(.hero, .sh, .band, .skhero, .sbox){box-shadow:var(--sh-2)}
+  :where(.note, .lead2.acc, .altn, li.warn, .fold, .skw, .skv, .vsb, .capt.note){box-shadow:var(--sh-1)}
+  .gold .gs{box-shadow:0 10px 22px -12px rgb(0 0 0 / .55)}
+
+  /* ===== NEGRITO DAS PALAVRAS-CHAVE (marcadas com <b class="kw"> no site2.py) ===== */
+  /* !important: vários componentes estilizam "li b" ou "p b" como título em bloco; a palavra-chave fica sempre na linha */
+  b.kw{display:inline !important; margin:0 !important; padding:0 !important; font:inherit !important; font-weight:650 !important;
+    text-transform:none !important; letter-spacing:inherit !important; color:var(--text-1); background:none; border:0}
+  b.kw::before, b.kw::after{content:none !important}
+  :where(.gold, .pcard, .mustbar, li.must, .flow .fn:last-child, .path .pstep:last-child) b.kw{color:inherit}
+
+  /* ===== INTERAÇÃO ===== */
+  @media (hover:hover){
+    /* blocos de leitura: não se mexem, mas reagem (borda coral e sombra maior) */
+    :where(li.rule, .gloss > div, .er, .use, .flow .fn:not(:last-child), .skc, .ak){
+      transition:box-shadow var(--t-2) var(--ease-out), border-color var(--t-2), background-color var(--t-2)}
+    :where(li.rule, .use, .flow .fn:not(:last-child), .skc, .ak):hover{border-color:var(--coral-300); box-shadow:var(--sh-2)}
+    :where(li.rule, .use, .flow .fn:not(:last-child), .skc, .ak):hover .bd{background:var(--g-deep); color:#fff}
+    .gloss > div:hover, .er:hover{background:var(--coral-50)}
+
+    /* passo a passo: a linha acende e o número preenche */
+    ol.tl.big > li{transition:background-color var(--t-2) var(--ease-out); border-radius:var(--r-sm)}
+    ol.tl.big > li:not(.must):not(.warn):hover{background:var(--paper-2)}
+    ol.tl.big > li:not(.must):not(.warn)::before{transition:background-color var(--t-2), color var(--t-2), transform var(--t-2) var(--ease-pop)}
+    ol.tl.big > li:not(.must):not(.warn):hover::before{background:var(--g-deep); color:#fff; transform:scale(1.08)}
+
+    /* conferência: o item sob o mouse ganha fundo */
+    .okc .ck{transition:background-color var(--t-2); border-radius:var(--r-sm)}
+    .okc .ck:hover{background:var(--paper-2)}
+
+    /* card de prompt: sobe e ganha brilho coral na borda */
+    .pcard{transition:transform var(--t-2) var(--ease-out), box-shadow var(--t-2) var(--ease-out)}
+    .pcard:hover{transform:translateY(-3px); --elev:0 0 0 2px var(--coral-300), var(--sh-3)}
+
+    /* regra de ouro: cada etapa sobe um pouco */
+    .gold .gs{transition:transform var(--t-2) var(--ease-out)}
+    .gold .gs:hover{transform:translateY(-3px)}
+
+    /* cards clicáveis: sobem mais e a sombra cresce */
+    .pp-lift:hover{transform:translateY(-4px); --elev:var(--sh-3)}
+
+    /* ícone do bloco gira de leve quando o card é clicável */
+    .pp-lift .bd > svg.i, .pn2 .bd > svg.i{transition:transform var(--t-3, 240ms) var(--ease-pop)}
+    .pp-lift:hover .bd > svg.i, .pn2:hover .bd > svg.i{transform:rotate(-8deg) scale(1.1)}
+
+    /* mascote: pula ao passar o mouse no balão */
+    .ctip:hover > svg.clawd, .hcl:hover svg.clawd{animation:pp-hop 480ms steps(4) 1}
+  }
+
+  /* botões: afundam ao clicar */
+  :where(.cp, .btn, button.fav, .hs button, .ttgo, .tplay):active{transform:scale(.96)}
+}

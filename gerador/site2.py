@@ -579,6 +579,9 @@ page = '''<!doctype html>
 import time
 VER = time.strftime('%Y%m%d%H%M')
 page = page.replace('?v=VER', '?v=' + VER)
+# palavras-chave em negrito no texto de leitura (só marcação; as palavras não mudam)
+import negrito
+page = negrito.marcar(page)
 page = re.sub(r'<svg (?![^>]*aria-hidden)', '<svg aria-hidden="true" focusable="false" ', page)
 page = page.replace('<span>›</span>', '<span aria-hidden="true">›</span>')
 page = re.sub(r'(<div class="lbl" role="heading" aria-level="2")>', r'\1>', page)
@@ -590,7 +593,7 @@ GD = os.path.dirname(os.path.abspath(__file__))
 # 'BASE' = CSS de base do build_manual2.py.
 CSS_FILES = ['BASE', 'site2.css', 'css_final.css', 'css_tour.css']
 # Identidade visual "Papel e Pixel": fora de camada, vence o legado sem guerra de especificidade.
-IDENT_FILES = ['identidade-base.css', 'identidade-inicio.css', 'identidade-guias.css', 'identidade-paginas.css', 'identidade-biblioteca.css', 'identidade-video.css', 'identidade-fim.css']
+IDENT_FILES = ['identidade-base.css', 'identidade-inicio.css', 'identidade-guias.css', 'identidade-paginas.css', 'identidade-biblioteca.css', 'identidade-video.css', 'identidade-ajustes.css', 'identidade-fim.css']
 # Scripts, juntados nesta ordem em assets/app.js.
 JS_FILES = ['site2.js']
 legado = ''.join(re.sub(r"@import url\('[^']+'\);\s*", '', M.CSS) if f == 'BASE' else open(os.path.join(GD, f), encoding='utf-8').read() for f in CSS_FILES)

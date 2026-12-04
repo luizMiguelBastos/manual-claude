@@ -18,7 +18,7 @@
 
 /* campo em pílula: o anel de foco fica no contêiner (identidade-fim.css) */
 .sfield{grid-area:f; display:flex; align-items:center; gap:var(--s-3); min-height:56px; margin-top:var(--s-7); padding:0 6px 0 var(--s-5);
-  border:1.5px solid var(--ink); border-radius:var(--r-pill); background:var(--surface); box-shadow:var(--sh-2);
+  border:2px solid var(--ink); border-radius:var(--r-pill); background:var(--surface); box-shadow:var(--sh-2);
   transition:box-shadow var(--t-2) var(--ease-out)}
 .sfield:focus-within{box-shadow:var(--sh-2)}   /* sai o halo coral do legado */
 @media (hover:hover){ .sfield:hover{box-shadow:var(--sh-3)} }
@@ -90,7 +90,7 @@
 .bres{display:flex; flex-direction:column; gap:var(--s-3)}
 .bres:empty{display:none}   /* vazio, não separa o cabeçalho do "Ou escolha pela tarefa" */
 .rcard{--elev:var(--sh-1); --k:var(--k-guia); position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:var(--s-3);
-  padding:var(--s-5) var(--s-6); border:1px solid var(--line); border-radius:var(--r-md); background:var(--surface); box-shadow:var(--elev);
+  padding:var(--s-5) var(--s-6); border:2px solid var(--line); border-radius:var(--r-md); background:var(--surface); box-shadow:var(--elev);
   transform:none; transition:box-shadow var(--t-2) var(--ease-out), border-color var(--t-2)}
 @media (hover:hover){ .rcard:hover{--elev:var(--sh-2); border-color:var(--line-2)} }
 .rcard.k-0{--k:var(--k-guia)} .rcard.k-1{--k:var(--k-prompt)} .rcard.k-2{--k:var(--k-passo)} .rcard.k-3{--k:var(--k-erro)} .rcard.k-4{--k:var(--k-secao)}
@@ -193,7 +193,7 @@
   #aprender .lbl#ap-metodo + ol.tl.big{display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:var(--s-4); max-width:none;
     margin:0; padding:0; border:0; border-radius:0; background:none; box-shadow:none}
   #aprender .lbl#ap-metodo + ol.tl.big li{display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto 1fr; align-content:start; row-gap:var(--s-2);
-    margin:0; padding:var(--s-5); border:1px solid var(--line); border-radius:var(--r-md); background:var(--surface); box-shadow:var(--sh-1)}
+    margin:0; padding:var(--s-5); border:2px solid var(--line); border-radius:var(--r-md); background:var(--surface); box-shadow:var(--sh-1)}
   #aprender .lbl#ap-metodo + ol.tl.big li::before{position:static; grid-row:auto; grid-column:1; margin:0 0 var(--s-2)}
   #aprender .lbl#ap-metodo + ol.tl.big li b, #aprender .lbl#ap-metodo + ol.tl.big li span{grid-column:1; max-width:none}
   #aprender .lbl#ap-metodo + ol.tl.big li b{padding-top:0; font-size:var(--fs-base); line-height:1.35; text-wrap:balance}

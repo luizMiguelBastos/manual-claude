@@ -27,7 +27,7 @@
 
 /* busca do topo: pílula de 56 px, botão tinta "Buscar" (no celular só a lupa) */
 .hs{grid-area:form; position:relative; z-index:1; display:flex; flex-wrap:nowrap; align-items:center; gap:var(--s-2); max-width:none; min-height:56px;
-  margin:0; padding:6px 6px 6px var(--s-4); border:1.5px solid var(--ink); border-radius:var(--r-pill); background:var(--surface);
+  margin:0; padding:6px 6px 6px var(--s-4); border:2px solid var(--ink); border-radius:var(--r-pill); background:var(--surface);
   box-shadow:var(--sh-2); transition:box-shadow var(--t-2) var(--ease-out)}
 .hs svg.hsi{width:20px; height:20px; flex:none; margin:0; color:var(--text-2)}
 .hs input{flex:1 1 0; min-width:0; height:44px; margin:0; padding:0; border:0; outline:0; background:transparent;
@@ -93,7 +93,7 @@
 .goals{--cols:1; display:flex; flex-wrap:wrap; justify-content:center; gap:var(--grid-gap); margin:0}
 .goal{--elev:var(--sh-1); position:relative; flex:0 0 calc((100% - (var(--cols) - 1) * var(--grid-gap)) / var(--cols)); min-width:0;
   display:grid; grid-template-columns:auto minmax(0,1fr) auto; grid-template-areas:"ico txt go"; align-items:center; column-gap:var(--s-4);
-  padding:var(--card-pad); border:1px solid var(--line); border-radius:var(--r-md); background:var(--surface); box-shadow:var(--elev);
+  padding:var(--card-pad); border:2px solid var(--line); border-radius:var(--r-md); background:var(--surface); box-shadow:var(--elev);
   color:var(--text-1); text-decoration:none; transform:none; -webkit-tap-highlight-color:transparent;
   transition:transform var(--t-2) var(--ease-out), box-shadow var(--t-2) var(--ease-out), border-color var(--t-2)}
 .goal > .bd{grid-area:ico; --tile:56px}
@@ -132,7 +132,7 @@
    miniatura areia com grade de pontos, balão do Claude no alto, mascote embaixo e play coral à direita
    =================================================================== */
 .tthumb{--elev:var(--sh-1); position:relative; inset:auto; display:grid; grid-template-columns:minmax(0,288px) minmax(0,1fr); align-items:center; gap:var(--s-7);
-  width:100%; margin:var(--block) 0 0; padding:var(--s-4); border:1px solid var(--line); border-radius:var(--r-lg); outline-color:var(--focus);
+  width:100%; margin:var(--block) 0 0; padding:var(--s-4); border:2px solid var(--line); border-radius:var(--r-lg); outline-color:var(--focus);
   background:var(--paper-2); color:var(--text-1); text-align:left; font:inherit; cursor:pointer; box-shadow:var(--elev); overflow:visible; transform:none;
   z-index:auto; -webkit-tap-highlight-color:transparent;
   transition:transform var(--t-2) var(--ease-out), box-shadow var(--t-2), border-color var(--t-2)}
@@ -252,7 +252,7 @@
    =================================================================== */
 #inicio .lead2{margin-bottom:var(--s-5)}
 .dfn{position:relative; max-width:var(--measure); margin:0 0 var(--s-4); padding:var(--s-5) var(--s-6) var(--s-5) calc(var(--s-6) + 48px);
-  border:1px solid var(--line); border-top:3px solid var(--coral-500); border-radius:var(--r-md); background:var(--surface); box-shadow:var(--sh-1);
+  border:2px solid var(--line); border-top:3px solid var(--coral-500); border-radius:var(--r-md); background:var(--surface); box-shadow:var(--sh-1);
   font:400 var(--fs-read)/var(--lh-body) var(--font-text); color:var(--text-1)}
 .dfn::before{content:""; position:absolute; left:var(--s-5); top:var(--s-5); width:36px; height:36px; border-radius:var(--r-blob); background:var(--coral-50)}
 .dfn::after{content:""; position:absolute; left:calc(var(--s-5) + 9px); top:calc(var(--s-5) + 9px); width:18px; height:18px; background:var(--coral-700);
@@ -267,7 +267,7 @@
 
 .path{position:relative; display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); align-items:stretch; gap:var(--grid-gap); margin:var(--block) 0 0}
 .pstep{position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:var(--s-3); min-width:0; margin:0; padding:var(--s-5);
-  border:1px solid var(--line); border-radius:var(--r-md); background:var(--surface); box-shadow:var(--sh-1);
+  border:2px solid var(--line); border-radius:var(--r-md); background:var(--surface); box-shadow:var(--sh-1);
   font:400 var(--fs-base)/1.5 var(--font-text); text-align:left; color:var(--text-1); text-wrap:balance}
 /* conector tracejado até o próximo passo (desenha-se ao entrar na tela) */
 .pstep::before{content:""; display:block; position:absolute; top:calc(var(--s-5) + 17px); left:100%; right:auto; width:var(--grid-gap); height:2px; border:0;
@@ -305,7 +305,7 @@
    8.21 ATALHOS "MAIS": um painel só, dividido por linhas de 1 px
    =================================================================== */
 .more{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:1px; margin:var(--section) 0 0; overflow:hidden;
-  border:1px solid var(--line); border-radius:var(--r-md); background:var(--line); box-shadow:var(--sh-1)}   /* o vão de 1 px mostra o fundo: são as divisórias */
+  border:2px solid var(--line); border-radius:var(--r-md); background:var(--line); box-shadow:var(--sh-1)}   /* o vão de 1 px mostra o fundo: são as divisórias */
 .more > a{position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:var(--s-3); min-width:0; margin:0; padding:var(--s-5) var(--s-5) var(--s-6);
   border:0; border-radius:0; box-shadow:none;
   background:var(--surface); color:var(--text-1); text-decoration:none; transform:none; -webkit-tap-highlight-color:transparent;
