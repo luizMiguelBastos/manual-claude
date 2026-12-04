@@ -3456,33 +3456,32 @@ ol.rules{list-style:none; margin:0; padding:0}
 
 @media screen{
 
-  /* ===== BALÕES DO CLAUDE: mascote embaixo e à esquerda, balão em cima e à direita =====
-     A cauda sai do canto de baixo do balão e desce na diagonal, em escada, até a cabeça do mascote.
-     O mesmo desenho em todo o site (Início, dicas dos guias, Regras, Primeiros passos, Aprender). */
-  .ctip, .passos > .ctip, .hcl{display:grid; grid-template-columns:auto minmax(0,1fr); grid-template-rows:auto auto;
-    column-gap:0; row-gap:16px; align-items:end; justify-items:start}
-  .ctip > .bubble, .hcl > span{grid-column:2; grid-row:1; align-self:end; justify-self:start; margin:0}
-  /* o lado direito da cabeça fica embaixo da ponta da cauda: --cw é a largura do mascote (a cabeça tem 3/18 de vão à direita) */
-  .ctip > svg.clawd, .hcl svg.clawd{--cw:72px; grid-column:1; grid-row:2; align-self:start; justify-self:end;
-    margin:0 calc(17px - var(--cw) / 6) 0 0}
-  .hcl svg.clawd{--cw:var(--m-xl)}
-  .ctip > .bubble::before, .hcl > span::before{top:auto; left:-8px; bottom:-8px; box-shadow:-6px 6px 0 var(--ink), -12px 12px 0 var(--ink)}
-  .passos > .ctip{max-width:none}
-  /* colunas estreitas (dica ao lado dos passos e topo do Início): a coluna do mascote é curta e ele avança para a
-     esquerda, assim o balão fica largo e o mascote continua embaixo e à esquerda dele */
-  @media (min-width:1280px){
-    .passos > .ctip{grid-template-columns:30px minmax(0,1fr)}
-    .passos > .ctip > svg.clawd{--cw:54px; width:54px; height:30px}
+  /* ===== BALÕES DO CLAUDE: uma faixa só, com espaço =====
+     Como nas versões anteriores: o mascote à esquerda e o balão à direita, na mesma linha, numa faixa própria
+     abaixo do conteúdo (nada de coluna estreita ao lado). Os dois se alinham por baixo e a cauda sai do lado
+     esquerdo do balão e desce na diagonal, em escada, até o braço do mascote. */
+  .ctip, .passos > .ctip, .hcl{position:relative; display:flex; flex-direction:row; align-items:flex-end; justify-content:flex-start;
+    gap:16px; max-width:720px; margin:var(--block) 0 0; padding:0; top:auto}
+  .ctip > svg.clawd, .passos > .ctip > svg.clawd, .hcl svg.clawd{flex:none; align-self:flex-end; width:72px; height:40px; margin:0}
+  .ctip > .bubble, .hcl > span{flex:0 1 auto; align-self:auto; min-width:0; max-width:620px; margin:0; padding:var(--s-4) var(--s-5)}
+  .ctip > .bubble::before, .hcl > span::before{top:auto; left:-10px; bottom:28px; box-shadow:-6px 6px 0 var(--ink), -12px 12px 0 var(--ink)}
+  @media (max-width:599px){
+    .ctip, .passos > .ctip, .hcl{gap:14px}
+    .ctip > svg.clawd, .passos > .ctip > svg.clawd, .hcl svg.clawd{width:54px; height:30px}
+    .ctip > .bubble::before, .hcl > span::before{bottom:24px}
   }
-  @media (min-width:1240px){
-    .hcl{grid-template-columns:40px minmax(0,1fr)}
-    .hcl svg.clawd{--cw:var(--m-lg); width:var(--m-lg); height:60px}
-    .hcl > span{max-width:none}
-  }
-  @media (max-width:599px){ .ctip > svg.clawd{--cw:54px} }
-  /* tamanhos do mascote do Início, os mesmos do identidade-inicio.css */
-  @media (max-width:899px){ .hcl svg.clawd{--cw:var(--m-md)} }
-  @media (min-width:1061px) and (max-width:1239px){ .hcl svg.clawd{--cw:var(--m-lg)} }
+
+  /* passo a passo: a dica sai da coluna do lado e vem para baixo da lista, em linha inteira */
+  .passos{display:block}
+  .passos > .ctip{position:relative; margin-top:var(--block)}
+
+  /* Início: o topo fica numa coluna só e a fala do Claude entra logo abaixo da busca, como antes */
+  .hero{grid-template-columns:minmax(0,1fr); grid-template-areas:"eye" "h1" "p" "form" "art" "links"}
+  .hero > p{max-width:56ch}
+  .hs{margin-bottom:0}
+  .hcl{grid-area:art; margin-top:var(--s-6)}
+  .hcl::before{width:112px; height:112px; left:36px; top:auto; bottom:-34px; transform:translate(-50%,0) rotate(-8deg)}
+  .hcl > span{font-weight:400}
 
   /* ===== SOMBRA: blocos grandes também ganham profundidade ===== */
   .gold{box-shadow:var(--sh-3)}
