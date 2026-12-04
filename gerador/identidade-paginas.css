@@ -1,0 +1,398 @@
+/* identidade-paginas.css · "Papel e Pixel": Regras de uso, Primeiros passos e Skills
+   (design/identidade.md, partes 8.31 a 8.35 e 10.4). Usa os tokens e primitivos de identidade-base.css.
+   Componentes que vêm de outras áreas e aparecem aqui: .gold (Início), .flow, ol.tl.big, .okc, .errc (Guias). */
+
+/* Regras: div.rules virou ol.rules (leitor de tela conta "4 itens"). Sem marcador também na impressão. */
+ol.rules{list-style:none; margin:0; padding:0}
+/* impressão (continua com o legado): o ícone novo do glossário ganha um respiro antes do termo */
+@media print{ .gloss dt{display:flex; align-items:center; gap:2mm} }
+
+@media screen{
+
+/* cores das partes do prompt (anatomia) e da skill (legenda do SKILL.md): --c funda, --cb clara */
+.c-ctx{--c:var(--cat-ctx); --cb:var(--cat-ctx-bg)}
+.c-tar{--c:var(--cat-tar); --cb:var(--cat-tar-bg)}
+.c-fmt{--c:var(--cat-fmt); --cb:var(--cat-fmt-bg)}
+.c-exe{--c:var(--cat-exe); --cb:var(--cat-exe-bg)}
+
+
+/* ===================================================================
+   REGRAS DE USO (8.31): 4 cards claros 2 x 2, ícone de 48 px; nota azul logo abaixo
+   Blocos de leitura: não reagem ao hover.
+   =================================================================== */
+.rules{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:var(--grid-gap); margin:0; padding:0; list-style:none}
+.rule{--elev:var(--sh-1); display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:var(--s-5); align-items:center; min-width:0;
+  margin:0; padding:var(--s-6); border:1px solid var(--line); border-radius:var(--r-md); background:var(--surface); color:var(--text-1);
+  box-shadow:var(--elev); font:400 var(--fs-base)/1.5 var(--font-text); transform:none; break-inside:avoid}
+.rule > .bd{--tile:52px; align-self:start}
+.rule > span:not(.bd){min-width:0; font:400 var(--fs-base)/1.5 var(--font-text); color:var(--text-2)}
+.rule b{display:block; margin:0 0 var(--s-1); font:600 var(--fs-md)/1.35 var(--font-text); color:var(--text-1); text-wrap:balance}
+#regras .rules + .lead2.acc{max-width:none; margin-top:var(--grid-gap)}
+@media (max-width:599px){
+  .rules{grid-template-columns:1fr; gap:var(--s-3)}
+  .rule{column-gap:var(--s-4); padding:var(--s-5)}
+  .rule > .bd{--tile:44px}
+}
+
+
+/* ===================================================================
+   PRIMEIROS PASSOS
+   =================================================================== */
+
+/* "Antes de começar" (10.4): 4 cards (2 x 2 no tablet, empilhados no celular), número na cor de destaque,
+   trilho tracejado de um card para o outro, Enter em kbd. Definido aqui por inteiro (não depende do passo a passo dos guias). */
+#primeiros ol.tl.big{counter-reset:s; list-style:none; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:var(--grid-gap);
+  max-width:none; margin:0; padding:0; border:0; border-radius:0; background:none; box-shadow:none}
+#primeiros ol.tl.big li{counter-increment:s; position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:var(--s-2); min-width:0;
+  margin:0; padding:var(--s-6) var(--s-5) var(--s-6); border:1px solid var(--line); border-radius:var(--r-md); background:var(--surface);
+  box-shadow:var(--sh-1); break-inside:avoid}
+#primeiros ol.tl.big li::before{content:counter(s); position:relative; z-index:1; left:auto; top:auto; display:grid; place-items:center; flex:none;
+  width:40px; height:40px; margin:0 0 var(--s-2); border-radius:50%; background:var(--g-tint); color:var(--g-deep); border:1.5px solid var(--g-mid);
+  font:600 var(--fs-md)/1 var(--font-display); font-variant-numeric:lining-nums; text-align:center}
+/* trilho: do número até o card seguinte, na altura do número */
+#primeiros ol.tl.big li::after{content:""; display:block; position:absolute; top:calc(var(--s-6) + 19px); bottom:auto;
+  left:calc(var(--s-5) + 52px); right:calc(-1 * var(--grid-gap) - 1px); width:auto; height:2px;
+  background:repeating-linear-gradient(90deg, var(--g-mid) 0 6px, transparent 6px 11px)}
+#primeiros ol.tl.big li:nth-child(2n)::after, #primeiros ol.tl.big li:last-child::after{display:none}
+#primeiros ol.tl.big li b{display:block; grid-column:auto; max-width:none; margin:0; padding:0;
+  font:600 var(--fs-md)/1.35 var(--font-text); color:var(--text-1); text-wrap:balance}
+#primeiros ol.tl.big li span{display:block; grid-column:auto; max-width:none; font:400 var(--fs-base)/1.55 var(--font-text); color:var(--text-2)}
+/* tecla Enter */
+#primeiros ol.tl.big li kbd{display:inline-block; margin:0 2px; padding:3px 8px 2px; border:1px solid var(--line-ctl); border-bottom-width:3px;
+  border-radius:var(--r-xs); background:var(--surface); color:var(--text-1); font:600 .8em/1.2 var(--font-code); vertical-align:1px;
+  box-shadow:0 1px 0 var(--line)}
+@media (min-width:1280px){
+  #primeiros ol.tl.big{grid-template-columns:repeat(4, minmax(0,1fr))}
+  #primeiros ol.tl.big li:nth-child(2n)::after{display:block}
+  #primeiros ol.tl.big li:last-child::after{display:none}
+}
+@media (max-width:599px){
+  #primeiros ol.tl.big{grid-template-columns:minmax(0,1fr); gap:var(--s-3)}
+  #primeiros ol.tl.big li{display:grid; grid-template-columns:36px minmax(0,1fr); column-gap:var(--s-4); row-gap:var(--s-1); align-items:start;
+    padding:var(--s-4) var(--s-5) var(--s-4) var(--s-4)}
+  #primeiros ol.tl.big li::before{grid-row:1 / span 2; width:36px; height:36px; margin:0; font-size:var(--fs-base)}
+  #primeiros ol.tl.big li b, #primeiros ol.tl.big li span{grid-column:2}
+  #primeiros ol.tl.big li b{padding-top:6px}
+  /* no celular o trilho desce do número até o card seguinte */
+  #primeiros ol.tl.big li::after, #primeiros ol.tl.big li:nth-child(2n)::after{display:block; left:calc(var(--s-4) + 17px); right:auto;
+    top:calc(var(--s-4) + 42px); bottom:calc(-1 * var(--s-3) - 1px); width:2px; height:auto;
+    background:repeating-linear-gradient(var(--g-mid) 0 6px, transparent 6px 11px)}
+  #primeiros ol.tl.big li:last-child::after{display:none}
+}
+
+
+/* -------------------------------------------------------------------
+   A TELA DO CLAUDE (8.32): desenho fiel ao produto + legenda ao lado (computador)
+   O desenho é refeito em px aqui (o legado em mm não cabia na coluna): mesma estrutura, mesmas partes.
+   ------------------------------------------------------------------- */
+.tela{display:grid; grid-template-columns:minmax(0,1fr); gap:var(--s-5); align-items:start}
+.tela > *{min-width:0}
+@media (min-width:1200px){
+  /* a janela acompanha a altura da legenda (o crédito fica logo embaixo dela) */
+  .tela{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); grid-template-rows:auto auto auto;
+    grid-template-areas:"scr lgh" "scr leg" "cap ."; column-gap:var(--s-7); row-gap:var(--s-4)}
+  .tela > .scr{grid-area:scr; align-self:stretch; display:flex; flex-direction:column}
+  .tela > .scr > .rs-app{flex:1 1 auto; height:auto; min-height:420px}
+  .tela > .capt{grid-area:cap} .tela > .lgh{grid-area:lgh; align-self:end} .tela > .legend{grid-area:leg}
+}
+
+/* janela (8.26): card branco, barra creme, "folha de trás" coral clara */
+.tela > .win.scr{--elev:var(--sh-2); position:relative; overflow:hidden; margin:0; border:1px solid var(--line); border-radius:var(--r-md);
+  background:var(--surface); box-shadow:var(--elev), 14px -14px 0 -4px var(--coral-100)}
+.tela .wbar{display:flex; align-items:center; gap:6px; height:36px; padding:0 var(--s-4); background:var(--paper-2); border-bottom:1px solid var(--line); font-size:var(--fs-xs)}
+.tela .wbar i{width:10px; height:10px; border-radius:50%; background:var(--line-2)}
+.tela .wbar .url{margin-left:var(--s-3); padding:3px 10px; border-radius:var(--r-pill); background:var(--surface); font:400 var(--fs-xs)/1.4 var(--font-text); color:var(--text-2)}
+
+/* o desenho */
+.scr .rs-app{display:flex; flex-direction:row; height:420px; background:var(--paper); color:var(--text-2); font:400 var(--fs-xs)/1.35 var(--font-text)}
+.scr .rs-side{flex:none; display:flex; flex-direction:column; gap:1px; width:186px; padding:14px 10px 12px;
+  background:var(--paper-2); border-right:1px solid var(--line); border-bottom:0; color:var(--text-2)}
+.scr .rs-top{display:flex; align-items:center; justify-content:space-between; margin:0 6px 10px}
+.scr .rs-word{font:600 17px/1 var(--font-display); color:var(--text-1)}
+.scr .rs-top svg{width:16px; height:16px; color:var(--text-3)}
+.scr .rs-item, .scr .rs-h{display:flex; align-items:center; gap:8px; min-height:28px; padding:4px 6px; border-radius:7px; white-space:nowrap}
+.scr .rs-item svg.ci{flex:none; width:15px; height:15px; stroke-width:1.75}
+.scr .rs-item.hot{color:var(--coral-700); font-weight:600}
+.scr .rs-plus{display:inline-grid; place-items:center; flex:none; width:20px; height:20px; padding:4px; border-radius:50%; background:var(--coral-500); color:#fff}
+.scr .rs-plus svg{width:100%; height:100%; stroke-width:2.4}
+.scr .rs-beta{margin-left:2px; padding:0 6px; border-radius:var(--r-xs); background:var(--paper-3); color:var(--text-2); font:500 var(--fs-xs)/1.35 var(--font-text); font-style:normal}
+.scr .rs-h{margin-top:10px; color:var(--text-3)}
+.scr .rs-side .co{margin-left:auto}
+.scr .rs-rec{padding:4px 6px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; color:var(--text-2)}
+.scr .rs-user{display:flex; align-items:center; gap:8px; margin-top:auto; padding:10px 6px 0; border-top:1px solid var(--line); color:var(--text-2); white-space:nowrap}
+.scr .rs-user b{color:var(--text-1)}
+.scr .rs-av{display:inline-grid; place-items:center; flex:none; width:24px; height:24px; border-radius:50%; background:var(--text-2); color:var(--paper); font-weight:600}
+.scr .rs-main{flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; padding:20px 18px}
+.scr .rs-greet{display:flex; align-items:center; gap:10px; font:400 22px/1.2 var(--font-display); color:var(--text-2); text-align:center}
+.scr .rs-greet svg{flex:none; width:28px; height:28px}
+.scr .rs-box{width:100%; padding:12px 12px 10px; border:1px solid var(--line-2); border-radius:16px; background:var(--surface); box-shadow:var(--sh-2)}
+.scr .rs-ph{margin:0 2px 22px; font-size:var(--fs-sm); color:var(--text-3)}
+.scr .rs-row{display:flex; flex-wrap:wrap; align-items:center; gap:8px 5px}   /* quebra em vez de esmagar os botões */
+.scr .rs-row > *{flex:none}
+.scr .rs-btn{display:inline-grid; place-items:center; width:28px; height:28px; padding:6px; border:1px solid var(--line-2); border-radius:8px; color:var(--text-2)}
+.scr .rs-btn svg{width:100%; height:100%}
+.scr .rs-tog{display:inline-flex; margin-left:2px; overflow:hidden; border:1px solid var(--line-2); border-radius:8px}
+.scr .rs-tog b, .scr .rs-tog span{display:inline-block; padding:5px 9px; font-weight:500}
+.scr .rs-tog b{background:var(--paper-3); color:var(--text-1); font-weight:600}
+.scr .rs-model{margin-left:auto; padding:4px 6px; border-radius:7px; color:var(--text-2); white-space:nowrap}
+.scr .rs-model i{font-style:normal; color:var(--text-3)}
+.scr .rs-mic{display:inline-grid; place-items:center; width:24px; height:24px; padding:4px; color:var(--text-2)}
+.scr .rs-mic svg{width:100%; height:100%}
+/* números (no desenho e na legenda) */
+.tela .co{display:inline-grid; place-items:center; flex:none; width:24px; height:24px; border-radius:50%; background:var(--coral-500); color:var(--ink);
+  font:600 var(--fs-xs)/1 var(--font-text); letter-spacing:0; text-align:center}
+@media (max-width:599px){
+  .tela > .win.scr{box-shadow:var(--elev), 8px -8px 0 -2px var(--coral-100)}
+  .scr .rs-app{flex-direction:column; height:auto}
+  .scr .rs-side{width:auto; padding:12px; border-right:0; border-bottom:1px solid var(--line)}
+  .scr .rs-item:not(.hot), .scr .rs-rec, .scr .rs-user{display:none}
+  .scr .rs-main{padding:28px 14px 24px; gap:16px}
+  .scr .rs-greet{font-size:20px}
+  .scr .rs-greet svg{width:24px; height:24px}
+}
+
+/* destaque da legenda: a parte acende com anel coral que pulsa 2 vezes; o resto esmaece */
+.scr .rs-app :is(.rs-top, .rs-item, .rs-h, .rs-rec, .rs-user, .rs-greet, .rs-ph, .rs-btn, .rs-tog, .rs-model, .rs-mic){transition:opacity var(--t-2) var(--ease-out)}
+.scr:has(.hl) .rs-app :is(.rs-top, .rs-item, .rs-h, .rs-rec, .rs-user, .rs-greet, .rs-ph, .rs-btn, .rs-tog, .rs-model, .rs-mic):not(.hl){opacity:.45}
+.scr [data-k].hl{position:relative; z-index:1; opacity:1; border-radius:8px; box-shadow:0 0 0 3px var(--coral-500); animation:pp-ring 800ms var(--ease-in-out) 2}
+.scr .rs-tog.hl, .scr .rs-btn.hl{border-color:var(--coral-500)}
+
+/* dica e legenda */
+.tela .lgh{display:flex; align-items:center; gap:var(--s-2); margin:0; font:500 var(--fs-sm)/1.4 var(--font-text); color:var(--text-2)}
+.tela .lgh::before{content:""; flex:none; width:16px; height:16px; background:var(--coral-600);
+  -webkit-mask:var(--ico-info) center/contain no-repeat; mask:var(--ico-info) center/contain no-repeat}
+@media (hover:none){ .tela .lgh{display:none} }   /* "passe o mouse" não vale no toque (antes também ficava oculto no celular) */
+.tela .legend.l5{display:flex; flex-direction:column; gap:var(--s-2); margin:0}
+.tela .lg{--elev:0 0 #0000; position:relative; display:block; width:100%; min-height:56px; margin:0; padding:var(--s-3) var(--s-4) var(--s-3) calc(var(--s-4) + 36px);
+  border:1px solid var(--line); border-radius:var(--r-sm); background:var(--surface); color:var(--text-2); text-align:left; cursor:pointer;
+  font:400 var(--fs-base)/1.45 var(--font-text); box-shadow:var(--elev); transform:none; -webkit-tap-highlight-color:transparent;
+  transition:background-color var(--t-2), border-color var(--t-2), box-shadow var(--t-2)}
+.tela .lg b{display:flex; align-items:center; gap:var(--s-3); margin:0 0 2px -36px; font:600 var(--fs-base)/1.35 var(--font-text); color:var(--text-1); text-decoration:none}
+@media (hover:hover){
+  .tela .lg:hover{background:var(--coral-50); border-color:var(--coral-300); --elev:var(--sh-1)}
+  .tela .lg:hover b{color:var(--coral-700)}
+}
+.tela .lg:focus-visible{background:var(--coral-50); border-color:var(--coral-300)}
+.tela .lg:focus-visible b{color:var(--coral-700)}
+/* o item cuja parte está acesa no desenho fica marcado (vale também para o toque no celular) */
+.tela:has(.scr [data-k="1"].hl) .lg[data-k="1"], .tela:has(.scr [data-k="2"].hl) .lg[data-k="2"], .tela:has(.scr [data-k="3"].hl) .lg[data-k="3"],
+.tela:has(.scr [data-k="4"].hl) .lg[data-k="4"], .tela:has(.scr [data-k="5"].hl) .lg[data-k="5"]{background:var(--coral-50); border-color:var(--coral-500)}
+.tela .capt:not(.note){margin:0}
+@media (max-width:1199px){ .tela > .legend{margin-top:var(--s-1)} }
+/* tablet e computador estreito: legenda embaixo do desenho, em 2 colunas */
+@media (min-width:700px) and (max-width:1199px){
+  .tela .legend.l5{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:var(--s-2)}
+  .tela .lg:last-child:nth-child(odd){grid-column:1 / -1}
+}
+
+
+/* -------------------------------------------------------------------
+   AS 4 PARTES DE UM PROMPT BOM (8.33): anatomia em card claro, tintas claras, legenda 2 x 2
+   ------------------------------------------------------------------- */
+.anat{padding:var(--card-pad); border:1px solid var(--line); border-radius:var(--r-md); background:var(--surface); box-shadow:var(--sh-1); color:var(--text-1)}
+.anat .line{max-width:none; font:400 var(--fs-read)/2.05 var(--font-text); color:var(--text-1)}
+.anat .seg{padding:3px 5px; border-radius:5px; background:var(--cb); color:var(--c); font-weight:400; box-shadow:inset 0 -2px 0 var(--c);
+  -webkit-box-decoration-break:clone; box-decoration-break:clone}
+.akey{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:var(--s-3); margin:var(--s-6) 0 0; padding-top:var(--s-6); border-top:1px solid var(--line)}
+.ak{display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:var(--s-4); row-gap:2px; align-items:start; align-content:start; min-width:0;
+  padding:var(--s-4); border-radius:var(--r-sm); background:var(--surface-sunk); color:var(--text-2); font:400 var(--fs-base)/1.45 var(--font-text)}
+.akb{grid-row:1 / span 2; display:grid; place-items:center; width:40px; height:40px; margin:0; padding:0; border-radius:var(--r-sm); background:var(--c); color:#fff}
+.akb svg{width:20px; height:20px; stroke-width:1.9}
+.ak b{display:block; margin:0; font:600 var(--fs-base)/1.35 var(--font-text); color:var(--c, var(--text-1))}
+/* o nome da parte na cor dela (a classe c-* está no bloco do ícone) */
+.ak:has(> .c-ctx){--c:var(--cat-ctx)} .ak:has(> .c-tar){--c:var(--cat-tar)} .ak:has(> .c-fmt){--c:var(--cat-fmt)} .ak:has(> .c-exe){--c:var(--cat-exe)}
+@media (max-width:599px){
+  .anat .line{font-size:var(--fs-base); line-height:2}
+  .akey{grid-template-columns:minmax(0,1fr); gap:var(--s-2); margin-top:var(--s-5); padding-top:var(--s-5)}
+  .ak{padding:var(--s-3)}
+  .akb{width:36px; height:36px}
+}
+
+/* comparação "Prompt fraco / Prompt bom" e "Sem skill / Com skill" (8.33): duas mensagens */
+.vs, .skvs{display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:var(--s-4); align-items:stretch; margin:var(--block) 0 0}
+#skills .skvs{margin-top:0}
+.vs > svg.fa, .skvs > svg.fa{align-self:center; justify-self:center; width:40px; height:40px; padding:10px; border-radius:50%;
+  background:var(--surface); border:1px solid var(--line); box-shadow:var(--sh-1); color:var(--coral-600); stroke:currentColor; stroke-width:2.2; fill:none; overflow:visible}
+.vsb, .skv{display:flex; flex-direction:column; align-items:stretch; gap:var(--s-3); min-width:0; margin:0; padding:var(--s-5);
+  border:1px solid var(--line); border-radius:var(--r-md); background:var(--surface-sunk); color:var(--text-1); font:400 var(--fs-base)/1.5 var(--font-text)}
+.vsb .pl, .skv .pl{align-self:flex-start; margin:0; padding:3px 10px; border-radius:var(--r-pill); background:var(--paper-3); color:var(--text-2);
+  font:600 var(--fs-xs)/1.4 var(--font-text); letter-spacing:0; text-transform:none}
+.vsb .mono, .skv .mono{margin:0; padding:var(--s-4) var(--s-5); border:1px solid var(--line); border-radius:var(--r-sm) var(--r-sm) var(--r-sm) 4px;
+  background:var(--surface); color:var(--text-1); font:400 var(--fs-base)/var(--lh-prompt) var(--font-text); letter-spacing:0}
+/* resultado: ícone num círculo (x = fraco, check = bom) */
+.vsb .res, .skv > span{display:flex; align-items:center; gap:var(--s-3); margin-top:auto; font:600 var(--fs-base)/1.35 var(--font-text); color:var(--text-1)}
+.vsb .res svg{flex:none; width:28px; height:28px; padding:6px; border-radius:50%; stroke-width:2.6}
+.vsb.bad .res svg{background:var(--err-50); color:var(--err-700)}
+.vsb.good .res svg{background:var(--surface); color:var(--ok-700)}
+.skv > span::before{content:""; flex:none; width:28px; height:28px; border-radius:50%; background:var(--err-50) var(--img-x-err) center / 15px no-repeat}
+.skv.good > span::before{background:var(--surface) var(--img-check-ok) center / 15px no-repeat}
+.vsb.good, .skv.good{border-color:var(--ok-300); background:var(--ok-50); box-shadow:var(--sh-1)}
+.vsb.good .pl, .skv.good .pl{background:var(--surface); color:var(--ok-700)}
+.vsb.good .mono, .skv.good .mono{border-color:var(--ok-300)}
+@media (max-width:899px){
+  .vs, .skvs{grid-template-columns:minmax(0,1fr); gap:var(--s-3)}
+  .vs > svg.fa, .skvs > svg.fa{transform:rotate(90deg)}
+}
+@media (max-width:599px){ .vsb, .skv{padding:var(--s-4)} .vsb .mono, .skv .mono{padding:var(--s-3) var(--s-4)} }
+
+/* "A regra que vale para todo prompt": o card de preferências não passa da largura de leitura confortável */
+#primeiros #pp-pref{max-width:760px}
+
+
+/* -------------------------------------------------------------------
+   CICLO DE AJUSTE (8.33): 1 > 2 > 3 em linha, volta tracejada do 3 para o 2, item 4 obrigatório embaixo
+   ------------------------------------------------------------------- */
+.iter{position:relative; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); column-gap:var(--grid-gap); row-gap:calc(var(--grid-gap) + var(--s-8))}
+.itc{position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:var(--s-3); min-width:0; margin:0;
+  padding:var(--s-5) var(--s-5) var(--s-6); border:1px solid var(--line); border-radius:var(--r-md); background:var(--surface); box-shadow:var(--sh-1);
+  color:var(--text-1); font:400 var(--fs-base)/1.55 var(--font-text)}
+.itc .pn{display:grid; place-items:center; flex:none; width:36px; height:36px; margin:0; border-radius:50%; background:var(--g-tint); color:var(--g-deep);
+  border:1.5px solid var(--g-mid); font:600 var(--fs-md)/1 var(--font-display); font-variant-numeric:lining-nums; text-align:center}
+.itc b{color:inherit}
+/* exemplo de pedido: cara de mensagem */
+.itc .q{display:block; width:fit-content; max-width:100%; margin-top:var(--s-2); padding:var(--s-2) var(--s-3); white-space:normal;
+  border:1px solid var(--line); border-radius:var(--r-sm) var(--r-sm) var(--r-sm) 4px; background:var(--surface-sunk);
+  font:500 var(--fs-base)/1.4 var(--font-text); font-style:normal; color:var(--text-1)}
+/* setas 1 > 2 > 3: trilho tracejado do número até o card seguinte, com a ponta encostando nele */
+.itc:nth-child(-n+2)::after{content:""; position:absolute; top:calc(var(--s-5) + 10px); left:calc(var(--s-5) + 46px); right:calc(-1 * var(--grid-gap) - 1px); height:16px;
+  background:linear-gradient(90deg, var(--coral-300) calc(100% - 16px), var(--coral-600) 0); pointer-events:none;
+  -webkit-mask:repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 11px) left center / calc(100% - 14px) 2px no-repeat, var(--ico-right) right center / 16px 16px no-repeat;
+          mask:repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 11px) left center / calc(100% - 14px) 2px no-repeat, var(--ico-right) right center / 16px 16px no-repeat}
+/* volta do 3 para o 2, desenhada embaixo dos cards, com a ponta subindo para o 2 */
+.itc:nth-child(3)::after{content:""; position:absolute; top:calc(100% + 6px); right:50%; width:calc(100% + var(--grid-gap)); height:22px;
+  border:2px dashed var(--coral-300); border-top:0; border-radius:0 0 22px 22px; pointer-events:none}
+.itc:nth-child(2)::before{content:""; position:absolute; left:50%; top:calc(100% + 1px); width:14px; height:14px; margin-left:-7px;
+  background:var(--coral-500); -webkit-mask:var(--ico-right) center/contain no-repeat; mask:var(--ico-right) center/contain no-repeat; transform:rotate(-90deg); pointer-events:none}
+/* item 4: "você confere" (tinta + carimbo) */
+.itc:nth-child(4){grid-column:1 / -1; flex-direction:row; align-items:center; gap:var(--s-4); margin-right:4px; padding:var(--s-5) var(--s-6);
+  background:var(--ink); border-color:var(--ink); color:var(--text-inv-1); box-shadow:var(--sh-stamp)}
+.itc:nth-child(4) .pn{background:var(--coral-500); border-color:var(--coral-500); color:var(--ink)}
+.itc:nth-child(4) b{color:var(--text-inv-1)}
+.itc:nth-child(4) > div{color:var(--text-inv-2)}
+@media (max-width:899px){
+  .iter{grid-template-columns:minmax(0,1fr); row-gap:var(--s-6)}
+  .itc{display:grid; grid-template-columns:36px minmax(0,1fr); column-gap:var(--s-4); align-items:start; padding:var(--s-4) var(--s-5) var(--s-5) var(--s-4)}
+  .itc > div{padding-top:6px}
+  .itc:nth-child(2)::before{display:none}
+  /* setas descem entre os cards empilhados */
+  .itc:nth-child(-n+3)::after{top:calc(100% + 4px); left:calc(var(--s-4) + 10px); right:auto; width:16px; height:16px; border:0; border-radius:0;
+    background:var(--coral-600); -webkit-mask:var(--ico-right) center/contain no-repeat; mask:var(--ico-right) center/contain no-repeat; transform:rotate(90deg)}
+  .itc:nth-child(4){margin-right:4px; padding:var(--s-4) var(--s-5) var(--s-4) var(--s-4)}
+  .itc:nth-child(4) > div{padding-top:0; align-self:center}
+}
+
+
+/* -------------------------------------------------------------------
+   GLOSSÁRIO (8.34): painel único, divisórias finas, ícone no termo
+   ------------------------------------------------------------------- */
+.gloss{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:0; margin:0; overflow:hidden;
+  border:1px solid var(--line); border-radius:var(--r-md); background:var(--surface); box-shadow:var(--sh-1)}
+/* divisórias por sombra de 1 px; células sem fundo próprio (senão a célula seguinte cobre a linha da anterior) */
+.gloss > div{display:flex; flex-direction:column; gap:var(--s-2); min-width:0; margin:0; padding:var(--s-5) var(--s-5) var(--s-6);
+  border-radius:0; background:transparent; box-shadow:1px 0 0 var(--line), 0 1px 0 var(--line)}
+.gloss dt{display:flex; align-items:center; gap:var(--s-3); margin:0; font:600 var(--fs-md)/1.3 var(--font-text); color:var(--text-1)}
+.gloss dt > .bd{--tile:36px}
+.gloss dd{margin:0; padding-left:48px; font:400 var(--fs-base)/1.5 var(--font-text); color:var(--text-2)}
+@media (max-width:1060px){ .gloss{grid-template-columns:repeat(2, minmax(0,1fr))} }
+@media (max-width:599px){
+  .gloss{grid-template-columns:minmax(0,1fr)}
+  .gloss > div{padding:var(--s-4) var(--s-5)}
+}
+
+
+/* ===================================================================
+   SKILLS (8.35)
+   =================================================================== */
+/* mascote do topo: pula uma vez ao abrir a tela (e no hover) */
+.skhero > svg.clawd{animation:pp-hop 600ms steps(4) 250ms 1 backwards}
+@media (hover:hover){ .skhero:hover > svg.clawd{animation:pp-hop 480ms steps(4) 1} }
+
+/* 8 abas com ícone numa linha só: no computador também rola, com as bordas esmaecendo do lado que tem aba escondida */
+#skills .tabs a{gap:6px; padding:0 var(--s-3)}
+#skills .tabs a svg.i{width:16px; height:16px}
+@media (min-width:1061px){
+  #skills .tabs{padding-right:24px; scroll-padding-inline:24px;
+    -webkit-mask:linear-gradient(90deg, transparent 0, #000 var(--tabs-fl), #000 calc(100% - var(--tabs-fr)), transparent);
+            mask:linear-gradient(90deg, transparent 0, #000 var(--tabs-fl), #000 calc(100% - var(--tabs-fr)), transparent)}
+  @supports (animation-timeline: scroll()){
+    #skills .tabs{animation:pp-tabs-fade linear both; animation-timeline:scroll(self inline)}
+  }
+}
+
+/* "Quando vale criar uma skill": vale / não vale, alinhados ao topo */
+.skwhen{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:var(--grid-gap); align-items:start}
+.skw{min-width:0; padding:var(--card-pad); border:1px solid var(--ok-300); border-radius:var(--r-md); background:var(--ok-50); color:var(--text-1)}
+.skw.no{border-color:var(--line); background:var(--paper-2)}
+.skw > b{display:flex; align-items:center; gap:var(--s-3); margin:0 0 var(--s-5); font:600 var(--fs-md)/1.3 var(--font-text); color:var(--text-1)}
+.skw > b svg.ci{flex:none; width:32px; height:32px; padding:7px; border-radius:50%; stroke-width:2.6}
+.skw.yes > b svg.ci{background:var(--ok-700); color:#fff}
+.skw.no > b svg.ci{background:var(--surface); color:var(--err-700); box-shadow:inset 0 0 0 1px var(--err-300)}
+.skw ul.plain{display:flex; flex-direction:column; gap:var(--s-3); margin:0; padding:0; list-style:none}
+.skw ul.plain li{position:relative; padding-left:var(--s-7); font:400 var(--fs-base)/1.5 var(--font-text); color:var(--text-1)}
+.skw ul.plain li::before{content:""; position:absolute; left:2px; top:.15em; width:18px; height:18px; border-radius:0; box-shadow:none}
+.skw.yes ul.plain li::before{background:var(--img-check-ok) center/contain no-repeat}
+.skw.no ul.plain li::before{background:var(--img-x-err) center/contain no-repeat}
+
+/* "Exemplos de skill": 2 x 2, 4 colunas a partir de 1280 px, sem min-height */
+.skgrid{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:var(--grid-gap)}
+.skc{display:flex; flex-direction:column; align-items:flex-start; gap:var(--s-3); min-width:0; padding:var(--card-pad);
+  border:1px solid var(--line); border-radius:var(--r-md); background:var(--surface); box-shadow:var(--sh-1); color:var(--text-2); font:400 var(--fs-base)/1.5 var(--font-text)}
+.skc > .bd{margin-bottom:var(--s-1)}
+.skc b{min-height:0; margin:0; font:600 var(--fs-md)/1.3 var(--font-text); color:var(--text-1); text-wrap:balance}
+.skc > span:not(.bd){font:400 var(--fs-base)/1.5 var(--font-text); color:var(--text-2)}
+.skex{align-self:stretch; min-height:0; margin:auto 0 0; padding:var(--s-3) var(--s-4); border:0; border-radius:var(--r-sm);
+  background:var(--surface-sunk); font:500 var(--fs-sm)/1.45 var(--font-text); color:var(--text-1)}
+.skc > span:not(.bd) + .skex{margin-top:auto}
+.skc .skex{margin-top:auto}
+.skex i{display:block; margin:0 0 2px; font:600 var(--fs-xs)/1.4 var(--font-text); font-style:normal; letter-spacing:0; text-transform:none; color:var(--coral-700)}
+@media (min-width:1280px){ .skgrid{grid-template-columns:repeat(4, minmax(0,1fr))} }
+@media (max-width:599px){
+  .skgrid{grid-template-columns:minmax(0,1fr); gap:var(--s-3)}
+  /* no celular o ícone vai para o lado do título (card mais baixo) */
+  .skc{display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:var(--s-4); row-gap:var(--s-2); align-items:start}
+  .skc > .bd{grid-row:1 / span 2; margin:0; --tile:44px}
+  .skc > b{padding-top:2px}
+  .skc .skex{grid-column:1 / -1; margin-top:var(--s-2)}
+}
+
+/* "Como é uma skill por dentro": arquivo SKILL.md escuro ("texto pronto para usar"), linhas em grade */
+.skfile{position:relative; overflow:hidden; margin:0; border:0; border-radius:var(--r-md); background:var(--ink); box-shadow:var(--sh-2)}
+.skfile .wbar{display:flex; align-items:center; gap:6px; height:40px; padding:0 var(--s-4); background:var(--ink-2); border-bottom:1px solid var(--line-inv); color:var(--text-inv-2)}
+.skfile .wbar i{width:10px; height:10px; border-radius:50%; background:var(--ink-3)}
+.skfile .wbar i:first-child{background:var(--coral-500)}
+.skfile .wbar .url{margin-left:var(--s-3); padding:3px 12px; border:0; border-radius:var(--r-pill); background:var(--ink-3); color:var(--text-inv-2); font:500 var(--fs-xs)/1.4 var(--font-text)}
+.skcode{padding:var(--s-5) var(--s-6) var(--s-6) var(--s-4); background:none; color:var(--text-inv-1); font:350 var(--fs-sm)/1.8 var(--font-code)}
+.skl{display:grid; grid-template-columns:3ch minmax(0,1fr); column-gap:var(--s-4); align-items:start}
+.skl.sp{height:auto; min-height:1.8em}
+.skn{width:auto; color:var(--text-inv-3); text-align:right; -webkit-user-select:none; user-select:none}
+.skl > span:not(.skn){min-width:0; overflow-wrap:anywhere}
+/* partes marcadas no arquivo: tom médio da parte (o mesmo da legenda) sobre a tinta */
+.c-ctx{--m:#8DB0CC} .c-tar{--m:#E8A48C} .c-fmt{--m:#9DB383} .c-exe{--m:#C39BBD}
+:is(.k1, .k2, .k3, .k4){padding:1px 6px; border-radius:4px; color:var(--text-inv-1); background:var(--kb); box-shadow:inset 0 -2px 0 var(--km);
+  -webkit-box-decoration-break:clone; box-decoration-break:clone}
+.k1{--km:#8DB0CC; --kb:rgb(141 176 204 / .3)}
+.k2{--km:#E8A48C; --kb:rgb(232 164 140 / .3)}
+.k3{--km:#9DB383; --kb:rgb(157 179 131 / .32)}
+.k4{--km:#C39BBD; --kb:rgb(195 155 189 / .32)}
+/* legenda das 4 partes */
+.skkey{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:var(--s-5); margin:var(--s-6) 0 0; font:400 var(--fs-sm)/1.5 var(--font-text); color:var(--text-2)}
+.skkey > div{display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:var(--s-3); row-gap:2px; align-items:start; align-content:start; min-width:0}
+.skkey i{grid-row:1 / span 2; display:block; width:26px; height:18px; margin:1px 0 0; border-radius:5px; background:var(--m); box-shadow:inset 0 -3px 0 var(--c)}
+.skkey b{display:block; margin:0; font:600 var(--fs-base)/1.35 var(--font-text); color:var(--text-1)}
+@media (max-width:899px){ .skkey{grid-template-columns:repeat(2, minmax(0,1fr)); gap:var(--s-4) var(--s-5)} }
+@media (max-width:599px){
+  .skcode{padding:var(--s-4) var(--s-4) var(--s-5) var(--s-2); font-size:var(--fs-xs); line-height:1.75}
+  .skl{column-gap:var(--s-3)}
+  .skkey{grid-template-columns:minmax(0,1fr); gap:var(--s-3)}
+}
+@media (max-width:599px){ .skwhen{grid-template-columns:minmax(0,1fr); gap:var(--s-3)} }
+
+}  /* fim do @media screen */
+
+/* ALTO CONTRASTE DO WINDOWS: desenhos por máscara e fundos decorativos ganham as cores do sistema */
+@media (forced-colors: active){
+  .tela .lgh::before, .itc:nth-child(-n+2)::after, .itc:nth-child(2)::before{background:CanvasText}
+  .anat .seg, :is(.k1, .k2, .k3, .k4){box-shadow:none; text-decoration:underline}
+  .skkey i{background:CanvasText}
+  .scr [data-k].hl{outline:3px solid Highlight}
+}

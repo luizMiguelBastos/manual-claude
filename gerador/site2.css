@@ -34,7 +34,7 @@ svg.ni { width: 18px; height: 18px; flex: none; }
 .nav .pr:hover { border-color: #D97757; color: #FAF9F5; }
 .top, .ovl { display: none; }
 main { margin-left: 280px; }
-.doc { width: 180mm; margin: 0 auto; padding: 8mm 0 16mm; zoom: 1.28; }
+.doc { width: 180mm; margin: 0 auto; padding: 8mm 0 16mm; }
 .js .view { display: none; }
 .js .view.on { display: block; animation: vin .18s ease-out; }
 @keyframes vin { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
@@ -215,7 +215,6 @@ button.lg:first-child { border-left: none; }
 button.lg:hover b, button.lg:focus b { color: #2563EB; }
 
 /* ===== responsivo ===== */
-@media (max-width: 1280px) { .doc { zoom: 1.1; } }
 @media (max-width: 1060px) {
   .nav { transform: translateX(-100%); transition: transform .2s; width: 300px; padding-top: 74px; }
   body.open .nav { transform: none; }
@@ -229,7 +228,7 @@ button.lg:hover b, button.lg:focus b { color: #2563EB; }
   .lbl, .bld, .okc, .errc { scroll-margin-top: 120px; }
 }
 @media (max-width: 820px) {
-  .doc { width: auto; zoom: 1.12; padding: 5mm 4mm 12mm; }
+  .doc { width: auto; padding: 5mm 4mm 12mm; }
   .hero { padding: 8mm 6mm; } .hero h1 { font-size: 24pt; } .hero p { max-width: none; }
   .hero .logo { width: 22mm; height: 22mm; margin-top: 0; top: 4mm; right: 4mm; }
   .hero .eyebrow { max-width: 62%; margin-bottom: 5mm; }
@@ -251,7 +250,6 @@ button.lg:hover b, button.lg:focus b { color: #2563EB; }
   .tabs { flex-wrap: nowrap; overflow-x: auto; }
   .tabs a { white-space: nowrap; }
 }
-@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 @media print {
   .nav, .top, .cp, .rs, .totop, .toast, .tabs, .pnav, .crumb, .skip, .filt, .bfs, footer svg { display: none !important; }
   main { margin: 0; } .doc { zoom: 1; width: auto; padding: 0; }
@@ -443,7 +441,7 @@ button.lg:hover b, button.lg:focus b { color: #9A4528; }
 .cside .brand { font-size: 11pt; gap: 1.8mm; margin-bottom: 4mm; }
 .cside .brand svg { width: 6mm; height: 6mm; }
 .ctip + .pgrid { margin-top: 5mm; }
-@media (min-width: 1061px) and (max-width: 1180px) { main { padding-right: 56px; } .doc { zoom: 1.02; } }
+@media (min-width: 1061px) and (max-width: 1180px) { main { padding-right: 56px; } }
 .goal span.nb, .more span.nb, .pn2 span.nb { display: inline; flex: none; }
 .goals { grid-auto-rows: 1fr; }
 button.lg { display: flex; flex-direction: column; justify-content: flex-start; }

@@ -79,7 +79,9 @@
   $('.okc').forEach(function (box) {
     var cks = $('input', box), done = box.querySelector('.okd'), tag = box.querySelector('.okn'), clr = box.querySelector('.okr');
     if (!tag || !cks.length) return;
-    function st() { var n = cks.filter(function (x) { return x.checked; }).length; tag.textContent = n + ' de ' + cks.length + ' conferidos'; tag.classList.toggle('all', n === cks.length); done.hidden = n < cks.length; if (clr) clr.hidden = n === 0; }
+    function st() { var n = cks.filter(function (x) { return x.checked; }).length; tag.textContent = n + ' de ' + cks.length + ' conferidos'; tag.classList.toggle('all', n === cks.length); done.hidden = n < cks.length; if (clr) clr.hidden = n === 0;
+      // identidade 10.2 (2): progresso para a barra (.okh::after). A comemoração é só CSS (.okd ao aparecer)
+      box.style.setProperty('--p', cks.length ? n / cks.length : 0); }
     if (clr) clr.addEventListener('click', function () { cks.forEach(function (c) { c.checked = false; }); st(); cks[0].focus(); });
     cks.forEach(function (c) { c.addEventListener('change', st); }); st();
   });
@@ -88,7 +90,12 @@
   $('button.lg').forEach(function (b) {
     var k = b.getAttribute('data-k'), on = function () { $('.scr [data-k="' + k + '"]').forEach(function (e) { e.classList.add('hl'); }); }, off = function () { $('.scr .hl').forEach(function (e) { e.classList.remove('hl'); }); };
     b.addEventListener('mouseenter', on); b.addEventListener('focus', on); b.addEventListener('mouseleave', off); b.addEventListener('blur', off);
-    b.addEventListener('click', function () { off(); on(); });
+    b.addEventListener('click', function () {
+      off(); on();
+      // identidade 10.2 (5): se a parte acesa estiver fora da tela (celular, legenda embaixo do desenho), rola até o desenho
+      var h = d.querySelector('.scr .hl'), r = h && h.getBoundingClientRect();
+      if (h && (r.top < 72 || r.bottom > window.innerHeight - 16)) h.closest('.scr').scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
   });
 
   // filtro da biblioteca
@@ -113,7 +120,11 @@
   $('.pcard .fav').forEach(function (b) {
     b.addEventListener('click', function () {
       var k = favKey(b.closest('.pcard'));
-      if (favs[k]) { delete favs[k]; toast('Exemplo tirado dos favoritos.'); } else { favs[k] = 1; toast('Guardado. Veja em Exemplos de prompt, em Favoritos.'); }
+      if (favs[k]) { delete favs[k]; toast('Exemplo tirado dos favoritos.'); } else {
+        favs[k] = 1; toast('Guardado. Veja em Exemplos de prompt, em Favoritos.');
+        // estrela que estoura (a animação fica no CSS: .fav.pop svg)
+        b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); setTimeout(function () { b.classList.remove('pop'); }, 600);
+      }
       try { localStorage.setItem('manual-fav', JSON.stringify(Object.keys(favs))); } catch (e) {}
       paintFav(); if (curF === 'fav') { filt('fav'); if (!b.offsetParent) { var fb = d.querySelector('.fc[data-g="fav"]'); if (fb) fb.focus(); } }
     });
@@ -137,6 +148,11 @@
     });
     if (!best) best = tabs[0];
     tabs.forEach(function (a) { var on = a === best; a.classList.toggle('cur', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    // identidade 10.2 (1): quando a barra rola (celular), centraliza a aba ativa
+    if (best && best !== bar._cur) {
+      bar._cur = best;
+      if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: best.offsetLeft - (bar.clientWidth - best.offsetWidth) / 2, behavior: window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }
   }
   window.addEventListener('scroll', spy, { passive: true }); window.addEventListener('resize', spy);
   window.addEventListener('hashchange', function () { setTimeout(spy, 0); });
@@ -239,7 +255,7 @@
       if (h.body && h.kind !== 'Prompt') { var p = d.createElement('p'); p.className = 'rsn'; p.appendChild(mark(h.body, r.words)); c.appendChild(p); }
       var act = d.createElement('div'); act.className = 'ract';
       if (h.kind === 'Prompt') {
-        var b = d.createElement('button'); b.type = 'button'; b.className = 'cp'; b.innerHTML = '<span>Copiar</span>';
+        var b = d.createElement('button'); b.type = 'button'; b.className = 'cp'; b.innerHTML = '<svg class="i ci" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 9h10v11H9z M5 15V4h10"/></svg><span>Copiar</span>';
         b.addEventListener('click', function () { copyText(h.title, b); }); act.appendChild(b);
       }
       var o = d.createElement('a'); o.className = 'ropen'; o.href = '#' + h.id; o.textContent = h.kind === 'Guia' || h.kind === 'Seção' ? 'Abrir' : 'Ver no guia';
@@ -278,4 +294,31 @@
   tt.addEventListener('click', function () { window.scrollTo(0, 0); var h = current && current.querySelector('h1'); if (h) h.focus({ preventScroll: true }); });
 
   route(false); onScroll(); spy();
+})();
+
+/* revelar ao rolar (identidade, parte 9.3): seguro por padrão.
+   Sem JS, sem IntersectionObserver ou com movimento reduzido, nada fica escondido.
+   Os filhos diretos de cada container entram com fade + 12 px na primeira vez que ele aparece.
+   Uma seção pode pedir o efeito para outro container pondo data-rv no HTML. */
+(function () {
+  var RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (RM || !('IntersectionObserver' in window)) return;
+  var els = Array.prototype.slice.call(document.querySelectorAll('.goals, .path, .flow, .pgrid:not(#lib), .rules, .gloss, .skgrid, .more, .gflow, [data-rv]'));
+  if (!els.length) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  els.forEach(function (el) { el.classList.add('rvx'); io.observe(el); });
+  document.documentElement.classList.add('rv');
+  // rede de segurança: o que já devia ter aparecido (na tela ou acima dela) aparece de vez
+  function net() {
+    els.forEach(function (el) {
+      if (el.classList.contains('in')) return;
+      var r = el.getBoundingClientRect();
+      if (r.height && r.top < window.innerHeight) { el.classList.add('in'); io.unobserve(el); }
+    });
+  }
+  setTimeout(net, 2500);
+  window.addEventListener('hashchange', function () { setTimeout(net, 1500); });
+  window.addEventListener('beforeprint', function () { els.forEach(function (el) { el.classList.add('in'); }); });
 })();

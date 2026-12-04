@@ -1,0 +1,361 @@
+/* identidade-guias.css · "Papel e Pixel": o modelo dos 7 guias (identidade 8.24 a 8.30 e "Guias" da 10.4)
+   Vem depois da base e antes de páginas/biblioteca/vídeo. Usa só os tokens e primitivos da base.
+   Componentes genéricos daqui também aparecem em Skills, Primeiros passos e Aprender (que os ajustam nos arquivos deles):
+   fluxo (.flow, .fn), janelas (.win, .cow, .pro), passo a passo (ol.tl.big e .passos), "relacionado" (.xbox, ul.plain),
+   conferência (.okc, .okh, .ck, .okd) e erros comuns (.errc, .er).
+   Tudo dentro de @media screen: a impressão continua com o legado. */
+
+@media screen{
+
+/* ===================================================================
+   8.24 TELA DO GUIA E CABEÇALHO
+   section.view#guia-N[data-g] > .band (.gnum, .bd quieto, .tag, h1.name, .obj, .gart > .gcard)
+   =================================================================== */
+.band{display:grid; grid-template-columns:auto minmax(0,1fr) minmax(0,220px);
+  grid-template-areas:"tile tag art" "name name art" "obj obj art";
+  column-gap:var(--s-4); row-gap:var(--s-3); align-items:center; margin:0; padding:var(--s-8) var(--s-9);
+  border:0; border-radius:var(--r-lg); background:var(--paper-2); color:var(--text-1); overflow:hidden}
+/* os pontos do cabeçalho ficam só na ilustração (no máximo um motivo por bloco); o grão continua */
+.band::before{content:none}
+/* bloco quieto: branco, ícone na cor do guia. O HTML mantém .bd.dk (é o que a impressão usa); aqui as cores voltam às do guia */
+.band > .bd{grid-area:tile; --tile:56px; --g-tint:inherit; --g-mid:inherit; --g-deep:inherit;
+  background:var(--surface); color:var(--g-deep); border-radius:var(--r-md); box-shadow:var(--sh-1)}
+.band > .bd > svg.i{stroke-width:1.75}
+.band .tag{grid-area:tag; justify-self:start; position:static; margin:0; padding:3px 12px; border-radius:var(--r-pill);
+  background:var(--g-tint); color:var(--g-deep); box-shadow:inset 0 0 0 1px var(--g-mid);
+  font:600 var(--fs-xs)/1.5 var(--font-text); letter-spacing:0; text-transform:none}
+.band .name{grid-area:name; position:static; max-width:none; margin:var(--s-2) 0 0;
+  font:400 var(--fs-2xl)/var(--lh-display) var(--font-display); letter-spacing:var(--tr-display); color:var(--text-1); text-wrap:balance}
+.band .obj{grid-area:obj; position:static; max-width:60ch; margin:0; font:400 var(--fs-read)/var(--lh-body) var(--font-text); color:var(--text-2); text-wrap:pretty}
+.band .obj b{font-weight:600; color:var(--text-1)}
+/* número do guia: decorativo, grande, na cor clara do guia, atrás da ilustração */
+.band .gnum{position:absolute; right:var(--s-5); top:-.2em; bottom:auto; z-index:-1; opacity:.3;
+  font:600 clamp(120px, 11vw, 168px)/1 var(--font-display); font-variant-numeric:lining-nums; letter-spacing:-.04em; color:var(--g-mid); pointer-events:none}
+/* ilustração spot: blob na cor clara, grade de pontos e um cartão branco inclinado com o ícone do guia */
+.gart{grid-area:art; position:relative; display:grid; place-items:center; width:100%; height:180px; align-self:center}
+.gart::before{content:""; position:absolute; inset:12px 6px; border-radius:var(--r-blob); background:var(--g-tint); transform:rotate(-8deg)}
+.gart::after{content:""; position:absolute; inset:-6px -12px; background:radial-gradient(circle at 1px 1px, var(--g-mid) 1.1px, transparent 1.7px) 0 0 / 14px 14px;
+  -webkit-mask:radial-gradient(55% 60% at 78% 22%, #000 25%, transparent 72%); mask:radial-gradient(55% 60% at 78% 22%, #000 25%, transparent 72%); opacity:.75}
+.gcard{position:relative; z-index:1; display:grid; place-items:center; width:104px; height:104px; border-radius:var(--r-md);
+  background:var(--surface); color:var(--g-deep); box-shadow:var(--sh-2), 0 0 0 1px rgb(20 20 19 / .04); transform:rotate(-4deg)}
+.gcard svg.i{width:60px; height:60px; stroke-width:1.5}
+/* uma bolinha na cor média, como no bloco de ícone (8.8) */
+.gcard::after{content:""; position:absolute; top:-7px; right:-7px; width:18px; height:18px; border-radius:50%; background:var(--g-mid); box-shadow:0 0 0 4px var(--paper-2)}
+@media (max-width:899px){
+  .band{grid-template-columns:auto minmax(0,1fr) 150px; padding:var(--s-7)}
+  .band .gnum{font-size:120px}
+  .gart{height:140px}
+  .gcard{width:84px; height:84px} .gcard svg.i{width:48px; height:48px}
+}
+@media (max-width:599px){
+  .band{grid-template-columns:auto minmax(0,1fr); grid-template-areas:"tile tag" "name name" "obj obj"; padding:var(--s-6) var(--s-5) var(--s-7)}
+  .band > .bd{--tile:48px}
+  .gart{display:none}
+  .band .name{max-width:none; font-size:1.875rem}
+  .band .gnum{right:var(--s-4); top:-.14em; font-size:104px}
+}
+/* Anterior/Próximo dos guias: destino que não é guia (Primeiros passos, Skills) volta à cor padrão, não à do guia atual */
+.view[data-g] .pn2:not([data-g]){--g-tint:var(--coral-50); --g-mid:var(--coral-300); --g-deep:var(--coral-700)}
+
+
+/* ===================================================================
+   8.25 FLUXO "COMO FUNCIONA" (linha do tempo; a última etapa é a obrigatória)
+   .flow > .fn (span.bd, .fs, .ft, .fd) + svg.fa (setas: saem na tela, ficam na impressão)
+   =================================================================== */
+.flow{position:relative; display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:var(--grid-gap); align-items:stretch; margin:0}
+/* trilho contínuo atrás dos nós, na altura do centro do bloco de ícone; desenha-se ao entrar (base: pp-draw) */
+.flow::before{content:""; position:absolute; left:8%; right:8%; top:calc(var(--s-5) + 23px); height:2px; z-index:0; border-radius:2px;
+  background:var(--g-mid); transform-origin:left center; transform:scaleX(var(--draw, 1))}
+.flow > svg.fa{display:none}
+.fn{position:relative; z-index:1; display:flex; flex-direction:column; align-items:flex-start; gap:var(--s-2); min-width:0; margin:0; padding:var(--s-5);
+  border:1px solid var(--line); border-radius:var(--r-md); background:var(--surface); box-shadow:var(--sh-1); color:var(--text-1); transform:none}
+.fn > .bd{--tile:48px; margin:0 0 var(--s-2)}
+/* "ETAPA 1" está em maiúsculas no HTML: mostra "Etapa 1" sem mudar as letras */
+.fs{display:block; margin:0; font:500 var(--fs-xs)/1.3 var(--font-text); letter-spacing:0; text-transform:lowercase; color:var(--text-3)}
+.fs::first-letter{text-transform:uppercase}
+.fn .ft{min-height:0; margin:0; font:600 var(--fs-md)/1.3 var(--font-text); color:var(--text-1); text-wrap:balance}
+.fn .fd{margin:0; font:400 var(--fs-base)/1.5 var(--font-text); color:var(--text-2); text-wrap:pretty}
+/* última etapa: tinta + carimbo ("você confere"); bloco de ícone preenchido de coral */
+.flow .fn:last-child{background:var(--ink); border-color:var(--ink); color:var(--text-inv-1); box-shadow:var(--sh-stamp)}
+.flow .fn:last-child .fs{color:var(--coral-300)}
+.flow .fn:last-child .ft{color:var(--text-inv-1)}
+.flow .fn:last-child .fd{color:var(--text-inv-2)}
+.flow .fn:last-child > .bd{--g-tint:var(--coral-500); --g-mid:var(--coral-200); --g-deep:var(--ink)}
+@media (max-width:899px){
+  .flow{grid-auto-flow:row; grid-auto-columns:auto; grid-template-columns:minmax(0,1fr); gap:var(--s-3); padding:0}
+  .flow::before{left:calc(var(--s-5) + 23px); right:auto; top:var(--s-7); bottom:var(--s-7); width:2px; height:auto; transform-origin:center top; transform:scaleY(var(--draw, 1))}
+  .fn{display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:var(--s-4); row-gap:2px; align-items:start}
+  .fn > .bd{grid-row:1 / span 3; margin:0}
+  .fn > :not(.bd){grid-column:2}
+  .flow .fn:last-child{margin-right:4px}
+}
+
+/* "O que dá para fazer" (Guia 7) e itens do .altb: painel único 2 x 2, diferente do fluxo */
+.uses{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:0; margin:0; overflow:hidden;
+  border:1px solid var(--line); border-radius:var(--r-md); background:var(--surface); box-shadow:var(--sh-1)}
+.use{display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:var(--s-4); row-gap:var(--s-1); align-items:start; padding:var(--s-5) var(--s-6);
+  border:0; border-radius:0; background:var(--surface); box-shadow:1px 0 0 var(--line), 0 1px 0 var(--line); font-size:var(--fs-base); color:var(--text-2); transform:none}
+.use > .bd{grid-column:1; grid-row:1 / span 2; --tile:48px}
+.use > b{grid-column:2; min-height:0; margin:0; padding-top:2px; font:600 var(--fs-md)/1.3 var(--font-text); color:var(--text-1); text-wrap:balance}
+.use > span:not(.bd){grid-column:2; font:400 var(--fs-base)/1.5 var(--font-text); color:var(--text-2); text-wrap:pretty}
+@media (max-width:599px){ .uses{grid-template-columns:minmax(0,1fr)} .use{padding:var(--s-4) var(--s-5)} }
+
+
+/* ===================================================================
+   8.26 JANELAS ILUSTRADAS: card branco, barra creme e "folha de trás" coral clara
+   .win > .wbar + .chatm (conversa), .win > .pro (formulário + painel do Claude), .cow (pasta antes e depois)
+   =================================================================== */
+.win, .cow{--elev:var(--sh-2); position:relative; border:1px solid var(--line); border-radius:var(--r-md); background:var(--surface);
+  box-shadow:var(--elev), 16px -16px 0 -6px var(--coral-100)}
+.win{overflow:hidden}
+.wbar{display:flex; align-items:center; gap:6px; height:auto; min-height:36px; padding:5px var(--s-4); background:var(--paper-2); border-bottom:1px solid var(--line);
+  font:500 var(--fs-xs)/1 var(--font-text); color:var(--text-2)}
+.wbar i{flex:none; width:10px; height:10px; border-radius:50%; background:var(--line-2)}
+.wbar span{margin-left:var(--s-3)}
+.wbar .url{padding:4px 12px; border-radius:var(--r-pill); background:var(--surface); border:1px solid var(--line); font:400 var(--fs-xs)/1.3 var(--font-text); color:var(--text-2)}
+/* conversa ilustrada */
+.chatm{padding:var(--s-6) var(--s-7); font:400 15px/1.55 var(--font-text); color:var(--text-1)}
+.chatm .u{width:fit-content; max-width:80%; margin:0 0 var(--s-5) auto; padding:var(--s-3) var(--s-4);
+  border-radius:var(--r-md) var(--r-md) 4px var(--r-md); background:var(--paper-2); font-size:15px; color:var(--text-1)}
+.chatm .a{display:flex; align-items:flex-start; gap:var(--s-3); max-width:90%; font-size:15px; color:var(--text-1)}
+.chatm .a > svg.sp{width:24px; height:24px; flex:none; margin-top:-1px; color:var(--coral-500)}
+.chatm .tx{flex:1; min-width:0}
+.chatm .tx b{font-weight:600}
+.chips{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 var(--s-2)}
+.chip{display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:var(--r-pill); border:1px solid var(--line); background:var(--surface);
+  font:500 var(--fs-xs)/1.4 var(--font-text); color:var(--text-1)}
+.chip svg.ci{width:14px; height:14px; flex:none; color:var(--coral-600)}
+.chatm .chips[style]{margin-top:var(--s-3) !important}   /* margem inline de 2 mm do legado */
+table.mt{width:auto; max-width:100%; margin:var(--s-3) 0 0; border-collapse:separate; border-spacing:0; overflow:hidden;
+  border:1px solid var(--line); border-radius:var(--r-sm); font:400 14px/1.4 var(--font-text)}
+table.mt th, table.mt td{border:0}
+table.mt th{padding:8px 14px; background:var(--paper-2); color:var(--text-1); font:600 var(--fs-xs)/1.3 var(--font-text); text-align:left}
+table.mt td{padding:8px 14px; border-top:1px solid var(--line); font-weight:400; color:var(--text-2); white-space:normal}
+table.mt td:first-child{font-weight:600; color:var(--text-1)}
+table.mt td b{color:var(--coral-700); font-weight:600}
+@media (max-width:599px){ .chatm{padding:var(--s-5) var(--s-4)} .chatm .u, .chatm .a{max-width:100%} }
+
+/* Cowork (Guia 6): pasta antes, pedido de aprovação, pasta depois, num card só */
+.cow{display:flex; align-items:stretch; gap:var(--s-3); padding:var(--s-6)}
+.cow > svg.fa{flex:none; align-self:center; width:22px; height:22px; color:var(--coral-600); stroke:currentColor; fill:none; stroke-width:2}
+.fold{flex:1; min-width:0; padding:var(--s-4) var(--s-5); border:1px solid var(--line); border-radius:var(--r-sm); background:var(--paper);
+  font:400 15px/1.4 var(--font-text); color:var(--text-1)}
+.fold.ok{background:var(--ok-50); border-color:var(--ok-300)}
+.fh{margin:0 0 var(--s-2); font:600 var(--fs-xs)/1.3 var(--font-text); letter-spacing:0; text-transform:none; color:var(--text-2)}
+.fold.ok .fh{color:var(--ok-700)}
+.fi{display:flex; align-items:center; gap:var(--s-2); padding:5px 0}
+.fi svg.ci{width:16px; height:16px; flex:none; color:var(--coral-600)}
+.fold.ok .fi svg.ci{color:var(--ok-700)}
+.colc{flex:1.25; display:flex; min-width:0}
+.perm{flex:1; display:flex; flex-direction:column; justify-content:center; gap:var(--s-2); padding:var(--s-5);
+  border-radius:var(--r-sm); background:var(--ink); color:var(--text-inv-1); font:400 15px/1.45 var(--font-text)}
+.perm .pt{display:flex; align-items:flex-start; gap:var(--s-2); margin:0; font:600 15px/1.35 var(--font-text); color:var(--text-inv-1)}
+.perm .pt svg.ci{width:18px; height:18px; flex:none; margin-top:1px; color:var(--coral-300)}
+.pmode{display:flex; flex-wrap:wrap; align-items:center; gap:var(--s-2); margin:0 0 var(--s-1); font:500 var(--fs-xs)/1.3 var(--font-text); color:var(--text-inv-2)}
+.pmode .pm{padding:2px 8px; border-radius:var(--r-xs); background:var(--text-inv-1); color:var(--ink); font-weight:600}
+.pb{display:flex; flex-wrap:wrap; align-items:center; gap:var(--s-2); margin-top:var(--s-2)}
+.pb .b1, .pb .b2{display:inline-flex; align-items:center; min-height:32px; padding:0 var(--s-3); border-radius:var(--r-xs); font:600 var(--fs-sm)/1 var(--font-text)}
+.pb .b1{background:var(--coral-500); color:var(--ink)}
+.pb .b2{border:1.5px solid var(--line-ctl-inv); color:var(--text-inv-1)}
+.perm .hintc{flex-basis:100%; margin-top:var(--s-1); font:600 var(--fs-xs)/1.3 var(--font-text); color:var(--coral-300)}
+@media (max-width:820px){
+  .cow{flex-direction:column; padding:var(--s-5)}
+  .cow > svg.fa{transform:none; rotate:90deg; width:20px; height:20px}   /* rotate separado: a entrada (pp-reveal, em transform) não gira a seta */
+}
+
+/* Claude in Chrome (Guia 7): formulário à esquerda, painel do Claude à direita */
+.pro{display:flex; align-items:stretch}
+.form{flex:1; min-width:0; padding:var(--s-6)}
+.ft2{margin:0 0 var(--s-4); font:600 var(--fs-md)/1.3 var(--font-text); color:var(--text-1)}
+.flds{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:var(--s-3) var(--s-4)}
+.fld label, .fld .fl{display:block; margin:0 0 4px; font:500 var(--fs-xs)/1.3 var(--font-text); color:var(--text-2)}
+.val{padding:7px 10px; border:1.5px solid var(--coral-500); border-radius:var(--r-xs); background:var(--coral-50); font:400 15px/1.35 var(--font-text); color:var(--text-1)}
+.fld:last-child .val{border:1.5px dashed var(--line-ctl); background:var(--surface); color:var(--text-3)}
+.acts{display:flex; flex-wrap:wrap; align-items:center; gap:var(--s-2); margin-top:var(--s-5); font-size:var(--fs-sm)}
+.acts .save, .acts .b2{display:inline-flex; align-items:center; min-height:36px; padding:0 var(--s-4); border-radius:var(--r-xs); font:600 var(--fs-sm)/1 var(--font-text)}
+.acts .save{background:var(--ink); color:var(--text-inv-1)}
+.acts .b2{border:1.5px solid var(--line-ctl); color:var(--text-1); font-weight:500}
+.acts .hintc{display:inline-flex; align-items:center; gap:6px; min-height:36px; padding:0 var(--s-3); border:1.5px solid var(--coral-300); border-radius:var(--r-xs);
+  background:var(--coral-50); color:var(--coral-700); font:600 var(--fs-sm)/1.2 var(--font-text)}
+.acts .hintc svg.ci{width:16px; height:16px; flex:none; color:var(--coral-600)}
+.cside{flex:none; width:280px; padding:var(--s-5); background:var(--ink); color:var(--text-inv-1); font:400 var(--fs-sm)/1.5 var(--font-text)}
+.cside .brand{display:flex; align-items:center; gap:var(--s-2); margin:0 0 var(--s-4); font:600 var(--fs-md)/1.2 var(--font-display); color:var(--text-inv-1)}
+.cside .brand svg{width:22px; height:22px; color:var(--coral-500)}
+.u2{margin:0 0 var(--s-3); padding:10px 12px; border-radius:var(--r-sm) var(--r-sm) 4px var(--r-sm); background:var(--ink-3);
+  font:400 var(--fs-sm)/1.5 var(--font-text); color:var(--text-inv-1)}   /* sem mono em prosa (3.3) */
+.a2{color:var(--text-inv-2); line-height:1.5}
+@media (max-width:820px){ .pro{flex-direction:column} .cside{width:auto} }
+@media (max-width:599px){ .form{padding:var(--s-5) var(--s-4)} .flds{grid-template-columns:minmax(0,1fr)} }
+
+
+/* ===================================================================
+   8.27 PASSO A PASSO: a lista vira um card só, números e conector na cor do guia;
+   Aviso âmbar, Obrigatório tinta com carimbo; a partir de 1280 px a Dica do Claude fica fixa ao lado
+   =================================================================== */
+ol.tl.big{counter-reset:s; list-style:none; max-width:none; margin:0; padding:var(--s-3);
+  border:1px solid var(--line); border-radius:var(--r-lg); background:var(--surface); box-shadow:var(--sh-1)}
+ol.tl.big li{counter-increment:s; position:relative; display:grid; grid-template-columns:40px minmax(0,1fr); column-gap:var(--s-5); row-gap:var(--s-1);
+  align-items:start; margin:0; padding:var(--s-4); border-radius:var(--r-md); color:var(--text-1)}
+ol.tl.big li::before{content:counter(s); position:static; grid-row:1 / span 2; grid-column:1; display:grid; place-items:center; width:40px; height:40px;
+  border-radius:50%; background:var(--g-tint); color:var(--g-deep); border:1.5px solid var(--g-mid);
+  font:600 var(--fs-md)/1 var(--font-display); font-variant-numeric:lining-nums; text-align:center}
+/* conector tracejado entre os números */
+ol.tl.big li::after{content:""; position:absolute; left:calc(var(--s-4) + 19px); top:calc(var(--s-4) + 46px); bottom:-6px; width:2px; height:auto;
+  background:repeating-linear-gradient(to bottom, var(--g-mid) 0 6px, transparent 6px 11px)}
+ol.tl.big li:last-child::after{display:none}
+ol.tl.big li > b{grid-column:2; display:block; margin:0; padding-top:8px; font:600 var(--fs-md)/1.35 var(--font-text); color:var(--text-1); text-wrap:balance}
+ol.tl.big li > span{grid-column:2; max-width:var(--measure); font:400 var(--fs-read)/var(--lh-body) var(--font-text); color:var(--text-2); text-wrap:pretty}
+/* Obrigatório: tinta + carimbo */
+ol.tl.big li.must{margin:var(--s-3) 4px var(--s-3) 0; background:var(--ink); color:var(--text-inv-1); box-shadow:var(--sh-stamp)}
+ol.tl.big li.must:last-child{margin-bottom:4px}
+ol.tl.big li.must::before{background:var(--coral-500); color:var(--ink); border-color:var(--coral-500)}
+ol.tl.big li.must > b{display:flex; flex-wrap:wrap; align-items:center; gap:var(--s-2) var(--s-3); padding-top:6px; color:var(--text-inv-1)}
+ol.tl.big li.must > span{color:var(--text-inv-2)}
+ol.tl.big li.must::after{display:none}
+/* Aviso: âmbar (deixa de usar o rosa de "Erros comuns") */
+ol.tl.big li.warn{counter-increment:none; margin:var(--s-2) 0 var(--s-3); background:var(--warn-50); border:1px solid var(--warn-300)}
+ol.tl.big li.warn:first-child{margin-top:0}
+ol.tl.big li.warn::before{content:"!"; background:var(--warn-600); color:var(--ink); border-color:var(--warn-600); font:600 var(--fs-md)/1 var(--font-text)}
+ol.tl.big li.warn > b{color:var(--warn-800)}
+ol.tl.big li.warn > span{color:var(--text-2)}
+ol.tl.big li.warn::after{display:none}
+ol.tl.big li.hit{animation:pp-hit 1.2s var(--ease-out) 1}
+@media (max-width:599px){
+  ol.tl.big{padding:var(--s-2); border-radius:var(--r-md)}
+  ol.tl.big li{grid-template-columns:32px minmax(0,1fr); column-gap:var(--s-3); row-gap:2px; padding:var(--s-3)}
+  ol.tl.big li::before{width:32px; height:32px; font-size:var(--fs-base)}
+  ol.tl.big li::after{left:calc(var(--s-3) + 15px); top:calc(var(--s-3) + 38px)}
+  ol.tl.big li > b{padding-top:5px; font-size:var(--fs-base)}
+  ol.tl.big li.must > b{padding-top:3px}
+  ol.tl.big li > span{font-size:var(--fs-base); line-height:1.55}
+  ol.tl.big li.must, ol.tl.big li.warn{margin-block:var(--s-2)}
+}
+/* lista + Dica do Claude */
+.passos{display:grid; grid-template-columns:minmax(0,1fr); gap:var(--block); align-items:start}
+.passos > .ctip{margin:0}
+@media (max-width:1279px){ .passos .bubble::before{left:-10px; bottom:10px} }   /* a dica fica abaixo, com o mascote ao lado: cauda para a esquerda */
+@media (min-width:1280px){
+  .passos{grid-template-columns:minmax(0,1fr) 272px; gap:var(--s-7)}
+  .passos > .ctip{position:sticky; top:calc(var(--top-h) + var(--tabs-h) + var(--s-6)); flex-direction:column-reverse; align-items:flex-start; gap:var(--s-4); max-width:none}
+  .passos > .ctip > svg.clawd{margin:0 0 0 var(--s-2)}
+}
+
+
+/* ===================================================================
+   8.28 CAIXAS "RELACIONADO" (Skills e alternativa): tracejado, sem fundo
+   .xbox > .ch (span.bd, span.ct) + ul.plain + a.xlink · .xbox.altb > .ch, p.altp, .uses.alti, p.altn, a.xlink
+   =================================================================== */
+.xbox{display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:var(--s-5); row-gap:var(--s-3); align-items:start;
+  margin:var(--block) 0; padding:var(--card-pad); border:1.5px dashed var(--line-2); border-radius:var(--r-md); background:transparent; box-shadow:none; transform:none}
+.xbox > .ch{display:contents}
+.xbox > .ch > .bd{grid-column:1; grid-row:1; --tile:48px; --g-tint:var(--paper-3); --g-mid:var(--line-2); --g-deep:var(--text-1)}
+.xbox > .ch > .bd > svg.i{stroke-width:1.75}
+.xbox .ct{grid-column:2; align-self:center; font:600 var(--fs-md)/1.3 var(--font-text); color:var(--text-1); text-wrap:balance}
+.xbox > :not(.ch){grid-column:2; min-width:0}
+.xbox .xlink{justify-self:start; margin-top:var(--s-1)}
+ul.plain{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:var(--s-2)}
+ul.plain li{position:relative; margin:0; padding-left:var(--s-5); max-width:var(--measure); font:400 var(--fs-base)/1.55 var(--font-text); color:var(--text-2)}
+ul.plain li::before{content:""; position:absolute; left:2px; top:.62em; width:7px; height:7px; border-radius:50%; background:var(--coral-500)}   /* ponto simples, sem estrela */
+.altb .altp{margin:0; max-width:var(--measure); font:400 var(--fs-read)/var(--lh-body) var(--font-text); color:var(--text-2)}
+.altb .uses.alti{margin:var(--s-2) 0; grid-template-columns:repeat(2, minmax(0,1fr))}
+.altb .alti .use{background:var(--surface)}
+.altb .altn{margin:var(--s-1) 0 0}
+@media (max-width:599px){
+  .xbox{column-gap:var(--s-4)}
+  .xbox > .ch > .bd{--tile:40px}
+  .xbox > :not(.ch){grid-column:1 / -1}
+  .altb .uses.alti{grid-template-columns:minmax(0,1fr)}
+}
+
+
+/* ===================================================================
+   8.29 LISTA DE CONFERÊNCIA: largura total, barra de progresso e comemoração
+   .g2.ce > .okc#conferir-N > .ch (span.bd.gr, .ct, .ob), p.okh (.okn, .okr), label.ck > input + span, p.okd[hidden]
+   O site2.js grava o progresso em --p (0 a 1). A comemoração (mascote pulando e confete) roda sozinha
+   quando o .okd deixa de estar oculto: a animação reinicia ao sair de display:none. Não roda no reset.
+   =================================================================== */
+.g2.ce{display:flex; flex-direction:column; align-items:stretch; gap:var(--block); margin-top:var(--section)}
+.okc{position:relative; display:block; margin:0 4px 0 0; padding:var(--s-7); border:2px solid var(--ink); border-radius:var(--r-md);
+  background:var(--surface); box-shadow:var(--sh-stamp)}
+/* canto em escada de pixels */
+.okc::after{content:""; position:absolute; top:12px; right:12px; width:15px; height:15px; pointer-events:none;
+  background:linear-gradient(var(--coral-500) 0 0) 10px 0 / 5px 5px no-repeat,
+             linear-gradient(var(--coral-500) 0 0) 10px 5px / 5px 5px no-repeat,
+             linear-gradient(var(--coral-500) 0 0) 5px 0 / 5px 5px no-repeat}
+.okc .ch, .errc .ch{display:flex; flex-wrap:wrap; align-items:center; gap:var(--s-3); margin:0}
+.okc .ct, .errc .ct, .xbox .ct{flex:0 1 auto}   /* o legado dava flex:1 ao título */
+.okc .ct{font:600 var(--fs-lg)/1.25 var(--font-display); letter-spacing:var(--tr-title); color:var(--text-1)}
+.okc .ch .ob{margin-left:auto; margin-right:var(--s-5)}
+.okh{display:flex; flex-wrap:wrap; align-items:center; gap:var(--s-2) var(--s-4); margin:var(--s-4) 0 var(--s-3); max-width:none;
+  font:400 var(--fs-base)/1.5 var(--font-text); color:var(--text-2)}
+/* barra de progresso */
+.okh::after{content:""; flex:0 0 100%; height:8px; margin-top:var(--s-1); border-radius:var(--r-pill);
+  background:linear-gradient(var(--ok-500) 0 0) 0 0 / calc(var(--p, 0) * 100%) 100% no-repeat, var(--paper-3);
+  box-shadow:inset 0 0 0 1px rgb(20 20 19 / .04); transition:background-size var(--t-3) var(--ease-out)}
+.okn{display:inline-flex; align-items:center; min-height:26px; margin:0; padding:0 10px; border-radius:var(--r-pill); background:var(--paper-2);
+  font:500 var(--fs-sm)/1 var(--font-text); font-variant-numeric:tabular-nums; color:var(--text-2)}
+.okn:empty{display:none}
+.okn.all{background:var(--ok-50); color:var(--ok-700); font-weight:600; box-shadow:inset 0 0 0 1px var(--ok-300)}
+.okh .okr{margin-left:auto}
+/* itens marcáveis (escopo no .okc: o vídeo tem outro .ck) */
+.okc .ck{display:flex; align-items:flex-start; gap:var(--s-3); min-height:48px; margin:0 calc(-1 * var(--s-4)); padding:var(--s-3) var(--s-4); border-radius:var(--r-sm);
+  cursor:pointer; transform:none; transition:background-color var(--t-2)}
+.okc .ck + .ck{margin-top:2px}
+@media (hover:hover){ .okc .ck:hover{background:var(--surface-sunk); transform:none} }
+.okc .ck input{appearance:none; -webkit-appearance:none; flex:none; width:22px; height:22px; margin:2px 0 0; padding:0;
+  border:1.5px solid var(--line-ctl); border-radius:var(--r-xs); background:var(--surface) center / 16px no-repeat; cursor:pointer;
+  transition:background-color var(--t-2), border-color var(--t-2)}
+@media (hover:hover){ .okc .ck:hover input:not(:checked){border-color:var(--text-1)} }
+.okc .ck input:checked{background-color:var(--ok-700); border-color:var(--ok-700); background-image:var(--img-check-inv); animation:pp-pop var(--t-3) var(--ease-pop) 1}
+.okc .ck input:checked + span{text-decoration:none; color:var(--text-1)}   /* sem riscar o texto */
+.okc .ck:has(input:checked){background:var(--ok-50)}
+.okc .ck > span{font:400 var(--fs-read)/1.5 var(--font-text); color:var(--text-1)}
+/* comemoração: mascote pula 2 vezes e solta confete de pixels */
+.okd{position:relative; display:flex; align-items:center; gap:var(--s-4); min-height:64px; margin:var(--s-4) 0 0;
+  padding:var(--s-4) var(--s-5) var(--s-4) calc(var(--s-5) + 74px); border-radius:var(--r-sm); background:var(--ok-50);
+  box-shadow:inset 0 0 0 1px var(--ok-300); color:var(--ok-700); font:600 var(--fs-base)/1.45 var(--font-text)}
+.okd > svg.ci{display:none}   /* o mascote faz o papel do check */
+.okd::before{content:""; position:absolute; left:var(--s-5); top:50%; width:var(--m-sm); height:30px; margin-top:-15px; background:var(--coral-500);
+  -webkit-mask:var(--clawd) center/contain no-repeat; mask:var(--clawd) center/contain no-repeat; animation:pp-hop 480ms steps(4) 2 both}
+.okd::after{content:""; position:absolute; left:calc(var(--s-5) + 25px); top:4px; width:5px; height:5px; background:var(--coral-500); pointer-events:none;
+  box-shadow:-24px 6px 0 var(--g-mid), -14px -8px 0 var(--ok-500), -2px -16px 0 var(--coral-300), 12px -6px 0 var(--g-deep),
+             22px -18px 0 var(--warn-300), 32px 2px 0 var(--coral-500), 40px -12px 0 var(--ok-300), -32px -14px 0 var(--coral-200);
+  animation:pp-confetti 900ms var(--ease-out) 120ms both}
+/* Skills (.okc#sk-conferir): lista com check verde no lugar do ponto */
+.okc ul.plain{margin-top:var(--s-4)}
+.okc ul.plain li{padding-left:var(--s-6); font-size:var(--fs-read); color:var(--text-1)}
+.okc ul.plain li::before{width:16px; height:16px; top:.25em; left:-2px; border-radius:0; background:var(--img-check-ok) center/contain no-repeat}
+@media (max-width:599px){
+  .okc{padding:var(--s-6) var(--s-5)}
+  .okc .ck{min-height:44px; margin-inline:calc(-1 * var(--s-3)); padding:10px var(--s-3)}
+  .okc .ck > span{font-size:var(--fs-base)}
+  .okh{margin:var(--s-3) 0 var(--s-2)}
+  .okc .ch .ob{margin:0 0 0 48px}   /* desce para a linha de baixo, alinhado ao título */
+  .okc::after{top:8px; right:8px}
+}
+
+
+/* ===================================================================
+   8.30 ERROS COMUNS: problema (x) e solução (check); sem acordeão, tudo visível
+   =================================================================== */
+.errc{position:relative; padding:var(--card-pad); border:1px solid var(--line); border-radius:var(--r-md); background:var(--surface); box-shadow:var(--sh-1)}
+.errc .ch > .bd{--g-tint:var(--err-50); --g-mid:var(--err-300); --g-deep:var(--err-700)}
+.errc .ct{font:600 var(--fs-md)/1.3 var(--font-text); color:var(--text-1)}
+.er{display:grid; grid-template-columns:28px minmax(0,1fr); column-gap:var(--s-3); row-gap:var(--s-1); align-items:start; margin:0; padding:var(--s-4) 0;
+  border-top:1px solid var(--line); transform:none; box-shadow:none}
+.errc .ch + .er{margin-top:var(--s-4)}
+.er:last-child{padding-bottom:var(--s-1)}
+.er::before{content:""; grid-row:1; grid-column:1; width:24px; height:24px; margin-top:-1px; border-radius:50%; background:var(--err-50) var(--img-x-err) center / 14px no-repeat}
+.er > b{grid-column:2; display:block; font:600 var(--fs-base)/1.4 var(--font-text); color:var(--text-1); text-wrap:balance}
+.er > span{grid-column:2; max-width:var(--measure); font:400 var(--fs-base)/1.55 var(--font-text); color:var(--text-2); text-wrap:pretty}
+.er > span::before{content:""; display:inline-block; width:15px; height:15px; margin-right:6px; vertical-align:-2px; background:var(--img-check-ok) center/contain no-repeat}
+.er.hit{animation:pp-hit 1.2s var(--ease-out) 1}
+@media (max-width:599px){ .er{padding:var(--s-3) 0} .errc .ch + .er{margin-top:var(--s-3)} }
+/* com espaço (cartão em largura total), problema e solução lado a lado */
+@media (min-width:1061px){
+  .er{grid-template-columns:28px minmax(0,5fr) minmax(0,7fr); column-gap:var(--s-4); padding:var(--s-5) 0}
+  .er > span{grid-column:3; grid-row:1; padding-left:24px; text-indent:-21px}
+  .er > span::before{margin-right:6px}
+}
+
+}  /* fim do @media screen */

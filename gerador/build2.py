@@ -28,6 +28,10 @@ ICONS = {
     'lock': 'M6 11h12v10H6z M8 11V8a4 4 0 0 1 8 0v3',
     'link': 'M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1 M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1',
     'bag': 'M5 8h14l-1 13H6z M9 8V6a3 3 0 0 1 6 0v2',
+    # identidade "Papel e Pixel": um ícone por guia (2 Comparar, 3 PDF e imagem, 5 E-mail)
+    'compare': 'M3 5h7v14H3z M14 5h7v14h-7z M6 9h1 M6 13h1 M17 9h1 M17 13h1',
+    'image': 'M4 5h16v14H4z M4 16l5-5 4 4 3-3 4 4 M15.5 9.5h.01',
+    'mail': 'M3 6h18v12H3z M3 7l9 6 9-6',
 }
 
 

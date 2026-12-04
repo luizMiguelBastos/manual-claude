@@ -10,14 +10,16 @@ Na pasta do repositório, com Python 3 instalado:
 python gerador/site2.py .
 ```
 
-O comando reescreve `index.html`, `404.html`, `assets/style.css`, `assets/app.js`, `assets/tour.js`, `assets/favicon.svg` e copia os áudios para `assets/tour/`. Depois é só conferir, fazer o commit e o push.
+O comando reescreve `index.html`, `identidade.html`, `404.html`, `assets/style.css`, `assets/app.js`, `assets/tour.js`, `assets/favicon.svg` e copia os áudios para `assets/tour/`. Depois é só conferir, fazer o commit e o push.
 
 ## O que é cada arquivo
 
 | Arquivo | Para que serve |
 |---|---|
 | `site2.py` | O programa principal. Tem o texto dos 7 guias, Regras, Primeiros passos, Skills, Aprender sozinho e Exemplos de prompt. |
-| `site2.css`, `css_final.css`, `css_tour.css` | Os estilos, juntados nessa ordem em `assets/style.css`. |
+| `identidade-*.css` | A identidade visual “Papel e Pixel”: cores, fontes, espaços e componentes. `identidade-base.css` tem os tokens (bloco `:root`) e as peças comuns; os outros são por área (início, guias, páginas, biblioteca, vídeo) e `identidade-fim.css` fecha com foco, movimento reduzido e impressão. Ficam fora de camada e vencem o legado. |
+| `site2.css`, `css_final.css`, `css_tour.css` | Os estilos antigos (legado). Entram em `assets/style.css` dentro de `@layer legado`, antes da identidade. Ainda servem para a impressão e para o que a identidade não redefine. |
+| `identidade_pagina.py` | Gera `identidade.html`, a página de exemplos da identidade, com os componentes reais copiados do `index.html`. O `site2.py` chama no fim. |
 | `site2.js` | A navegação, a busca, o copiar, os favoritos e a lista de conferência. Vira `assets/app.js`. |
 | `tour.js` | O guia animado com o mascote do Claude (“Conheça o manual em 2 minutos”). O roteiro das 9 cenas está no começo do arquivo. |
 | `tour_audio/` | A narração do guia, um MP3 por cena (`1.mp3` a `9.mp3`). |

@@ -105,7 +105,7 @@
 @keyframes tfill { from { width: 0; } to { width: 100%; } }
 .tctl button:focus-visible, .tclose:focus-visible, .tstart:focus-visible { outline: 3px solid #D97757; outline-offset: 2px; }
 @media (max-width: 700px) { .tsay p { font-size: 1.9em; } .tprev, .tnext { display: none; } }
-@media (prefers-reduced-motion: reduce) { .tp, .tsay, .tcp .b { opacity: 1 !important; } .ttype { width: 8ch !important; } .tstar { color: #D97757; } }
+@media (prefers-reduced-motion: reduce) { .tp, .tsay { opacity: 1 !important; } .ttype { width: auto !important; } .tstar { color: #D97757; } }
 @media print { #tour, .tourb { display: none !important; } }
 .t1 .tspark { right: -2.5em; top: -6em; width: 12em; }
 .t1 .th1 { max-width: 11em; }

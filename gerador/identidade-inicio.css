@@ -1,0 +1,340 @@
+/* identidade-inicio.css · "Papel e Pixel": tela Início (8.16 a 8.21) e a regra de ouro (8.19, também em Regras).
+   Ordem da tela (10.4): topo → "O que você quer fazer?" (7 cards) → card do vídeo → regra de ouro →
+   "Como usar este manual" (lead, verbete, nota, trilha) → painel "Mais".
+   Usa só os tokens e primitivos de identidade-base.css. Keyframes novos levam o prefixo pp-ini-. */
+
+/* setas da regra de ouro e conectores da trilha se desenham (da esquerda para a direita) */
+@keyframes pp-ini-draw{from{clip-path:inset(0 100% 0 0)}}
+
+@media screen{
+
+/* ===================================================================
+   8.16 TOPO DO INÍCIO
+   texto à esquerda; à direita o mascote grande com o balão (a própria .hcl, cujo svg.clawd
+   continua sendo o primeiro do documento: o vídeo copia esse desenho)
+   =================================================================== */
+.hero{display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);
+  grid-template-areas:"eye art" "h1 art" "p art" "form art" "links art"; column-gap:var(--s-8); align-items:start; align-content:center;
+  margin:0; padding:clamp(28px, 5vw, 64px); border:0; border-radius:var(--r-xl); background:var(--paper-2); color:var(--text-1); overflow:hidden}
+.hero > svg.logo{display:none}   /* sem estrela grande na tela */
+.hero .eyebrow{grid-area:eye; justify-self:start; display:inline-flex; align-items:center; gap:var(--s-2); max-width:none; margin:0 0 var(--s-4);
+  font:600 var(--fs-sm)/1.3 var(--font-text); color:var(--coral-700); text-transform:none; letter-spacing:0}
+.hero .eyebrow::before{content:""; flex:none; width:14px; height:14px; background:var(--coral-500);
+  -webkit-mask:var(--spark) center/contain no-repeat; mask:var(--spark) center/contain no-repeat}
+.hero h1{grid-area:h1; max-width:none; margin:0 0 var(--s-4); font:400 var(--fs-3xl)/var(--lh-display) var(--font-display);
+  letter-spacing:var(--tr-display); color:var(--text-1); text-wrap:balance}
+.hero > p{grid-area:p; max-width:46ch; margin:0 0 var(--s-6); font:400 var(--fs-md)/1.5 var(--font-text); color:var(--text-2); text-wrap:balance}
+
+/* busca do topo: pílula de 56 px, botão tinta "Buscar" (no celular só a lupa) */
+.hs{grid-area:form; position:relative; z-index:1; display:flex; flex-wrap:nowrap; align-items:center; gap:var(--s-2); max-width:none; min-height:56px;
+  margin:0; padding:6px 6px 6px var(--s-4); border:1.5px solid var(--ink); border-radius:var(--r-pill); background:var(--surface);
+  box-shadow:var(--sh-2); transition:box-shadow var(--t-2) var(--ease-out)}
+.hs svg.hsi{width:20px; height:20px; flex:none; margin:0; color:var(--text-2)}
+.hs input{flex:1 1 0; min-width:0; height:44px; margin:0; padding:0; border:0; outline:0; background:transparent;
+  font:400 var(--fs-base)/1 var(--font-text); color:var(--text-1)}
+.hs input::placeholder{color:var(--text-3); opacity:1}
+.hs button{flex:none; min-height:44px; border-radius:var(--r-pill); padding:0 var(--s-6)}
+.hs button svg{display:none}
+@media (hover:hover){ .hs:hover{box-shadow:var(--sh-3)} }
+
+/* atalhos que o JS mostra (Continuar de onde parou, Meus favoritos): botões de contorno pequenos com ícone */
+.hlinks{grid-area:links; display:flex; flex-wrap:wrap; gap:var(--s-2); margin:0}
+.hlinks:has(> .cont:not([hidden])){margin-top:var(--s-4)}
+.hlinks .cont{max-width:100%; min-height:40px; padding:var(--s-2) var(--s-4); background:var(--surface); white-space:normal; text-align:left; line-height:1.3; text-wrap:balance}
+.hlinks .cont::before{content:""; flex:none; width:16px; height:16px; background:var(--coral-600);
+  -webkit-mask:var(--ico-right) center/contain no-repeat; mask:var(--ico-right) center/contain no-repeat}
+.hlinks .cont.favl::before{-webkit-mask-image:var(--ico-star); mask-image:var(--ico-star)}
+
+/* ilustração: blob coral-100, balão (cauda para baixo) e mascote grande; o balão fica à direita e o mascote à esquerda, como numa tirinha */
+.hcl{grid-area:art; align-self:center; position:relative; isolation:isolate; display:flex; flex-direction:column-reverse; align-items:center;
+  gap:var(--s-5); max-width:none; margin:0; padding:var(--s-6) var(--s-2); border-radius:0; background:none; font:inherit}
+.hcl::before{content:""; position:absolute; z-index:-1; width:280px; height:280px; left:50%; top:50%; transform:translate(-50%,-46%) rotate(-8deg);
+  border-radius:var(--r-blob); background:var(--coral-100); pointer-events:none}
+.hcl svg.clawd{align-self:flex-start; width:var(--m-xl); height:80px; margin-left:var(--s-2); fill:var(--coral-500);
+  animation:pp-hop 600ms steps(4) 300ms 1 both}
+.hcl svg.clawd .blink{animation:pp-blink 7s steps(1) 2s infinite}
+.hcl > span{align-self:flex-end; max-width:252px; text-align:left; font-weight:400}
+.hcl > span::before{left:28px; bottom:-10px}
+
+/* topo em coluna única: celular, tablet e computador estreito com o menu (ali a coluna da ilustração ficaria estreita demais) */
+@media (max-width:899px), (min-width:1061px) and (max-width:1239px){
+  .hero{grid-template-columns:minmax(0,1fr); grid-template-areas:"eye" "h1" "p" "form" "art" "links"}
+  .hero > p{max-width:56ch}
+  .hs{margin-bottom:var(--s-5)}
+  .hcl{flex-direction:row; align-items:flex-end; justify-content:flex-start; gap:var(--s-5); padding:0 0 0 var(--s-1); margin:0 0 var(--s-2)}
+  .hcl::before{width:112px; height:112px; left:40px; top:auto; bottom:-30px; transform:translate(-50%,0) rotate(-8deg)}
+  .hcl svg.clawd{align-self:flex-end; width:var(--m-md); height:40px; margin:0 0 2px}
+  .hcl > span{align-self:auto; flex:0 1 auto; min-width:0; max-width:440px; padding:var(--s-3) var(--s-4)}
+  .hcl > span::before{left:-10px; bottom:10px}   /* mascote ao lado: a cauda aponta para a esquerda */
+  .hlinks:has(> .cont:not([hidden])){margin-top:var(--s-3)}
+}
+@media (min-width:1061px) and (max-width:1239px){
+  .hcl{gap:var(--s-6)}
+  .hcl::before{width:132px; height:132px; left:54px; bottom:-40px}
+  .hcl svg.clawd{width:var(--m-lg); height:60px}
+}
+@media (max-width:899px){
+  .hero{padding:var(--s-6) var(--s-4) var(--s-5)}
+  .hero h1{font-size:clamp(2rem, 8vw, 2.5rem); margin-bottom:var(--s-3)}
+  .hero .eyebrow{margin-bottom:var(--s-3); font-size:var(--fs-xs)}
+  .hero > p{margin-bottom:var(--s-5); font-size:var(--fs-base)}
+}
+@media (max-width:599px){
+  .hs{min-height:56px; padding-left:var(--s-4)}
+  .hs button{width:44px; height:44px; min-height:44px; padding:0}
+  .hs button svg{display:block; width:20px; height:20px}
+  .hs button span{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap}   /* "Buscar" só para leitor de tela */
+}
+
+
+/* ===================================================================
+   8.17 CARDS DE TAREFA: 7 cards com a cor do guia (data-g), última linha centralizada (flex)
+   =================================================================== */
+.goals{--cols:1; display:flex; flex-wrap:wrap; justify-content:center; gap:var(--grid-gap); margin:0}
+.goal{--elev:var(--sh-1); position:relative; flex:0 0 calc((100% - (var(--cols) - 1) * var(--grid-gap)) / var(--cols)); min-width:0;
+  display:grid; grid-template-columns:auto minmax(0,1fr) auto; grid-template-areas:"ico txt go"; align-items:center; column-gap:var(--s-4);
+  padding:var(--card-pad); border:1px solid var(--line); border-radius:var(--r-md); background:var(--surface); box-shadow:var(--elev);
+  color:var(--text-1); text-decoration:none; transform:none; -webkit-tap-highlight-color:transparent;
+  transition:transform var(--t-2) var(--ease-out), box-shadow var(--t-2) var(--ease-out), border-color var(--t-2)}
+.goal > .bd{grid-area:ico; --tile:56px}
+.goal > span:not(.bd){grid-area:txt; display:block; min-width:0; flex:initial}
+.goal b{display:block; margin:0 0 6px; font:600 var(--fs-md)/var(--lh-ui) var(--font-text); color:var(--text-1); text-wrap:pretty}
+/* tag na cor do guia: um bloco só; se o texto quebrar, quebra dentro dela */
+.goal small{display:inline-block; max-width:100%; padding:4px 10px; border-radius:10px; background:var(--g-tint); color:var(--g-deep);
+  font:500 var(--fs-xs)/1.45 var(--font-text); text-transform:none; letter-spacing:0}
+.goal > svg.ci{grid-area:go; flex:none; width:36px; height:36px; padding:9px; border-radius:50%; background:var(--paper-2); color:var(--text-2); stroke-width:2.2;
+  transition:transform var(--t-2) var(--ease-out), background-color var(--t-2), color var(--t-2)}
+@media (hover:hover){
+  .goal:hover{transform:translateY(-2px); border-color:var(--coral-300); --elev:var(--sh-2)}
+  .goal:hover > .bd{background:var(--g-deep); color:#fff}
+  .goal:hover > svg.ci{background:var(--coral-500); color:var(--ink); transform:translateX(3px)}
+}
+.goal:active{transform:translateY(0) scale(.995)}
+@media (min-width:600px){ .goals{--cols:2} }
+@media (min-width:1061px){
+  .goals{--cols:3}
+  .goal{grid-template-columns:minmax(0,1fr) auto; grid-template-rows:auto 1fr; grid-template-areas:"ico go" "txt txt"; align-items:start; row-gap:var(--s-5); min-height:196px}
+  .goal > span:not(.bd){align-self:end}
+}
+@media (min-width:1400px){ .goals{--cols:4} }
+@media (max-width:599px){
+  .goal{min-height:76px; padding:var(--s-4); column-gap:var(--s-3)}
+  .goal > .bd{--tile:40px}
+  .goal b{font-size:var(--fs-base)}
+  .goal b{margin-bottom:4px}
+  .goal > svg.ci{width:28px; height:28px; padding:6px}
+}
+/* a variante compacta (Buscar, "Ou escolha pela tarefa", #bstart) fica em identidade-biblioteca.css */
+
+
+/* ===================================================================
+   8.18 CARD DO VÍDEO: faixa creme logo depois das tarefas (não é tinta)
+   miniatura areia com grade de pontos, balão do Claude no alto, mascote embaixo e play coral à direita
+   =================================================================== */
+.tthumb{--elev:var(--sh-1); position:relative; inset:auto; display:grid; grid-template-columns:minmax(0,288px) minmax(0,1fr); align-items:center; gap:var(--s-7);
+  width:100%; margin:var(--block) 0 0; padding:var(--s-4); border:1px solid var(--line); border-radius:var(--r-lg); outline-color:var(--focus);
+  background:var(--paper-2); color:var(--text-1); text-align:left; font:inherit; cursor:pointer; box-shadow:var(--elev); overflow:visible; transform:none;
+  z-index:auto; -webkit-tap-highlight-color:transparent;
+  transition:transform var(--t-2) var(--ease-out), box-shadow var(--t-2), border-color var(--t-2)}
+.tts{position:relative; display:block; height:auto; min-height:0; aspect-ratio:16 / 10; border-radius:var(--r-md); overflow:hidden;
+  background:radial-gradient(circle at 1px 1px, var(--dot) 1px, transparent 1.6px) 0 0 / 14px 14px, var(--paper-3);
+  box-shadow:inset 0 0 0 1px rgb(20 20 19 / .05)}
+.tts svg.tclw{position:absolute; left:20px; bottom:16px; width:var(--m-sm); height:30px; fill:var(--coral-500)}
+.tts .ttb{position:absolute; left:24px; right:auto; top:auto; bottom:72px; max-width:150px; margin:0; padding:6px 10px;
+  border-width:2px; font:400 var(--fs-xs)/1.35 var(--font-text); box-shadow:var(--sh-pixel)}
+.tts .ttb::before{left:28px; bottom:-10px}   /* cauda para baixo, até o mascote */
+.tts .ttp{position:absolute; left:auto; right:12%; top:50%; width:56px; height:56px; margin:-28px 0 0; border-radius:50%;
+  background:var(--coral-500); box-shadow:0 0 0 6px rgb(217 119 87 / .22), var(--sh-2); transform:none;
+  transition:transform var(--t-2) var(--ease-out), box-shadow var(--t-2) var(--ease-out)}
+.tts .ttp::after{content:""; position:absolute; inset:0; margin:auto; width:22px; height:22px; border:0; background:var(--ink);
+  -webkit-mask:var(--ico-play) center/contain no-repeat; mask:var(--ico-play) center/contain no-repeat; transform:translateX(2px)}
+.ttl{display:flex; flex-direction:column; align-items:flex-start; gap:var(--s-2); min-width:0; padding:var(--s-2) var(--s-4) var(--s-2) 0}
+.ttl .tteye{display:inline-flex; align-items:center; gap:6px; margin:0 0 var(--s-1); padding:4px 12px 4px 10px; border-radius:var(--r-pill); background:var(--surface);
+  font:500 var(--fs-xs)/1.4 var(--font-text); font-style:normal; color:var(--text-2); text-transform:none; letter-spacing:0; box-shadow:var(--sh-1)}
+.ttl .tteye::before{content:""; flex:none; width:14px; height:14px; background:var(--coral-600);
+  -webkit-mask:var(--ico-clock) center/contain no-repeat; mask:var(--ico-clock) center/contain no-repeat}
+.ttl b{display:block; margin:0; font:600 var(--fs-lg)/1.25 var(--font-display); letter-spacing:var(--tr-title); color:var(--text-1); white-space:normal; text-wrap:balance}
+.ttl small{display:block; max-width:56ch; margin:0; font:400 var(--fs-base)/1.5 var(--font-text); color:var(--text-2); text-wrap:pretty}
+.ttl .ttgo{margin-top:var(--s-3)}
+.ttl .ttgo::before{content:""; flex:none; width:14px; height:14px; border:0; background:currentColor;
+  -webkit-mask:var(--ico-play) center/contain no-repeat; mask:var(--ico-play) center/contain no-repeat}
+@media (hover:hover){
+  .tthumb:hover{transform:translateY(-2px); border-color:var(--coral-300); --elev:var(--sh-2)}
+  .tthumb:hover .tclw{animation:pp-hop 480ms steps(4) 1}
+  .tthumb:hover .ttp{transform:scale(1.06); box-shadow:0 0 0 9px rgb(217 119 87 / .2), var(--sh-2)}
+  .tthumb:hover .ttgo{--b-bg:var(--coral-300); --elev:var(--sh-2)}
+}
+.tthumb:active{transform:translateY(0) scale(.995)}
+@media (max-width:1060px){
+  .tthumb{grid-template-columns:minmax(0,264px) minmax(0,1fr); gap:var(--s-6)}
+  .tts .ttb{left:18px; max-width:132px}
+  .tts .ttp{right:9%; width:48px; height:48px; margin-top:-24px}
+  .tts .ttp::after{width:20px; height:20px}
+}
+@media (max-width:599px){
+  /* celular: miniatura de 72 px ao lado do selo e do título; texto e botão embaixo, na largura toda */
+  .tthumb{grid-template-columns:72px minmax(0,1fr); grid-template-areas:"thumb eye" "thumb title" "text text" "go go";
+    align-items:center; column-gap:var(--s-4); row-gap:6px; padding:var(--s-3) var(--s-3) var(--s-4)}
+  .ttl{display:contents}
+  .tts{grid-area:thumb; align-self:start; aspect-ratio:1}
+  .tts .ttb, .tts svg.tclw{display:none}   /* a 72 px fica só o play; o aria-label do botão e o texto do .ttl continuam */
+  .tts .ttp{right:auto; left:50%; width:40px; height:40px; margin:-20px 0 0 -20px; box-shadow:0 0 0 5px rgb(217 119 87 / .22), var(--sh-2)}
+  .tts .ttp::after{width:16px; height:16px}
+  .ttl .tteye{grid-area:eye; align-self:end; justify-self:start; margin:0; padding:0; background:none; box-shadow:none; text-wrap:balance}
+  .ttl b{grid-area:title; align-self:start; font-size:var(--fs-md)}
+  .ttl small{grid-area:text; margin:6px var(--s-1) 0; font-size:var(--fs-sm)}
+  .ttl .ttgo{grid-area:go; justify-self:start; min-height:40px; margin:var(--s-2) var(--s-1) 0; padding:0 var(--s-4); font-size:var(--fs-xs)}
+}
+
+
+/* ===================================================================
+   8.19 REGRA DE OURO (Início e Regras): tinta, as 3 etapas em sequência; bloco de leitura, sem hover
+   =================================================================== */
+.gold{position:relative; max-width:none; margin:var(--block) 0 0; padding:var(--s-8) var(--s-9); border:0; border-radius:var(--r-lg);
+  background:var(--ink); color:var(--text-inv-1); box-shadow:none; outline:0}
+.gold .gt{display:inline-flex; align-items:center; gap:var(--s-2); margin:0; font:600 var(--fs-sm)/1.3 var(--font-text);
+  color:var(--coral-300); text-transform:none; letter-spacing:0}
+.gold .gt::before{content:""; flex:none; width:12px; height:12px; background:var(--coral-500);
+  -webkit-mask:var(--spark) center/contain no-repeat; mask:var(--spark) center/contain no-repeat}
+.gold h3{max-width:34ch; margin:var(--s-3) 0 var(--s-7); font:600 var(--fs-xl)/1.25 var(--font-display); letter-spacing:var(--tr-title);
+  color:var(--text-inv-1); text-wrap:balance}
+.gold h3 u{text-decoration:none; color:inherit}
+.gflow{display:flex; align-items:stretch; gap:var(--s-3); margin:0}
+.gs{position:relative; flex:1 1 0; min-width:0; display:flex; align-items:center; gap:var(--s-4); padding:var(--s-4) var(--s-5);
+  border-radius:var(--r-md); transform:none; box-shadow:none; animation:none}
+.gs > .bd{--tile:52px}
+.gs > div{display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:2px; min-width:0; min-height:0}
+.gs small{display:block; margin:0; font:500 var(--fs-xs)/1.3 var(--font-text); text-transform:none; letter-spacing:0}
+.gs b{display:block; font:600 var(--fs-md)/1.2 var(--font-text)}
+.gs .ob{position:static; margin:var(--s-2) 0 0 2px; padding:3px 10px 3px 8px}
+.gs.g1{background:transparent; border:1.5px dashed var(--text-inv-3); color:var(--text-inv-1)}   /* é o Claude: sugestão, não decisão */
+.gs.g1 small{color:var(--text-inv-2)}
+.gs.g1 > .bd{--g-tint:var(--ink-3); --g-mid:var(--coral-500); --g-deep:var(--coral-300)}
+.gs.g2{background:var(--coral-500); border:0; color:var(--ink)}   /* você confere / você decide */
+.gs.g2 small{color:var(--ink)}
+.gs.g2 > .bd{--g-tint:var(--ink); --g-mid:var(--coral-300); --g-deep:var(--coral-300)}
+.gflow > svg.fa{align-self:center; flex:none; width:20px; height:20px; margin:0; fill:none; stroke:var(--coral-300); stroke-width:2.2}
+.gold p{max-width:62ch; margin:var(--s-6) 0 0; font:400 var(--fs-read)/var(--lh-body) var(--font-text); color:var(--text-inv-2)}
+.gs:hover, .gs:hover .bd{transform:none; box-shadow:none; animation:none}   /* bloco de leitura: sem hover */
+/* entrada (uma vez): as etapas aparecem em sequência (revelar da base) e as setas se desenham */
+.rv .gflow.rvx.in > svg.fa{animation-name:pp-reveal, pp-ini-draw; animation-duration:var(--t-4), var(--t-3);
+  animation-timing-function:var(--ease-out), var(--ease-in-out); animation-fill-mode:backwards}
+.rv .gflow.rvx.in > svg.fa:nth-child(2){animation-delay:40ms, 80ms}
+.rv .gflow.rvx.in > svg.fa:nth-child(4){animation-delay:160ms, 200ms}
+@media (max-width:1060px) and (min-width:900px){ .gold{padding:var(--s-7)} .gs{padding:var(--s-4)} .gs > .bd{--tile:44px} }
+/* etapas empilhadas onde as três não cabem lado a lado (celular, tablet e computador estreito com o menu):
+   cada etapa numa linha, com ícone, "Você / confere" e o selo à direita */
+@media (max-width:899px), (min-width:1061px) and (max-width:1279px){
+  .gflow{flex-direction:column; gap:var(--s-1)}
+  .gs{display:grid; grid-template-columns:auto minmax(0,1fr) auto; grid-template-areas:"ico who ob" "ico what ob"; align-items:center;
+    column-gap:var(--s-3); row-gap:0; padding:var(--s-3) var(--s-4)}
+  .gs > div{display:contents}
+  .gs > .bd{grid-area:ico; --tile:40px}
+  .gs small{grid-area:who; align-self:end}
+  .gs b{grid-area:what; align-self:start}
+  .gs .ob{grid-area:ob; margin:0 2px 0 0}
+  .gflow > svg.fa{transform:rotate(90deg); width:16px; height:16px; align-self:flex-start; margin:0 0 0 calc(var(--s-4) + 12px)}
+}
+@media (max-width:899px){
+  .gold{padding:var(--s-6) var(--s-5)}
+  .gold h3{margin-bottom:var(--s-5); font-size:var(--fs-lg)}
+  .gold p{margin-top:var(--s-5); font-size:var(--fs-base)}
+}
+@media (max-width:379px){
+  .gold{padding:var(--s-5) var(--s-4)}
+  .gs{column-gap:10px; padding:var(--s-3)}
+  .gflow > svg.fa{margin-left:calc(var(--s-3) + 12px)}
+}
+
+
+/* ===================================================================
+   8.20 "COMO USAR ESTE MANUAL": lead dividido (lead2 + verbete .dfn + nota com cadeado) e trilha de 4 passos
+   =================================================================== */
+#inicio .lead2{margin-bottom:var(--s-5)}
+.dfn{position:relative; max-width:var(--measure); margin:0 0 var(--s-4); padding:var(--s-5) var(--s-6) var(--s-5) calc(var(--s-6) + 48px);
+  border:1px solid var(--line); border-top:3px solid var(--coral-500); border-radius:var(--r-md); background:var(--surface); box-shadow:var(--sh-1);
+  font:400 var(--fs-read)/var(--lh-body) var(--font-text); color:var(--text-1)}
+.dfn::before{content:""; position:absolute; left:var(--s-5); top:var(--s-5); width:36px; height:36px; border-radius:var(--r-blob); background:var(--coral-50)}
+.dfn::after{content:""; position:absolute; left:calc(var(--s-5) + 9px); top:calc(var(--s-5) + 9px); width:18px; height:18px; background:var(--coral-700);
+  -webkit-mask:var(--ico-chat) center/contain no-repeat; mask:var(--ico-chat) center/contain no-repeat}
+.dfn b{font:600 var(--fs-lg)/1 var(--font-display); letter-spacing:var(--tr-title)}
+@media (max-width:599px){   /* mesmo recuo da nota no celular */
+  .dfn{padding:var(--s-4) var(--s-5) var(--s-4) calc(var(--s-5) + 40px)}
+  .dfn::before{left:var(--s-4); top:var(--s-4); width:32px; height:32px}
+  .dfn::after{left:calc(var(--s-4) + 7px); top:calc(var(--s-4) + 7px)}
+}
+#inicio .note{margin:0}
+
+.path{position:relative; display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); align-items:stretch; gap:var(--grid-gap); margin:var(--block) 0 0}
+.pstep{position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:var(--s-3); min-width:0; margin:0; padding:var(--s-5);
+  border:1px solid var(--line); border-radius:var(--r-md); background:var(--surface); box-shadow:var(--sh-1);
+  font:400 var(--fs-base)/1.5 var(--font-text); text-align:left; color:var(--text-1); text-wrap:balance}
+/* conector tracejado até o próximo passo (desenha-se ao entrar na tela) */
+.pstep::before{content:""; display:block; position:absolute; top:calc(var(--s-5) + 17px); left:100%; right:auto; width:var(--grid-gap); height:2px; border:0;
+  background:repeating-linear-gradient(90deg, var(--coral-300) 0 6px, transparent 6px 11px);
+  transform:scaleX(var(--draw)); transform-origin:0 50%}
+.pstep:last-child::before{display:none}
+.pstep .pn{position:absolute; top:var(--s-4); right:var(--s-4); display:grid; place-items:center; width:28px; height:28px; margin:0; border-radius:50%;
+  background:var(--paper-2); color:var(--text-1); font:600 var(--fs-sm)/1 var(--font-display); font-variant-numeric:lining-nums; text-align:center}
+.pstep > .bd{margin-bottom:var(--s-1)}
+.pstep:last-child{background:var(--ink); border-color:var(--ink); color:var(--text-inv-1); font-weight:600; box-shadow:var(--sh-stamp)}   /* passo 4: você confere */
+.pstep:last-child .pn{background:var(--coral-500); color:var(--ink)}
+.pstep:last-child > .bd{--g-tint:var(--ink-3); --g-mid:var(--coral-500); --g-deep:var(--coral-300)}
+.rv .path.rvx:not(.in) > .pstep::before{--draw:0}
+.rv .path.rvx.in > .pstep::before{animation:pp-draw var(--t-4) var(--ease-in-out) both}
+.rv .path.rvx.in > .pstep:nth-child(1)::before{animation-delay:250ms}
+.rv .path.rvx.in > .pstep:nth-child(2)::before{animation-delay:400ms}
+.rv .path.rvx.in > .pstep:nth-child(3)::before{animation-delay:550ms}
+/* computador estreito com o menu: 2 x 2 (conector só dentro de cada linha) */
+@media (min-width:1061px) and (max-width:1279px){
+  .path{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .pstep:nth-child(2)::before{display:none}
+}
+@media (max-width:899px){
+  .path{grid-template-columns:minmax(0,1fr); gap:var(--s-3)}
+  .pstep{flex-direction:row; align-items:center; gap:var(--s-3); padding:var(--s-3) var(--s-4)}
+  .pstep::before{top:100%; left:calc(var(--s-4) + 13px); width:2px; height:var(--s-3);
+    background:repeating-linear-gradient(180deg, var(--coral-300) 0 4px, transparent 4px 8px);
+    transform:scaleY(var(--draw)); transform-origin:50% 0}
+  .pstep .pn{position:static; order:-1; flex:none}
+  .pstep > .bd{margin:0}
+}
+
+
+/* ===================================================================
+   8.21 ATALHOS "MAIS": um painel só, dividido por linhas de 1 px
+   =================================================================== */
+.more{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:1px; margin:var(--section) 0 0; overflow:hidden;
+  border:1px solid var(--line); border-radius:var(--r-md); background:var(--line); box-shadow:var(--sh-1)}   /* o vão de 1 px mostra o fundo: são as divisórias */
+.more > a{position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:var(--s-3); min-width:0; margin:0; padding:var(--s-5) var(--s-5) var(--s-6);
+  border:0; border-radius:0; box-shadow:none;
+  background:var(--surface); color:var(--text-1); text-decoration:none; transform:none; -webkit-tap-highlight-color:transparent;
+  font:400 var(--fs-sm)/1.45 var(--font-text); transition:background-color var(--t-2)}
+.more > a > span:not(.bd){display:flex; flex-direction:column; gap:var(--s-1); min-width:0; font:400 var(--fs-sm)/1.45 var(--font-text); color:var(--text-2); text-wrap:pretty}
+.more > a b{display:block; font:600 var(--fs-base)/1.3 var(--font-text); color:var(--text-1)}
+.more > a::after{content:""; position:absolute; top:var(--s-5); right:var(--s-5); width:18px; height:18px; background:var(--text-2);
+  -webkit-mask:var(--ico-right) center/contain no-repeat; mask:var(--ico-right) center/contain no-repeat;
+  transition:transform var(--t-2) var(--ease-out), background-color var(--t-2)}
+@media (hover:hover){
+  .more > a:hover{background:var(--paper-2)}
+  .more > a:hover .bd{background:var(--g-deep); color:#fff}
+  .more > a:hover::after{background:var(--coral-600); transform:translateX(3px)}
+}
+.more > a:active{background:var(--paper-3)}
+@media (max-width:1279px){ .more{grid-template-columns:repeat(2, minmax(0,1fr))} }
+@media (max-width:599px){
+  .more{grid-template-columns:minmax(0,1fr)}
+  .more > a{flex-direction:row; align-items:center; gap:var(--s-4); padding:var(--s-4) calc(var(--s-4) + 30px) var(--s-4) var(--s-4)}
+  .more > a::after{top:50%; margin-top:-9px; right:var(--s-4)}
+}
+
+}  /* fim do @media screen */
+
+
+/* IMPRESSÃO: continua com o legado. O ícone novo da trilha não sai no papel; a regra de ouro agora vem
+   depois das tarefas (o legado zerava a margem de cima dela) e o lead dividido ganha o respiro de um parágrafo. */
+@media print{
+  .pstep .bd{display:none !important}
+  #inicio .gold{margin-top:8mm}
+  #inicio .dfn, #inicio .note{margin:0 0 2.5mm}
+}

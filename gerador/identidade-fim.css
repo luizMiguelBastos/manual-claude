@@ -1,0 +1,48 @@
+/* identidade-fim.css · "Papel e Pixel": fica por último de propósito.
+   Foco único, movimento reduzido, alto contraste do Windows e o mínimo de impressão. */
+
+@media screen{
+  /* FOCO ÚNICO (parte 5): anel de 3 px + vão preenchido; a sombra do componente (--elev) continua */
+  :focus-visible{outline:3px solid var(--focus); outline-offset:2px; box-shadow:0 0 0 2px var(--focus-gap), var(--elev)}
+  /* dentro de superfícies escuras: anel marfim, vão escuro */
+  :is(.gold, .pcard, .skfile, .mustbar, li.must, .flow .fn:last-child, .path .pstep:last-child, #tour, .toast){
+    --focus:var(--text-inv-1); --focus-gap:var(--ink)}
+  /* campos em pílula: anel no contêiner, para não ficar cortado */
+  :is(.hs, .sfield):focus-within{outline:3px solid var(--focus); outline-offset:3px}
+  :is(.hs, .sfield) input:focus-visible{outline:none; box-shadow:none}
+  /* título focado pelo JS ao trocar de tela: não é clicável, então não ganha anel
+     (o foco serve só para o leitor de tela anunciar a tela nova) */
+  h1[tabindex="-1"]:focus, h1[tabindex="-1"]:focus-visible{outline:none; box-shadow:none}
+  /* destino da busca dentro de um container já revelado: o anel soma à animação de entrada (sem reiniciá-la) */
+  .rv .rvx.in > .hit{animation:pp-reveal var(--t-4) var(--ease-out) backwards, pp-hit 1.2s var(--ease-out) 1}
+}
+
+/* MOVIMENTO REDUZIDO (9.4): tudo termina no estado final, nada fica invisível */
+@media screen and (prefers-reduced-motion: reduce){
+  *, *::before, *::after{animation-duration:.01ms !important; animation-iteration-count:1 !important;
+    transition-duration:.01ms !important; scroll-behavior:auto !important}
+  .hcl svg.clawd .blink, .okd::after{display:none}
+  #tour .tgoal.hot{background:var(--ink); color:var(--text-inv-1)}
+  #tour .ttab.ck{background:var(--coral-500); color:var(--ink)}
+  #tour .tcp .b{opacity:0}
+  #tour .tbar .now i{width:100%}
+}
+
+/* ALTO CONTRASTE DO WINDOWS: fundos decorativos somem; o foco continua pelo outline */
+@media (forced-colors: active){
+  :is(.hero, .sh, .skhero, .sbox, .band, footer)::before,
+  :is(.hero, .sh, .skhero, .sbox, .band, footer)::after,
+  .okc::after, .pcard::after{display:none}
+  .lbl::before, .bubble b::before{display:none}
+  .ob::before, .toast::before, #prompts .shs .mp::before,
+  :where(.note, .lead2.acc, .altn, .capt.note)::after{background:CanvasText}
+  :where(.note, .lead2.acc, .altn, .capt.note)::before{background:Canvas}
+  .bd{background:Canvas; border:1px solid CanvasText}
+}
+
+/* IMPRESSÃO: continua com o legado. Só o que a identidade acrescentou e não deve sair no papel. */
+@media print{
+  .gart, .tela .lgh{display:none !important}
+  .pcard .pt, .anat .line, .vsb .mono, .skv .mono{font-family:var(--font-text) !important}   /* JetBrains Mono saiu do link */
+  .pn2 .bd, .sdrop{display:none !important}
+}

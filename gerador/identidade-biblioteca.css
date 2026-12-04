@@ -1,0 +1,220 @@
+/* identidade-biblioteca.css · "Papel e Pixel": Buscar, Exemplos de prompt e Aprender sozinho
+   (design/identidade.md 8.22, 8.23, 8.36, 8.37 e 10.4). Usa os tokens e primitivos de identidade-base.css:
+   chips (.fc .kf .sg), botões (.cp .ropen #bclear), fala do Claude (.empty p), card de prompt (.pcard), notas e .mustbar.
+   Tudo de tela fica em @media screen: a impressão continua com o legado. */
+
+@media screen{
+
+/* ===================================================================
+   BUSCAR (8.22): cabeçalho creme com mascote, campo de 56 px, sugestões com ícone
+   =================================================================== */
+.sbox{display:grid; grid-template-columns:auto minmax(0,1fr); grid-template-areas:"m h1" "m p" "f f" "s s"; column-gap:var(--s-6); align-items:center;
+  margin:0 0 var(--block); padding:var(--s-8) var(--s-9) var(--s-7); border:0; border-radius:var(--r-lg); background:var(--paper-2); color:var(--text-1); overflow:hidden}
+.sbox > svg.clawd{grid-area:m; position:static; align-self:center; width:var(--m-md); height:40px; margin:0; fill:var(--coral-500)}
+.sbox h1{grid-area:h1; align-self:end; max-width:none; margin:0; font:400 var(--fs-2xl)/var(--lh-display) var(--font-display); letter-spacing:var(--tr-display); color:var(--text-1)}
+.sbox > p{grid-area:p; align-self:start; max-width:60ch; margin:var(--s-2) 0 0; font:400 var(--fs-read)/1.5 var(--font-text); color:var(--text-2)}
+/* o mascote pula uma vez ao abrir a tela (6.2); sem pulo no hover, para não repetir o pulo de entrada ao tirar o mouse */
+#buscar.on .sbox > svg.clawd{animation:pp-hop 600ms steps(4) 200ms 1}
+
+/* campo em pílula: o anel de foco fica no contêiner (identidade-fim.css) */
+.sfield{grid-area:f; display:flex; align-items:center; gap:var(--s-3); min-height:56px; margin-top:var(--s-7); padding:0 6px 0 var(--s-5);
+  border:1.5px solid var(--ink); border-radius:var(--r-pill); background:var(--surface); box-shadow:var(--sh-2);
+  transition:box-shadow var(--t-2) var(--ease-out)}
+.sfield:focus-within{box-shadow:var(--sh-2)}   /* sai o halo coral do legado */
+@media (hover:hover){ .sfield:hover{box-shadow:var(--sh-3)} }
+.sfield svg.sfi{width:22px; height:22px; flex:none; color:var(--text-2); stroke-width:2}
+.sfield input{flex:1; min-width:0; height:52px; margin:0; padding:0; border:0; outline:0; background:transparent;
+  font:400 var(--fs-md)/1.2 var(--font-text); color:var(--text-1)}
+.sfield input::placeholder{color:var(--text-3); opacity:1}
+#bclear{width:40px; height:40px; padding:0; border:0; border-radius:50%; background:var(--paper-3); color:var(--text-1);
+  transition:background-color var(--t-2), transform var(--t-1) var(--ease-out)}
+#bclear > svg.i{width:18px; height:18px; stroke-width:2.2}
+@media (hover:hover){ #bclear:hover{background:var(--line-2); color:var(--text-1)} }
+#bclear:active{transform:scale(.94)}
+@media (max-width:1060px){ #bclear{width:44px; height:44px} .sfield{padding-right:4px} }
+
+/* sugestões: rótulo de eyebrow (estrela de 12 px) + chips com ícone coral */
+.sug{grid-area:s; display:flex; flex-wrap:wrap; align-items:center; gap:var(--s-2); margin-top:var(--s-5)}
+.sug > span{display:inline-flex; align-items:center; gap:6px; margin:0 var(--s-2) 0 0; font:600 var(--fs-sm)/1 var(--font-text); color:var(--coral-700);
+  text-transform:none; letter-spacing:0}
+.sug > span::before{content:""; flex:none; width:12px; height:12px; background:var(--coral-500);
+  -webkit-mask:var(--spark) center/contain no-repeat; mask:var(--spark) center/contain no-repeat}
+.sg{background:var(--surface)}
+.sg svg.sgi{color:var(--coral-600); transition:transform var(--t-2) var(--ease-out)}
+@media (hover:hover){ .sg:hover svg.sgi{transform:scale(1.12)} }
+.sg span.nb{font:inherit; color:inherit; letter-spacing:0; text-transform:none; margin:0}
+
+/* filtros por tipo: ponto de cor (base) e contagem em pílula */
+#bkinds{display:flex; flex-wrap:wrap; gap:var(--s-2); margin:0 0 var(--s-2)}
+/* contagem: título dos resultados */
+#bcount{max-width:none; margin:var(--s-6) 0 var(--s-5); font:600 var(--fs-lg)/1.25 var(--font-display); letter-spacing:var(--tr-title);
+  font-variant-numeric:lining-nums tabular-nums; color:var(--text-1); text-wrap:balance}
+#bcount:empty{margin:0}
+#bmust > .mustbar{margin:0 0 var(--s-6)}
+/* "Ou escolha pela tarefa": variante compacta dos cards de tarefa (8.17) */
+#bstart > .lbl{margin-top:var(--block)}
+#bstart .goals{--cols:1; display:flex; flex-wrap:wrap; justify-content:center; gap:var(--s-3)}
+#bstart .goal{flex:0 0 calc((100% - (var(--cols) - 1) * var(--s-3)) / var(--cols)); min-width:0; min-height:72px;
+  display:grid; grid-template-columns:auto minmax(0,1fr) auto; grid-template-rows:none; grid-template-areas:"ico txt go";
+  align-items:center; column-gap:var(--s-4); row-gap:0; padding:var(--s-3) var(--s-4)}
+#bstart .goal > .bd{grid-area:ico; --tile:40px; align-self:center}
+#bstart .goal > span:not(.bd){grid-area:txt; align-self:center; gap:var(--s-1)}
+#bstart .goal b{font-size:var(--fs-base); line-height:1.3}
+#bstart .goal > svg.ci{grid-area:go; align-self:center; width:30px; height:30px; padding:7px}
+@media (min-width:600px){ #bstart .goals{--cols:2} }   /* 2 colunas também no computador: título e tag cabem numa linha */
+
+@media (max-width:599px){
+  .sbox{grid-template-areas:"m h1" "p p" "f f" "s s"; column-gap:var(--s-4); padding:var(--s-6) var(--s-5)}
+  .sbox > svg.clawd{width:var(--m-sm); height:30px}
+  .sbox h1{align-self:center}
+  .sbox > p{margin-top:var(--s-3)}
+  .sfield{margin-top:var(--s-5); padding-left:var(--s-4); gap:var(--s-2)}
+  .sfield input{font-size:var(--fs-base)}
+  /* sugestões e filtros: uma linha rolável, que esmaece só do lado que ainda tem item escondido (como as abas) */
+  .sug, #bkinds{flex-wrap:nowrap; overflow-x:auto; scroll-snap-type:x proximity; scrollbar-width:none; overscroll-behavior-x:contain;
+    -webkit-mask:linear-gradient(90deg, transparent 0, #000 var(--tabs-fl), #000 calc(100% - var(--tabs-fr)), transparent);
+            mask:linear-gradient(90deg, transparent 0, #000 var(--tabs-fl), #000 calc(100% - var(--tabs-fr)), transparent)}
+  .sug::-webkit-scrollbar, #bkinds::-webkit-scrollbar{display:none}
+  .sug{margin-inline:calc(-1 * var(--s-5)); padding:2px var(--s-5) 4px; scroll-padding-inline:var(--s-5)}
+  #bkinds{margin-inline:calc(-1 * var(--gutter)); padding:2px var(--gutter) 4px; scroll-padding-inline:var(--gutter)}
+  .sug > *, #bkinds > *{flex:none; scroll-snap-align:start}
+  @supports (animation-timeline: scroll()){
+    .sug, #bkinds{animation:pp-tabs-fade linear both; animation-timeline:scroll(self inline)}
+  }
+}
+
+
+/* ===================================================================
+   BUSCAR (8.23): resultados em card papel, prompt como mini mensagem escura
+   =================================================================== */
+.bres{display:flex; flex-direction:column; gap:var(--s-3)}
+.bres:empty{display:none}   /* vazio, não separa o cabeçalho do "Ou escolha pela tarefa" */
+.rcard{--elev:var(--sh-1); --k:var(--k-guia); position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:var(--s-3);
+  padding:var(--s-5) var(--s-6); border:1px solid var(--line); border-radius:var(--r-md); background:var(--surface); box-shadow:var(--elev);
+  transform:none; transition:box-shadow var(--t-2) var(--ease-out), border-color var(--t-2)}
+@media (hover:hover){ .rcard:hover{--elev:var(--sh-2); border-color:var(--line-2)} }
+.rcard.k-0{--k:var(--k-guia)} .rcard.k-1{--k:var(--k-prompt)} .rcard.k-2{--k:var(--k-passo)} .rcard.k-3{--k:var(--k-erro)} .rcard.k-4{--k:var(--k-secao)}
+.rtop{display:flex; flex-wrap:wrap; align-items:center; gap:var(--s-2) var(--s-3)}
+.rk{display:inline-flex; align-items:center; gap:6px; padding:3px 10px; border-radius:var(--r-pill); background:var(--paper-3);
+  font:500 var(--fs-xs)/1.4 var(--font-text); color:var(--text-2); text-transform:none; letter-spacing:0}
+.rk::before{content:""; flex:none; width:8px; height:8px; border-radius:50%; background:var(--k)}
+.rw{font:400 var(--fs-xs)/1.4 var(--font-text); color:var(--text-2)}
+.rcard a.rt{display:block; max-width:var(--measure); font:600 var(--fs-md)/1.35 var(--font-text); color:var(--text-1); text-decoration:none; text-wrap:pretty;
+  text-decoration-color:var(--coral-500); text-decoration-thickness:1.5px; text-underline-offset:4px}
+@media (hover:hover){ .rcard a.rt:hover{color:var(--text-1); text-decoration-line:underline} }
+/* prompt: mini mensagem escura (o mesmo balão do card de prompt) */
+.rcard a.rt.mono{align-self:stretch; padding:var(--s-4) var(--s-5); border-radius:var(--r-sm) var(--r-sm) var(--r-sm) 4px;
+  background:var(--ink); color:var(--text-inv-1); font:400 var(--fs-base)/var(--lh-prompt) var(--font-text); letter-spacing:0;
+  transition:background-color var(--t-2)}
+@media (hover:hover){ .rcard a.rt.mono:hover{background:var(--ink-2); color:var(--text-inv-1); text-decoration-line:none} }
+.rsn{max-width:var(--measure); margin:0; font:400 var(--fs-base)/1.55 var(--font-text); color:var(--text-2)}
+.rcard mark{background:var(--coral-100); color:inherit; border-radius:3px; padding:0 2px; box-decoration-break:clone; -webkit-box-decoration-break:clone}
+.rcard a.rt.mono mark{background:var(--coral-300); color:var(--ink)}
+/* ações: separadas do texto por uma divisória */
+.ract{display:flex; flex-wrap:wrap; align-items:center; gap:var(--s-2); align-self:stretch; margin:var(--s-1) 0 0; padding-top:var(--s-3); border-top:1px solid var(--line)}
+.ropen{gap:var(--s-2)}
+@media (min-width:1061px){ .ract .ropen{min-height:40px} }   /* mesma altura do Copiar ao lado */
+.ropen::after{content:""; flex:none; width:16px; height:16px; background:var(--coral-600);
+  -webkit-mask:var(--ico-right) center/contain no-repeat; mask:var(--ico-right) center/contain no-repeat; transition:transform var(--t-2) var(--ease-out)}
+@media (hover:hover){ .ropen:hover::after{transform:translateX(3px)} }
+/* "Mostrando os 60 primeiros…" (fora de card) */
+.bres > p.rsn{padding:var(--s-2) var(--s-1) 0; font-size:var(--fs-sm); color:var(--text-2)}
+@media (max-width:599px){
+  .rcard{padding:var(--s-5) var(--s-5) var(--s-4)}
+  .ract > *{flex:1 1 auto}
+}
+
+
+/* ===================================================================
+   ESTADO VAZIO (Buscar e Exemplos de prompt): mascote acima do balão, sobre a grade de pontos
+   =================================================================== */
+.empty{display:flex; flex-direction:column; align-items:center; gap:var(--s-7); margin:var(--block) 0; padding:var(--s-9) var(--s-6) var(--s-10);
+  border:2px dashed var(--line-2); border-radius:var(--r-lg); text-align:center; color:var(--text-1);
+  background:radial-gradient(circle at 1px 1px, var(--dot) 1px, transparent 1.6px) 0 0 / 18px 18px, var(--paper)}
+.empty > svg.clawd{width:var(--m-lg); height:60px; margin:0; fill:var(--coral-500)}
+.empty p{max-width:440px; text-align:left; font-size:var(--fs-read)}
+.empty p b{font-weight:600}
+/* cauda para cima, apontando para o mascote */
+.empty p::before{left:calc(50% - 15px); bottom:auto; top:-10px; box-shadow:6px -6px 0 var(--ink), 12px -12px 0 var(--ink)}
+/* ao aparecer: o balão sobe e o mascote pula uma vez */
+.empty:not([hidden]) > svg.clawd{animation:pp-hop 600ms steps(4) 120ms 1}
+.empty:not([hidden]) p{animation:pp-rise var(--t-3) var(--ease-out) backwards}
+@media (max-width:599px){
+  .empty{padding:var(--s-7) var(--s-5) var(--s-8); gap:var(--s-7)}
+  .empty > svg.clawd{width:var(--m-md); height:40px}
+}
+
+
+/* ===================================================================
+   EXEMPLOS DE PROMPT (8.6 e 8.37)
+   =================================================================== */
+/* mini-roteiro: as 3 frases do .shs, cada uma com o ícone num disco branco (o "bloco quieto" do cabeçalho) */
+#prompts .shs .mp{position:relative; display:block; min-height:30px; margin-top:var(--s-3); padding:3px 0 0 42px; color:var(--text-1)}
+#prompts .shs .mp-copy{margin-top:var(--s-5)}
+#prompts .shs .mp::after{content:""; position:absolute; left:0; top:0; width:30px; height:30px; border-radius:50%;
+  background:var(--surface); box-shadow:var(--sh-1), inset 0 0 0 1px var(--line)}
+#prompts .shs .mp::before{position:absolute; left:7px; top:7px; z-index:1; width:16px; height:16px; margin:0}
+
+/* barra de filtros fixa: faixa translúcida que acompanha a rolagem */
+#prompts .filt{position:sticky; top:var(--top-h); z-index:6; display:flex; flex-wrap:wrap; gap:var(--s-2);
+  margin:var(--block) calc(-1 * var(--s-3)) 0; padding:var(--s-3);
+  background:rgb(250 249 245 / .92); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); border-bottom:1px solid var(--line);
+  box-shadow:0 10px 16px -14px rgb(74 52 30 / .28)}
+@supports not (backdrop-filter:blur(1px)){ #prompts .filt{background:var(--paper)} }
+#prompts .fc[data-g="ap"]::before{background:var(--paper-3); box-shadow:inset 0 0 0 1.5px var(--line-ctl)}   /* o tom de Aprender é claro demais para um ponto sobre branco */
+/* contagem como título dos resultados */
+#cnt{max-width:none; margin:var(--s-6) 0 var(--s-5); font:600 var(--fs-lg)/1.25 var(--font-display); letter-spacing:var(--tr-title);
+  font-variant-numeric:lining-nums tabular-nums; color:var(--text-1)}
+#lempty{margin-top:0}
+@media (max-width:1060px){
+  /* uma linha rolável, de borda a borda da tela; esmaece do lado que ainda tem chip escondido */
+  #prompts .filt{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; overscroll-behavior-x:contain;
+    margin-inline:calc(-1 * var(--gutter)); padding:var(--s-3) var(--gutter); scroll-padding-inline:var(--gutter);
+    -webkit-mask:linear-gradient(90deg, transparent 0, #000 var(--tabs-fl), #000 calc(100% - var(--tabs-fr)), transparent);
+            mask:linear-gradient(90deg, transparent 0, #000 var(--tabs-fl), #000 calc(100% - var(--tabs-fr)), transparent)}
+  #prompts .filt::-webkit-scrollbar{display:none}
+  #prompts .filt > .fc{flex:none}
+  @supports (animation-timeline: scroll()){
+    #prompts .filt{animation:pp-tabs-fade linear both; animation-timeline:scroll(self inline)}
+  }
+}
+
+
+/* ===================================================================
+   APRENDER SOZINHO (8.36): ícone em cada passo; ciclo de 5 cards a partir de 1280 px
+   =================================================================== */
+#aprender ol.tl.big li{position:relative; padding-right:calc(var(--s-4) + 34px)}
+#aprender ol.tl.big li > svg.api{position:absolute; top:calc(var(--s-4) + 6px); right:var(--s-4); width:24px; height:24px; color:var(--coral-600); stroke-width:1.75}
+@media (max-width:599px){
+  #aprender ol.tl.big li{padding-right:calc(var(--s-3) + 28px)}
+  #aprender ol.tl.big li > svg.api{top:calc(var(--s-3) + 6px); right:var(--s-3); width:20px; height:20px}
+}
+@media (min-width:1280px){
+  #aprender .lbl#ap-metodo + ol.tl.big{display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:var(--s-4); max-width:none;
+    margin:0; padding:0; border:0; border-radius:0; background:none; box-shadow:none}
+  #aprender .lbl#ap-metodo + ol.tl.big li{display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto 1fr; align-content:start; row-gap:var(--s-2);
+    margin:0; padding:var(--s-5); border:1px solid var(--line); border-radius:var(--r-md); background:var(--surface); box-shadow:var(--sh-1)}
+  #aprender .lbl#ap-metodo + ol.tl.big li::before{position:static; grid-row:auto; grid-column:1; margin:0 0 var(--s-2)}
+  #aprender .lbl#ap-metodo + ol.tl.big li b, #aprender .lbl#ap-metodo + ol.tl.big li span{grid-column:1; max-width:none}
+  #aprender .lbl#ap-metodo + ol.tl.big li b{padding-top:0; font-size:var(--fs-base); line-height:1.35; text-wrap:balance}
+  #aprender .lbl#ap-metodo + ol.tl.big li span{font-size:var(--fs-base); line-height:1.55}
+  #aprender .lbl#ap-metodo + ol.tl.big li > svg.api{top:calc(var(--s-5) + 8px); right:var(--s-5)}
+  /* conector tracejado até o card seguinte, na altura do número */
+  #aprender .lbl#ap-metodo + ol.tl.big li::after{content:""; display:block; position:absolute; left:100%; right:auto; top:calc(var(--s-5) + 19px); bottom:auto;
+    width:calc(var(--s-4) + 2px); height:2px; margin-left:-1px; background:repeating-linear-gradient(90deg, var(--coral-300) 0 4px, transparent 4px 7px)}
+  #aprender .lbl#ap-metodo + ol.tl.big li:last-child::after{display:none}
+}
+
+}  /* fim do @media screen */
+
+/* IMPRESSÃO: continua com o legado; o ícone novo dos passos de Aprender (svg.i ocupa 100% no legado) não vai para o papel */
+@media print{
+  #aprender ol.tl.big li > svg.api{display:none !important}
+}
+
+/* ALTO CONTRASTE DO WINDOWS: decorações saem; ícones desenhados por máscara ganham a cor do texto */
+@media (forced-colors: active){
+  .empty{background:Canvas}
+  .sug > span::before, .ropen::after{background:CanvasText}
+  #prompts .shs .mp::after{display:none}
+}
