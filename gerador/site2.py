@@ -566,7 +566,7 @@ page = '''<!doctype html>
 <button class="pr" id="pr" type="button">Imprimir esta tela</button></nav>
 <main id="conteudo"><div class="doc">
 %s
-<footer>%s<span>Manual de uso do Claude · Remo Polímeros</span><span>Versão de 01/12/2026</span></footer>
+<footer>%s<span>Manual de uso do Claude · Remo Polímeros</span><a class="ftermo" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=NhBO4NxKmkmgZxtHgDdv6ZuOFxeDTzRBgbh3AGQV54dUMk1IUjYzQTFGRjBTVjI4Mk4wVTI5WlkzSS4u" target="_blank" rel="noopener">Termo de uso do Claude</a><span>Versão de 01/12/2026</span></footer>
 </div></main>
 <button class="totop" id="totop" type="button" aria-label="Voltar ao topo" hidden>%s</button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>

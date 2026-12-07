@@ -181,3 +181,8 @@
     -webkit-mask:var(--spark) center/contain no-repeat; mask:var(--spark) center/contain no-repeat}
   .lead2.exnote b{color:var(--text-1)}
 }
+
+/* ===== RODAPÉ: link do termo de uso ===== */
+footer a.ftermo{display:inline-flex; align-items:center; padding:4px 12px; border:2px solid var(--coral-300); border-radius:var(--r-pill); background:var(--coral-50); color:var(--coral-700); font:600 var(--fs-xs)/1.4 var(--font-text); text-decoration:none}
+@media (hover:hover){ footer a.ftermo:hover{background:var(--coral-600); border-color:var(--coral-600); color:#fff} }
+footer a.ftermo:focus-visible{outline:3px solid var(--coral-500); outline-offset:2px}
