@@ -110,8 +110,15 @@
   $('.fc').forEach(function (b) { b.addEventListener('click', function () { filt(b.getAttribute('data-g')); }); });
   // favoritos: ficam guardados neste navegador
   var favs = {};
-  try { JSON.parse(localStorage.getItem('manual-fav') || '[]').forEach(function (k) { favs[k] = 1; }); } catch (e) {}
-  function favKey(c) { return c.querySelector('.pt').textContent.replace(/\s+/g, ' ').trim(); }
+  // a chave é o data-k fixo do card (não muda quando o texto muda)
+  function favKey(c) { return c.getAttribute('data-k') || ''; }
+  try {
+    var old = JSON.parse(localStorage.getItem('manual-fav') || '[]'), keys = {}, byText = {};
+    $('.pcard[data-k]').forEach(function (c) { keys[c.getAttribute('data-k')] = 1; byText[c.querySelector('.pt').textContent.replace(/\s+/g, ' ').trim()] = c.getAttribute('data-k'); });
+    // migração: favorito antigo guardado pelo texto vira a chave do card; se o texto não bater mais, é descartado
+    (Array.isArray(old) ? old : []).forEach(function (k) { if (keys[k]) favs[k] = 1; else if (byText[k]) favs[byText[k]] = 1; });
+    localStorage.setItem('manual-fav', JSON.stringify(Object.keys(favs)));
+  } catch (e) {}
   function paintFav() { $('.pcard').forEach(function (c) { var b = c.querySelector('.fav'), on = !!favs[favKey(c)]; if (!b) return; b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.setAttribute('aria-label', on ? 'Tirar dos favoritos' : 'Guardar nos favoritos'); b.title = on ? 'Tirar dos favoritos' : 'Guardar nos favoritos'; });
     var n = $('.pcard', lib).filter(function (c) { return !!favs[favKey(c)]; }).length, fn = d.getElementById('favn'), fl = d.getElementById('favl');
     if (fn) fn.textContent = n ? n : '';

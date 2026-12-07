@@ -223,22 +223,22 @@ G = [
 
 RULES = [('lock', 'Só a conta da empresa.', 'Nunca a conta pessoal.'), ('check', 'Confira todo número', 'antes de enviar.'), ('plane', 'Quem envia responde', 'pelo conteúdo.'), ('link', 'Não compartilhe', 'chat nem link sem necessidade.')]
 NAO_COLAR = [('key', 'Dados de acesso e de pagamento:', 'senhas, tokens, códigos de acesso e número completo de cartão.'),
-             ('users', 'Dados pessoais de outras pessoas:', 'documentos, saúde, salário e vida pessoal de colegas, clientes ou fornecedores.'),
+             ('users', 'Dados pessoais de outras pessoas:', 'documentos pessoais (RG, CPF), saúde, salário e vida pessoal de colegas, clientes ou fornecedores.'),
              ('lock', 'Informação sigilosa:', 'o que a empresa ou o cliente pediu para não divulgar.')]
 # "Deixe este prompt melhor": (o que faltava, antes, depois, trechos novos do depois)
 MELHOR = {
  1: ('Contexto', 'Some a coluna [Valor] por [cliente] e conte os [pedidos]. Entregue uma tabela do maior para o menor valor, com o total geral.',
-     'Esta planilha tem os pedidos de [novembro] do Comercial da Remo. Some a coluna [Valor] por [cliente] e conte os [pedidos]. Entregue uma tabela do maior para o menor valor, com o total geral. Se faltar valor em alguma linha, liste à parte.',
-     ['Esta planilha tem os pedidos de [novembro] do Comercial da Remo.', 'Se faltar valor em alguma linha, liste à parte.']),
+     'Esta planilha tem os pedidos de [novembro] do Comercial da Remo. Some a coluna [Valor] por [cliente] e conte os [pedidos]. Entregue uma tabela do maior para o menor valor, com o total geral. Se faltar valor em alguma linha, liste à parte. Não invente.',
+     ['Esta planilha tem os pedidos de [novembro] do Comercial da Remo.', 'Se faltar valor em alguma linha, liste à parte. Não invente.']),
  2: ('Limite', 'Compare as duas planilhas pela coluna [número do pedido]. Liste o que falta, o que está duplicado e o que tem valor diferente.',
-     'Compare as duas planilhas pela coluna [número do pedido]. Confira só [quantidade e valor] e ignore diferença de espaço ou maiúscula. Liste o que falta, o que está duplicado e o que tem valor diferente.',
-     ['Confira só [quantidade e valor] e ignore diferença de espaço ou maiúscula.']),
+     'Compare as duas planilhas pela coluna [número do pedido]. Confira só [quantidade e valor] e ignore diferença de espaço ou maiúscula. Liste o que falta, o que está duplicado e o que tem valor diferente. Não invente.',
+     ['Confira só [quantidade e valor] e ignore diferença de espaço ou maiúscula.', 'Não invente.']),
  3: ('Formato', 'Extraia os dados desta nota fiscal.',
-     'Extraia [CNPJ, número da nota, data, produtos, quantidades e valores] desta nota fiscal numa tabela, uma linha por produto. Escreva “incerto” no que não der para ler.',
-     ['[CNPJ, número da nota, data, produtos, quantidades e valores]', 'numa tabela, uma linha por produto. Escreva “incerto” no que não der para ler.']),
+     'Extraia [CNPJ, número da nota, data, produtos, quantidades e valores] desta nota fiscal numa tabela, uma linha por produto. Não invente: escreva “incerto” no que não der para ler.',
+     ['[CNPJ, número da nota, data, produtos, quantidades e valores]', 'numa tabela, uma linha por produto. Não invente: escreva “incerto” no que não der para ler.']),
  4: ('Limite', 'Preencha o modelo Word anexado com as informações abaixo e gere o .docx.',
-     'Preencha o modelo Word anexado com as informações abaixo e gere o .docx. Mantenha o layout e os textos fixos. Deixe em branco o que não foi informado.',
-     ['Mantenha o layout e os textos fixos. Deixe em branco o que não foi informado.']),
+     'Preencha o modelo Word anexado com as informações abaixo e gere o .docx. Mantenha o layout e os textos fixos. Deixe em branco o que não foi informado. Não invente.',
+     ['Mantenha o layout e os textos fixos. Deixe em branco o que não foi informado. Não invente.']),
  5: ('Contexto', 'Escreva um e-mail para o cliente avisando do atraso.',
      'Escreva um e-mail [formal] para o cliente [nome] avisando que o pedido [número] vai atrasar [3 dias] por [falta de matéria-prima]. Até [6] linhas. Não prometa nova data.',
      ['[formal]', '[nome]', 'que o pedido [número] vai atrasar [3 dias] por [falta de matéria-prima]. Até [6] linhas. Não prometa nova data.']),
@@ -289,7 +289,8 @@ def ph(t):
 
 # cards que só funcionam depois de outro card (a linha fica fora do .pt: não entra no Copiar nem na chave dos favoritos)
 DEP = {(2, 'Resumo'): 'Por chave', (2, 'Resultado'): 'Por chave', (3, 'Campos incertos'): 'Extrair', (4, 'Preencher'): 'Padronizar',
-       (4, 'Campos em branco'): 'Preencher', (5, 'Ajustar'): 'Escrever', (7, 'Origem dos dados'): 'Preencher formulário', (7, 'Campos vazios'): 'Tela do Protheus'}
+       (4, 'Campos em branco'): 'Preencher', (5, 'Ajustar'): 'Escrever', (7, 'Origem dos dados'): 'Preencher formulário', (7, 'Campos vazios'): 'Preencher formulário ou Tela do Protheus', (3, 'Juntar'): 'Extrair'}
+DEP_SK = {'Melhorar': 'Usar uma skill'}
 DEP_AP = {6: 'Guia 2 · Por chave'}
 
 
@@ -297,8 +298,21 @@ def depl(t):
     return '<p class="pdep">Use depois de: <b>%s</b></p>' % esc(t) if t else ''
 
 
-def pcard(label, text, pid, g=None, fav=True, dep=None):
-    return '<div class="pcard" id="%s"%s><div class="pl">%s</div>%s<p class="pt">%s</p><div class="pact"><button class="cp" type="button">%s<span>Copiar</span></button>%s</div></div>' % (pid, ' data-g="%s"' % g if g else '', esc(label), depl(dep), ph(text), ico('copy', 'i ci'), '<button class="fav" type="button" aria-pressed="false" aria-label="Guardar nos favoritos">%s</button>' % ico('star') if fav else '')
+def slug(t):
+    import unicodedata
+    t = unicodedata.normalize('NFKD', t).encode('ascii', 'ignore').decode().lower()
+    return re.sub(r'[^a-z0-9]+', '-', t).strip('-')[:40]
+
+
+# chave do favorito: fixa por card (guia + nome do card), não muda quando o texto ou a ordem mudam.
+# Só muda se o NOME do card mudar. O mesmo card no guia e em Exemplos de prompt tem a mesma chave.
+fkg = lambda n, a: 'g%d-%s' % (n, slug(a))
+fks = lambda a: 'sk-' + slug(a)
+fka = lambda a: 'ap-' + slug(a)
+
+
+def pcard(label, text, pid, g=None, fav=True, dep=None, fk=None):
+    return '<div class="pcard" id="%s"%s%s><div class="pl">%s</div>%s<p class="pt">%s</p><div class="pact"><button class="cp" type="button">%s<span>Copiar</span></button>%s</div></div>' % (pid, ' data-g="%s"' % g if g else '', ' data-k="%s"' % fk if fk else '', esc(label), depl(dep), ph(text), ico('copy', 'i ci'), '<button class="fav" type="button" aria-pressed="false" aria-label="Guardar nos favoritos">%s</button>' % ico('star') if fav else '')
 
 
 def guide_view(i, g):
@@ -325,7 +339,7 @@ def guide_view(i, g):
         link = '<a class="xlink" href="%s">%s %s</a>' % (a['link'][0], esc(a['link'][1]), ico('right', 'i ci')) if a.get('link') else ''
         o.append('<div class="xbox altb" id="%s"><div class="ch">%s<span class="ct">%s</span></div><p class="altp">%s</p>%s<p class="altn">%s</p>%s</div>'
                  % (a['id'], badge('globe', 'sm dk'), esc(a['title']), esc(a['intro']), items if a.get('items') else '', esc(a['note']), link))
-    o.append('<div class="lbl" id="prompts-%d">Exemplos de prompt</div><p class="lead2 exnote"><b>São exemplos simples, feitos para você se basear.</b> Para ter um bom resultado, adapte ao seu caso: troque os [colchetes], mude as palavras que precisar e acrescente o que faltar. Só não tire os limites que o exemplo já traz, como “Não salve”.</p><div class="pgrid">%s</div>' % (n, ''.join(pcard(a, b, 'p-%d-%d' % (n, k), dep=DEP.get((n, a))) for k, (a, b) in enumerate(g['prompts']))))
+    o.append('<div class="lbl" id="prompts-%d">Exemplos de prompt</div><p class="lead2 exnote"><b>São exemplos simples, feitos para você se basear.</b> Para ter um bom resultado, adapte ao seu caso: troque os [colchetes], mude as palavras que precisar e acrescente o que faltar. Só não tire os limites que o exemplo já traz, como “Não salve”.</p><div class="pgrid">%s</div>' % (n, ''.join(pcard(a, b, 'p-%d-%d' % (n, k), dep=DEP.get((n, a)), fk=fkg(n, a)) for k, (a, b) in enumerate(g['prompts']))))
     o.append(melhor(n))
     o.append(quiz(n))
     if g.get('extra'):
@@ -405,7 +419,7 @@ V.append('<section class="view" id="inicio" data-title="Início">'
 V.append('<section class="view" id="regras" data-title="Regras de uso"><nav class="crumb"><a href="#inicio">Início</a><span>›</span><b>Regras de uso</b></nav>'
          '<div class="sh"><span class="n">%s</span><div><h1 tabindex="-1">Regras de uso</h1><p class="shs">Valem para todas as tarefas, em todos os setores.</p></div></div>%s'
          '<div class="lbl">As 4 regras</div><ol class="rules">%s</ol><p class="lead2 acc"><b>Como conferir a conta:</b> no canto de baixo da barra lateral do Claude aparecem o seu nome e “REMO”.</p>'
-         '<div class="lbl" id="nao-colar">O que não colar no Claude</div><ol class="rules">%s</ol><p class="lead2"><b>Pode colar:</b> documentos de trabalho, como pedidos, notas, planilhas, e-mails, boletos e comprovantes.</p>%s</section>'
+         '<div class="lbl" id="nao-colar">O que não colar no Claude</div><ol class="rules">%s</ol><p class="lead2"><b>Pode colar:</b> documentos de trabalho, como pedidos, notas, planilhas, e-mails, boletos e comprovantes, mesmo que tragam o CPF ou a conta de quem pagou ou recebeu.</p>%s</section>'
          % (ico('lock', 'i shi'), gold(), ''.join('<li class="rule">%s<span><b>%s</b> %s</span></li>' % (badge(a), b, c) for a, b, c in RULES),
             ''.join('<li class="rule">%s<span><b>%s</b> %s</span></li>' % (badge(a), b, c) for a, b, c in NAO_COLAR),
             tipc('Na dúvida, não envie. Confira de novo ou pergunte a um colega.')))
@@ -413,7 +427,7 @@ V[-1] = V[-1].replace('id="regra-de-ouro"', 'id="regra-de-ouro-2"')
 # primeiros passos
 PREF = ('<div class="lbl" id="pp-regra">Um exemplo de regra para todo prompt</div>'
         '<p class="lead2">Se você repete os mesmos cuidados em todo pedido, pode guardá-los uma vez só, nas preferências do Claude. Abra Configurações › Geral e procure o campo de preferências pessoais. O texto abaixo é só um exemplo do que dá para escrever ali: adapte ao seu jeito de trabalhar antes de colar. O Claude passa a seguir essa regra em todos os chats.</p>'
-        + pcard('Exemplo de preferência · adapte antes de colar', 'Use só os arquivos, páginas e textos que eu enviar. Não invente dados nem complete o que não estiver escrito. Se não encontrar uma informação, escreva “não encontrado”; se não der para ler, escreva “incerto”. Não salve, não envie e não apague nada sem eu pedir.', 'pp-pref', fav=False)
+        + pcard('Exemplo de preferência · adapte antes de colar', 'Use só os arquivos, páginas e textos que eu enviar. Não invente dados nem complete o que não estiver escrito. Se faltar informação, pergunte antes de responder. Se não encontrar uma informação, escreva “não encontrado”; se não der para ler, escreva “incerto”. Não salve, não envie e não apague nada sem eu pedir.', 'pp-pref', fav=False)
         + '<p class="capt note">Os nomes do menu podem ser diferentes. Mesmo com a regra guardada, a conferência continua obrigatória.</p>')
 V.append('<section class="view" id="primeiros" data-title="Primeiros passos"><nav class="crumb"><a href="#inicio">Início</a><span>›</span><b>Primeiros passos</b></nav>'
          '<div class="sh"><span class="n">%s</span><div><h1 tabindex="-1">Primeiros passos</h1><p class="shs">A tela, a preferência e o ajuste da resposta.</p></div></div>'
@@ -537,7 +551,7 @@ V.append('<section class="view" id="skills" data-title="Skills"><nav class="crum
             M.flow([('search', 'Peça a tarefa', 'Descreva o que você quer, em uma frase.'), ('gear', 'O Claude escolhe a skill', 'Ele usa a skill cuja descrição combina com o prompt.'), ('doc', 'A skill guia o trabalho', 'Passos, regras e formato vêm das instruções.'), ('check', 'Você confere', 'A conferência continua obrigatória.')]).replace('PASSO ', 'ETAPA ').split('<div class="flow">', 1)[1].rsplit('</div>', 1)[0],
             ''.join('<li id="sk-s-%d"><b>%s</b><span>%s</span></li>' % (k, esc(t), esc(d)) for k, (t, d) in enumerate(sk_steps)),
             tipc('Uma skill criada por você fica só na sua conta. Não sabe se pode criar uma? Pergunte ao Claude: “Eu posso criar uma skill nesta conta?”'),
-            ''.join(pcard(a, b, 'k-%d' % k) for k, (a, b) in enumerate(sk_prompts)),
+            ''.join(pcard(a, b, 'k-%d' % k, dep=DEP_SK.get(a), fk=fks(a)) for k, (a, b) in enumerate(sk_prompts)),
             badge('tick', 'sm gr'), badge('warn', 'sm')))
 V[-1] = V[-1][:-len('</section>')] + pnav('guia-7', 'Guia 7 · Claude in Chrome', 'aprender', 'Aprender sozinho') + '</section>'
 # identidade 7 e 10.1 (item 9): ícone em cada aba de Skills, antes do texto (hrefs e textos não mudam)
@@ -568,11 +582,11 @@ V.append('<section class="view" id="aprender" data-title="Aprender sozinho"><nav
          '<div class="lbl" id="ap-metodo">Um jeito de praticar</div><ol class="tl big" data-rv>%s</ol><p class="lead2 acc">Você não quebra nada ao perguntar. O único erro é usar a resposta sem conferir.</p>%s'
          '<div class="lbl" id="ap-perguntas">Perguntas para fazer ao Claude</div><p class="lead2">O Claude ensina a usar o próprio Claude. Use as perguntas como exemplo: troque o que está entre [colchetes] e ajuste ao seu caso.</p>@@MUST@@<div class="pgrid light">%s</div></section>'
          # identidade 8.36: um ícone (svg.i, não span: a busca lê o primeiro span) antes do b de cada passo
-         % (ico('bulb', 'i shi'), ''.join('<li id="ap-s-%d">%s<b>%s</b><span>%s</span></li>' % (k, ico(LEARN_ICO[k], 'i api').replace('<svg ', '<svg aria-hidden="true" ', 1), esc(a), esc(b)) for k, (a, b) in enumerate(LEARN)), tipc('Não achou a resposta neste manual? Pergunte direto ao Claude. A resposta dele também precisa de conferência.'), ''.join(pcard(a, b, 'a-%d' % k, dep=DEP_AP.get(k)) for k, (a, b) in enumerate(AP))))
+         % (ico('bulb', 'i shi'), ''.join('<li id="ap-s-%d">%s<b>%s</b><span>%s</span></li>' % (k, ico(LEARN_ICO[k], 'i api').replace('<svg ', '<svg aria-hidden="true" ', 1), esc(a), esc(b)) for k, (a, b) in enumerate(LEARN)), tipc('Não achou a resposta neste manual? Pergunte direto ao Claude. A resposta dele também precisa de conferência.'), ''.join(pcard(a, b, 'a-%d' % k, dep=DEP_AP.get(k), fk=fka(a)) for k, (a, b) in enumerate(AP))))
 # biblioteca
 chips = '<button type="button" class="fc on" data-g="0">Todos</button><button type="button" class="fc fcf" data-g="fav">%s Favoritos</button>' % ico('star', 'i ci') + ''.join('<button type="button" class="fc" data-g="%d">%d · %s</button>' % (i + 1, i + 1, esc(g['short'])) for i, g in enumerate(G)) + '<button type="button" class="fc" data-g="sk">Skills</button><button type="button" class="fc" data-g="ap">Aprender sozinho</button>'
-lib = ''.join(pcard('Guia %d · %s' % (i + 1, a), b, 'l-%d-%d' % (i + 1, k), i + 1, dep=DEP.get((i + 1, a)) and 'Guia %d · %s' % (i + 1, DEP[(i + 1, a)])) for i, g in enumerate(G) for k, (a, b) in enumerate(g['prompts']))
-lib += ''.join(pcard('Skills · ' + a, b, 'l-sk-%d' % k, 'sk') for k, (a, b) in enumerate(sk_prompts)) + ''.join(pcard('Aprender sozinho', b, 'l-ap-%d' % k, 'ap', dep=DEP_AP.get(k)) for k, (a, b) in enumerate(AP))
+lib = ''.join(pcard('Guia %d · %s' % (i + 1, a), b, 'l-%d-%d' % (i + 1, k), i + 1, dep=DEP.get((i + 1, a)) and 'Guia %d · %s' % (i + 1, DEP[(i + 1, a)]), fk=fkg(i + 1, a)) for i, g in enumerate(G) for k, (a, b) in enumerate(g['prompts']))
+lib += ''.join(pcard('Skills · ' + a, b, 'l-sk-%d' % k, 'sk', dep=DEP_SK.get(a) and 'Skills · ' + DEP_SK[a], fk=fks(a)) for k, (a, b) in enumerate(sk_prompts)) + ''.join(pcard('Aprender sozinho', b, 'l-ap-%d' % k, 'ap', dep=DEP_AP.get(k), fk=fka(a)) for k, (a, b) in enumerate(AP))
 V.append('<section class="view" id="prompts" data-title="Exemplos de prompt"><nav class="crumb"><a href="#inicio">Início</a><span>›</span><b>Exemplos de prompt</b></nav>'
          '<div class="sh"><span class="n">%s</span><div><h1 tabindex="-1">Exemplos de prompt</h1><p class="shs">Todos os exemplos de prompt do manual. <span class="mp mp-copy">São exemplos simples, para você se basear: adapte ao seu caso, trocando os [colchetes] e mudando as palavras que precisar.</span> <span class="mp mp-lock">Mantenha sempre os limites, como “Não salve” e “Não apague nenhum arquivo”.</span> <span class="mp mp-star">A estrela guarda o exemplo nos seus favoritos.</span></p></div></div>@@MUST@@'
          '<div class="filt" role="group" aria-label="Filtrar os exemplos">%s</div><p class="cnt" id="cnt" aria-live="polite"></p><div class="pgrid light" id="lib">%s</div>'
