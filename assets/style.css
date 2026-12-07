@@ -3842,15 +3842,17 @@ html[data-theme="dark"] .nav .thm .t-dark{display:inline-flex; align-items:cente
 
 /* ===== DECORAÇÃO CORAL DO TEMA ESCURO =====
    1) Card laranja atrás: o card principal fica por cima e só a ponta de baixo do laranja aparece.
-   2) Fio de luz: arco branco na curva do canto de baixo à direita, com brilho laranja. */
+   2) Fio de luz em desenho: traço branco dentro do card, no canto mais vazio (escolhido pelo JS). */
 @media screen{
 html[data-theme="dark"]{
   --stamp-r: 5px 5px 0 var(--coral-500);    /* laranja atrás, aparece embaixo à direita */
   --stamp-l: -5px 5px 0 var(--coral-500);   /* laranja atrás, aparece embaixo à esquerda */
-  /* fio de luz: arco branco só na curva do canto de baixo à direita, com brilho laranja em volta */
-  --glow: radial-gradient(circle at 100% 100%, #FFFFFF 0, #FFFFFF 20px, rgb(232 164 140 / .9) 28px, rgb(217 119 87 / .45) 40px, rgb(217 119 87 / 0) 56px);
-  --glow-on: radial-gradient(circle at 100% 100%, #FFFFFF 0, #FFFFFF 30px, rgb(232 164 140 / .9) 42px, rgb(217 119 87 / .5) 62px, rgb(217 119 87 / 0) 90px);
-  --glow-sh: 7px 7px 16px -9px rgb(217 119 87 / .75);   /* brilho laranja que escapa pelo canto */
+  /* fio de luz em desenho: traço branco grosso com degradê no sentido da largura:
+     cinza claro na parte de dentro da curva, branco na parte de fora. Um desenho por canto. */
+  --sh-br: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2040%2040'%20fill='none'%3E%3Cg%3E%3Cpath%20d='M33%2011V20A13%2013%200%200%201%2020%2033H11'%20stroke='%23FFFFFF'%20stroke-width='5.6'%20stroke-linecap='round'/%3E%3Cpath%20d='M31%2011V20A11%2011%200%200%201%2020%2031H11'%20stroke='%23BFBFBF'%20stroke-width='1.7'/%3E%3Cpath%20d='M32.3%2011V20A12.3%2012.3%200%200%201%2020%2032.3H11'%20stroke='%23D6D6D6'%20stroke-width='1.2'/%3E%3Cpath%20d='M33.4%2011V20A13.4%2013.4%200%200%201%2020%2033.4H11'%20stroke='%23EAEAEA'%20stroke-width='1.2'/%3E%3Cpath%20d='M34.4%2011V20A14.4%2014.4%200%200%201%2020%2034.4H11'%20stroke='%23F7F7F7'%20stroke-width='1'/%3E%3Ccircle%20cx='33'%20cy='4'%20r='2.6'%20fill='%23FFFFFF'/%3E%3C/g%3E%3C/svg%3E");
+  --sh-bl: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2040%2040'%20fill='none'%3E%3Cg%20transform='translate%2840%200%29%20scale%28-1%201%29'%3E%3Cpath%20d='M33%2011V20A13%2013%200%200%201%2020%2033H11'%20stroke='%23FFFFFF'%20stroke-width='5.6'%20stroke-linecap='round'/%3E%3Cpath%20d='M31%2011V20A11%2011%200%200%201%2020%2031H11'%20stroke='%23BFBFBF'%20stroke-width='1.7'/%3E%3Cpath%20d='M32.3%2011V20A12.3%2012.3%200%200%201%2020%2032.3H11'%20stroke='%23D6D6D6'%20stroke-width='1.2'/%3E%3Cpath%20d='M33.4%2011V20A13.4%2013.4%200%200%201%2020%2033.4H11'%20stroke='%23EAEAEA'%20stroke-width='1.2'/%3E%3Cpath%20d='M34.4%2011V20A14.4%2014.4%200%200%201%2020%2034.4H11'%20stroke='%23F7F7F7'%20stroke-width='1'/%3E%3Ccircle%20cx='33'%20cy='4'%20r='2.6'%20fill='%23FFFFFF'/%3E%3C/g%3E%3C/svg%3E");
+  --sh-tr: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2040%2040'%20fill='none'%3E%3Cg%20transform='translate%280%2040%29%20scale%281%20-1%29'%3E%3Cpath%20d='M33%2011V20A13%2013%200%200%201%2020%2033H11'%20stroke='%23FFFFFF'%20stroke-width='5.6'%20stroke-linecap='round'/%3E%3Cpath%20d='M31%2011V20A11%2011%200%200%201%2020%2031H11'%20stroke='%23BFBFBF'%20stroke-width='1.7'/%3E%3Cpath%20d='M32.3%2011V20A12.3%2012.3%200%200%201%2020%2032.3H11'%20stroke='%23D6D6D6'%20stroke-width='1.2'/%3E%3Cpath%20d='M33.4%2011V20A13.4%2013.4%200%200%201%2020%2033.4H11'%20stroke='%23EAEAEA'%20stroke-width='1.2'/%3E%3Cpath%20d='M34.4%2011V20A14.4%2014.4%200%200%201%2020%2034.4H11'%20stroke='%23F7F7F7'%20stroke-width='1'/%3E%3Ccircle%20cx='33'%20cy='4'%20r='2.6'%20fill='%23FFFFFF'/%3E%3C/g%3E%3C/svg%3E");
+  --sh-tl: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2040%2040'%20fill='none'%3E%3Cg%20transform='translate%2840%2040%29%20scale%28-1%20-1%29'%3E%3Cpath%20d='M33%2011V20A13%2013%200%200%201%2020%2033H11'%20stroke='%23FFFFFF'%20stroke-width='5.6'%20stroke-linecap='round'/%3E%3Cpath%20d='M31%2011V20A11%2011%200%200%201%2020%2031H11'%20stroke='%23BFBFBF'%20stroke-width='1.7'/%3E%3Cpath%20d='M32.3%2011V20A12.3%2012.3%200%200%201%2020%2032.3H11'%20stroke='%23D6D6D6'%20stroke-width='1.2'/%3E%3Cpath%20d='M33.4%2011V20A13.4%2013.4%200%200%201%2020%2033.4H11'%20stroke='%23EAEAEA'%20stroke-width='1.2'/%3E%3Cpath%20d='M34.4%2011V20A14.4%2014.4%200%200%201%2020%2034.4H11'%20stroke='%23F7F7F7'%20stroke-width='1'/%3E%3Ccircle%20cx='33'%20cy='4'%20r='2.6'%20fill='%23FFFFFF'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 /* 1) falas do Claude: balão branco, rabicho branco e laranja atrás */
@@ -3864,35 +3866,33 @@ html[data-theme="dark"] :is(.say-down, .hcl > span, .passos .bubble)::before{--i
 html[data-theme="dark"] :is(.hero, .band){box-shadow:var(--stamp-l)}
 html[data-theme="dark"] :is(.sh, .skhero, .gold, .mel-d, .vsb.good, .anat){box-shadow:var(--stamp-r)}
 
-/* 2) fio de luz nos cards escuros (fundo = superfície) */
+/* 2) fio de luz: o JS marca data-sh com o canto mais vazio do card; sem marca, fica embaixo à direita */
+html[data-theme="dark"] :where(.goal, .rule, .use, .fn, .errc, .skc, .more > a, .pstep, .rcard, .itc, .anat, .xbox, ol.tl.big, .tthumb,
+  .qz, .mel-a, .mel-d, .hero, .sh, .skhero, .band, .pcard){
+  --sh:var(--sh-br); --shp:right 10px bottom 10px; --shs:34px}
+html[data-theme="dark"] [data-sh="tr"]{--sh:var(--sh-tr); --shp:right 10px top 10px}
+html[data-theme="dark"] [data-sh="bl"]{--sh:var(--sh-bl); --shp:left 10px bottom 10px}
+html[data-theme="dark"] [data-sh="tl"]{--sh:var(--sh-tl); --shp:left 10px top 10px}
+html[data-theme="dark"] [data-sh="none"]{--sh:none}
+
+/* cards escuros (fundo = superfície) */
 html[data-theme="dark"] :is(.goal, .rule, .use, .fn:not(:last-child), .errc, .skc, .more > a, .pstep:not(:last-child), .rcard,
   .itc:not(:nth-child(4)), .anat, .xbox, ol.tl.big, .tthumb){
-  border-color:transparent;
-  background:linear-gradient(var(--surface), var(--surface)) padding-box, var(--glow) border-box}
-/* fio de luz nos cards de fundo "papel" */
-html[data-theme="dark"] :is(.qz, .mel-a){border-color:transparent; background:linear-gradient(var(--paper), var(--paper)) padding-box, var(--glow) border-box}
-html[data-theme="dark"] .mel-d{border-color:transparent; background:linear-gradient(var(--paper-2), var(--paper-2)) padding-box, var(--glow) border-box}
+  background:var(--sh) var(--shp) / var(--shs) var(--shs) no-repeat, var(--surface)}
+/* cards de fundo "papel" */
+html[data-theme="dark"] :is(.qz, .mel-a){background:var(--sh) var(--shp) / var(--shs) var(--shs) no-repeat, var(--paper)}
+html[data-theme="dark"] .mel-d{background:var(--sh) var(--shp) / var(--shs) var(--shs) no-repeat, var(--paper-2)}
 /* topo das telas: o fio de luz entra também, junto do laranja atrás */
-html[data-theme="dark"] :is(.hero, .sh, .skhero, .band){border:1.5px solid transparent;
-  background:linear-gradient(var(--paper-2), var(--paper-2)) padding-box, var(--glow) border-box}
-/* cards de prompt (tinta): fio de luz mais forte, porque é o que a pessoa copia */
-html[data-theme="dark"] .pcard{border:1.5px solid transparent;
-  background:linear-gradient(var(--ink), var(--ink)) padding-box, var(--glow) border-box}
+html[data-theme="dark"] :is(.hero, .sh, .skhero, .band){background:var(--sh) var(--shp) / var(--shs) var(--shs) no-repeat, var(--paper-2)}
+/* cards de prompt (tinta) */
+html[data-theme="dark"] .pcard{background:var(--sh) var(--shp) / var(--shs) var(--shs) no-repeat, var(--ink)}
 
-/* ao passar o mouse, o fio de luz acende inteiro */
+/* ao passar o mouse, o fio de luz cresce um pouco */
 @media (hover:hover){
-  html[data-theme="dark"] :is(.goal, .rule, .use, .skc, .more > a, .rcard, .tthumb):hover{
-    background:linear-gradient(var(--surface), var(--surface)) padding-box, var(--glow-on) border-box}
-  html[data-theme="dark"] .pcard:hover{background:linear-gradient(var(--ink), var(--ink)) padding-box, var(--glow-on) border-box}
+  html[data-theme="dark"] :is(.goal, .rule, .use, .skc, .more > a, .rcard, .tthumb, .pcard):hover{--shs:40px}
 }
 
 /* títulos de seção: um traço coral embaixo da estrela, para marcar onde cada parte começa */
 html[data-theme="dark"] .lbl{text-decoration:underline 2px var(--coral-500); text-underline-offset:.32em; text-decoration-skip-ink:none}
-}
-
-/* brilho laranja saindo do canto aceso (cards sem o laranja atrás) */
-@media screen{
-html[data-theme="dark"] :is(.goal, .rule, .use, .fn:not(:last-child), .errc, .skc, .more > a, .pstep:not(:last-child), .rcard,
-  .itc:not(:nth-child(4)), .xbox, ol.tl.big, .tthumb, .qz, .mel-a, .pcard){box-shadow:var(--sh-1), var(--glow-sh)}
 }
 

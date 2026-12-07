@@ -358,3 +358,71 @@
   window.addEventListener('hashchange', function () { setTimeout(net, 1500); });
   window.addEventListener('beforeprint', function () { els.forEach(function (el) { el.classList.add('in'); }); });
 })();
+
+/* Fio de luz (tema escuro): cada card recebe data-sh = canto mais vazio (br, tr, bl, tl).
+   Mede onde há texto, botão, ícone ou caixa dentro do card e escolhe o canto com menos coisa. */
+(function () {
+  var SEL = '.goal,.rule,.use,.fn,.errc,.skc,.more>a,.pstep,.rcard,.itc,.anat,.xbox,ol.tl.big,.tthumb,.qz,.mel-a,.mel-d,.hero,.sh,.skhero,.band,.pcard';
+  var Q = 46, Q2 = 120, Q3 = 260, PAD = 6, ORDER = ['br', 'tr', 'bl', 'tl'];
+  function boxes(el) {
+    var out = [], w = document.createTreeWalker(el, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT), n, rg = document.createRange();
+    while ((n = w.nextNode())) {
+      if (n.nodeType === 3) {
+        if (!n.nodeValue.trim()) continue;
+        rg.selectNodeContents(n);
+        Array.prototype.push.apply(out, rg.getClientRects());
+      } else {
+        var cs = getComputedStyle(n);
+        if (cs.display === 'none' || cs.visibility === 'hidden') { continue; }
+        var b = n.getBoundingClientRect();
+        if (/^(IMG|SVG|svg|BUTTON|INPUT|TEXTAREA|VIDEO|CANVAS)$/.test(n.tagName) ||
+            (cs.backgroundColor !== 'rgba(0, 0, 0, 0)' && cs.backgroundColor !== 'transparent') ||
+            cs.backgroundImage !== 'none') {
+          out.push(b);
+        } else {
+          /* só borda (ex.: linha divisória): conta só a linha, não a caixa inteira */
+          var t = parseFloat(cs.borderTopWidth), bo = parseFloat(cs.borderBottomWidth), l = parseFloat(cs.borderLeftWidth), r = parseFloat(cs.borderRightWidth);
+          if (t > 0 && bo > 0 && l > 0 && r > 0) out.push(b);
+          else {
+            if (t > 0) out.push({ left: b.left, right: b.right, top: b.top, bottom: b.top + t });
+            if (bo > 0) out.push({ left: b.left, right: b.right, top: b.bottom - bo, bottom: b.bottom });
+            if (l > 0) out.push({ left: b.left, right: b.left + l, top: b.top, bottom: b.bottom });
+            if (r > 0) out.push({ left: b.right - r, right: b.right, top: b.top, bottom: b.bottom });
+          }
+        }
+      }
+    }
+    return out;
+  }
+  function area(bx, k, q) {
+    var x = k.charAt(1) === 'r' ? R.right - PAD - q : R.left + PAD, y = k.charAt(0) === 'b' ? R.bottom - PAD - q : R.top + PAD, s = 0;
+    bx.forEach(function (b) {
+      var ow = Math.min(x + q, b.right) - Math.max(x, b.left), oh = Math.min(y + q, b.bottom) - Math.max(y, b.top);
+      if (ow > 0 && oh > 0) s += ow * oh;
+    });
+    return s;
+  }
+  var R;
+  function pick(el) {
+    var r = R = el.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    var bx = boxes(el), best = 'br', min = null;
+    /* compara o canto de perto, depois uma área média e uma grande em volta (desempate) */
+    ORDER.forEach(function (k) {
+      var s = [area(bx, k, Q), area(bx, k, Q2), area(bx, k, Q3)];
+      for (var i = 0; i < 3 && min; i++) { if (s[i] < min[i] - 1) break; if (s[i] > min[i] + 1) return; }
+      if (min && i === 3) return;
+      min = s; best = k;
+    });
+    /* nenhum canto livre: sem fio de luz, para não ficar em cima do conteúdo */
+    el.setAttribute('data-sh', min && min[0] > 150 ? 'none' : best);
+  }
+  var t;
+  function run() { clearTimeout(t); t = setTimeout(function () { document.querySelectorAll(SEL).forEach(pick); }, 80); }
+  window.addEventListener('load', run);
+  window.addEventListener('hashchange', run);
+  window.addEventListener('resize', run);
+  document.addEventListener('click', run);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(run);
+  run();
+})();
