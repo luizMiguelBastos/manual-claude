@@ -12,7 +12,7 @@
   86%{opacity:1; transform:scale(.8)}
   100%{opacity:1; transform:none}
 }
-@keyframes pp-thot{to{background:var(--ink); border-color:var(--ink); color:var(--text-inv-1); transform:scale(1.03); box-shadow:var(--sh-2); --tnum:var(--g-mid)}}
+@keyframes pp-thot{to{background:var(--ink); border-color:var(--ink-fg); color:var(--text-inv-1); transform:scale(1.03); box-shadow:var(--sh-2); --tnum:var(--g-mid)}}
 @keyframes pp-ttab{0%, 100%{background:transparent; color:var(--text-2)} 30%, 70%{background:var(--ink); color:var(--text-inv-1)}}
 @keyframes pp-tck{to{background:var(--coral-500); color:var(--ink); transform:scale(1.06); --tdot:var(--ink); --tdotr:var(--coral-500)}}
 @keyframes pp-tstar{50%{transform:scale(1.3) rotate(-10deg)} 100%{background:var(--coral-500); border-color:var(--coral-500); color:var(--ink); transform:none}}
@@ -70,7 +70,7 @@
   /* ===================================================================
      TELA DAS CENAS: papel com grade de pontos no canto
      =================================================================== */
-  #tour .tstage{--focus:var(--ink); --focus-gap:var(--paper);   /* foco escuro sobre o papel (o diálogo usa o anel marfim) */
+  #tour .tstage{--focus:var(--ink-fg); --focus-gap:var(--paper);   /* foco escuro sobre o papel (o diálogo usa o anel marfim) */
     position:relative; flex:1 1 auto; min-height:0; aspect-ratio:16 / 9; isolation:isolate; overflow:hidden;
     background:var(--paper); color:var(--text-1)}
   #tour .tstage::before{content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
@@ -84,10 +84,10 @@
   #tour .tmasc{width:8em; width:round(down, 8em, 18px)}   /* largura múltipla de 18 px: pixels nítidos */
   #tour .tmasc svg{fill:var(--coral-500); shape-rendering:crispEdges}
   #tour .tsay{flex:1 1 auto; min-width:0; max-width:none; margin:0 0 .5em; padding:.95em 1.35em;
-    border:2px solid var(--ink); border-radius:4px; background:var(--surface); color:var(--text-1);
-    box-shadow:.22em .22em 0 var(--ink); font:400 1em/1.4 var(--font-text)}
+    border:2px solid var(--ink-fg); border-radius:4px; background:var(--surface); color:var(--text-1);
+    box-shadow:.22em .22em 0 var(--ink-fg); font:400 1em/1.4 var(--font-text)}
   #tour .tsay::before{left:calc(-.4em - 2px); bottom:.8em; width:.4em; height:.4em;
-    box-shadow:-.4em .4em 0 var(--ink), -.8em .8em 0 var(--ink)}
+    box-shadow:-.4em .4em 0 var(--ink-fg), -.8em .8em 0 var(--ink-fg)}
   #tour .tsay p{margin:0; font:500 1.4em/1.42 var(--font-text); color:var(--text-1); text-wrap:pretty}
   /* cena 9: um mascote só (o grande, na cena); a fala fica centrada, sem cauda */
   #tour .tstage.last .tmasc{display:none}
@@ -138,7 +138,7 @@
   /* selo Obrigatório (único texto em caixa alta), versão sobre coral */
   #tour .tgs em{position:absolute; right:.9em; top:0; transform:translateY(-55%); display:inline-flex; align-items:center; gap:.4em;
     padding:.2em .6em .2em .5em; border-radius:var(--r-xs); font:600 .9em/1.2 var(--font-text); font-style:normal;
-    letter-spacing:var(--tr-seal); text-transform:uppercase; color:var(--ink); background:var(--coral-50); border:2px solid var(--ink);
+    letter-spacing:var(--tr-seal); text-transform:uppercase; color:var(--ink); background:var(--coral-50); border:2px solid var(--ink-fg);
     box-shadow:0 0 0 2px var(--coral-500), 0 0 0 3.5px var(--ink)}
   #tour .tgs em::before{content:""; flex:none; width:.95em; height:.95em; background:currentColor;
     -webkit-mask:var(--ico-shield) center/contain no-repeat; mask:var(--ico-shield) center/contain no-repeat}
@@ -155,7 +155,7 @@
   /* cursor em seta, com sombra; para à direita do card, sem cobrir o texto */
   #tour .tcur{position:absolute; right:2.6em; top:1.6em; z-index:2; width:2.3em; height:2.3em; border:0; opacity:0; filter:none;
     transform-origin:20% 10%; animation:pp-tcur 1.5s .55s var(--ease-out) both}
-  #tour .tcur svg{display:block; width:100%; height:100%; fill:var(--ink); stroke:var(--surface); stroke-width:1.4; stroke-linejoin:round;
+  #tour .tcur svg{display:block; width:100%; height:100%; fill:var(--ink-fg); stroke:var(--surface); stroke-width:1.4; stroke-linejoin:round;
     filter:drop-shadow(0 .12em .18em rgb(20 20 19 / .35))}
   #tour .tar.big{font-size:3em; color:var(--coral-600)}
   #tour .tband{position:relative; flex:1.05 1 0; min-width:0; display:flex; flex-direction:column; align-items:flex-start; gap:.75em;
@@ -207,10 +207,10 @@
   /* --- cena 7: busca (campo do site) e resultados com ponto de tipo --- */
   #tour .t7{display:flex; flex-direction:column; gap:.6em; max-width:40em; margin:0 auto}
   #tour .tfield{position:relative; display:flex; align-items:center; min-height:3.3em; margin-bottom:.35em; padding:0 1.3em 0 3em;
-    border:2px solid var(--ink); border-radius:var(--r-pill); background:var(--surface); box-shadow:0 0 0 .3em var(--coral-100), var(--sh-1); font-size:1em}
+    border:2px solid var(--ink-fg); border-radius:var(--r-pill); background:var(--surface); box-shadow:0 0 0 .3em var(--coral-100), var(--sh-1); font-size:1em}
   #tour .tfield::before{content:""; position:absolute; left:1.15em; top:50%; width:1.3em; height:1.3em; margin-top:-.65em; background:var(--text-2);
     -webkit-mask:var(--tv-ico-search) center/contain no-repeat; mask:var(--tv-ico-search) center/contain no-repeat}
-  #tour .tfield .ttype{font:400 1.5em/1.3 var(--font-text); --tw:3.86em; border-right:.08em solid var(--ink); padding-right:.06em;
+  #tour .tfield .ttype{font:400 1.5em/1.3 var(--font-text); --tw:3.86em; border-right:.08em solid var(--ink-fg); padding-right:.06em;
     animation:pp-ttype 1.2s steps(8) .8s both}
   #tour .tres{--k:var(--k-secao); display:flex; flex-direction:column; align-items:flex-start; gap:.3em; padding:.62em 1.05em;
     border:2px solid var(--line); border-left-width:1px; border-radius:.85em; background:var(--surface); box-shadow:var(--sh-1);

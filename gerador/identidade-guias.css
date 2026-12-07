@@ -74,7 +74,7 @@
 .fn .ft{min-height:0; margin:0; font:600 var(--fs-md)/1.3 var(--font-text); color:var(--text-1); text-wrap:balance}
 .fn .fd{margin:0; font:400 var(--fs-base)/1.5 var(--font-text); color:var(--text-2); text-wrap:pretty}
 /* última etapa: tinta + carimbo ("você confere"); bloco de ícone preenchido de coral */
-.flow .fn:last-child{background:var(--ink); border-color:var(--ink); color:var(--text-inv-1); box-shadow:var(--sh-stamp)}
+.flow .fn:last-child{background:var(--ink); border-color:var(--ink-fg); color:var(--text-inv-1); box-shadow:var(--sh-stamp)}
 .flow .fn:last-child .fs{color:var(--coral-300)}
 .flow .fn:last-child .ft{color:var(--text-inv-1)}
 .flow .fn:last-child .fd{color:var(--text-inv-2)}
@@ -273,7 +273,7 @@ ul.plain li::before{content:""; position:absolute; left:2px; top:.62em; width:7p
    quando o .okd deixa de estar oculto: a animação reinicia ao sair de display:none. Não roda no reset.
    =================================================================== */
 .g2.ce{display:flex; flex-direction:column; align-items:stretch; gap:var(--block); margin-top:var(--section)}
-.okc{position:relative; display:block; margin:0 4px 0 0; padding:var(--s-7); border:2px solid var(--ink); border-radius:var(--r-md);
+.okc{position:relative; display:block; margin:0 4px 0 0; padding:var(--s-7); border:2px solid var(--ink-fg); border-radius:var(--r-md);
   background:var(--surface); box-shadow:var(--sh-stamp)}
 /* canto em escada de pixels */
 .okc::after{content:""; position:absolute; top:12px; right:12px; width:15px; height:15px; pointer-events:none;

@@ -194,7 +194,7 @@ footer a.ftermo:focus-visible{outline:3px solid var(--coral-500); outline-offset
 /* ===== DEIXE ESTE PROMPT MELHOR (antes e depois) ===== */
 .melhor{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:0 0 8px}
 @media (max-width:760px){ .melhor{grid-template-columns:1fr} }
-.mel{border:2px solid var(--ink); border-radius:16px; padding:16px 18px; background:var(--paper)}
+.mel{border:2px solid var(--ink-fg); border-radius:16px; padding:16px 18px; background:var(--paper)}
 .mel-d{background:var(--paper-2)}
 .mel .mt{display:inline-block; margin-bottom:8px; padding:2px 10px; border-radius:var(--r-pill); font:700 var(--fs-xs)/1.4 var(--font-text); background:var(--paper-3); color:var(--text-2)}
 .mel-d .mt{background:var(--coral-600); color:#fff}
@@ -210,7 +210,7 @@ footer a.ftermo:focus-visible{outline:3px solid var(--coral-500); outline-offset
 
 /* ===== QUAL PROMPT É MELHOR? ===== */
 .quiz{display:grid; gap:16px; margin:0 0 8px}
-.qz{border:2px solid var(--ink); border-radius:16px; padding:16px 18px; background:var(--paper)}
+.qz{border:2px solid var(--ink-fg); border-radius:16px; padding:16px 18px; background:var(--paper)}
 .qz .qt{margin:0 0 10px; font:600 16px/1.5 var(--font-text); color:var(--text-1)}
 .qz .qos{display:grid; grid-template-columns:1fr 1fr; gap:12px}
 @media (max-width:760px){ .qz .qos{grid-template-columns:1fr} }
@@ -219,8 +219,8 @@ footer a.ftermo:focus-visible{outline:3px solid var(--coral-500); outline-offset
 @media (hover:hover){ .qz:not(.done) .qo:hover{border-color:var(--coral-300)} }
 .qo:focus-visible{outline:3px solid var(--coral-500); outline-offset:2px}
 .qo:disabled{cursor:default}
-.qo.ok{border-color:#5E7D4A; background:#EEF2E6}
-.qo.ok .ql{background:#5E7D4A; color:#fff}
+.qo.ok{border-color:var(--ok-500); background:var(--ok-50)}
+.qo.ok .ql{background:var(--ok-500); color:#fff}
 .qo.no{border-color:var(--coral-600); background:var(--coral-50)}
 .qo.no .ql{background:var(--coral-600); color:#fff}
 .qz .qw{margin:12px 0 0; font:400 15px/1.5 var(--font-text); color:var(--text-2)}

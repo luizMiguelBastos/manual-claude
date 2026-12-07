@@ -1123,6 +1123,7 @@ body::before { transform: scaleX(0); }
   --ink:          #141413;  /* superfície "tinta" e texto 1 */
   --ink-2:        #24221F;  /* caixa interna sobre tinta (balão do prompt) */
   --ink-3:        #3A3833;  /* divisória e hover sobre tinta */
+  --ink-fg:       var(--ink); /* tinta como linha, contorno e foco (no tema escuro vira clara) */
 
   /* texto: 3 níveis no claro, 3 no escuro */
   --text-1: #141413;  --text-2: #3D3A35;  --text-3: #6B675E;
@@ -1210,11 +1211,11 @@ body::before { transform: scaleX(0); }
   --sh-2: 0 2px 4px rgb(74 52 30 / .08), 0 16px 30px -12px rgb(74 52 30 / .30);
   --sh-3: 0 4px 8px rgb(74 52 30 / .08), 0 28px 54px -18px rgb(74 52 30 / .40);
   --sh-stamp: 4px 4px 0 var(--coral-500);  /* assinatura "você confere" */
-  --sh-pixel: 3px 3px 0 var(--ink);        /* assinatura "o Claude fala" */
+  --sh-pixel: 3px 3px 0 var(--ink-fg);        /* assinatura "o Claude fala" */
   --elev: 0 0 #0000;                       /* sombra atual do componente (ver 5). Nunca "none": entra numa lista no foco */
 
   /* ===== FOCO ===== */
-  --focus: var(--ink);        /* anel */
+  --focus:var(--ink-fg);        /* anel */
   --focus-gap: var(--paper);  /* preenchimento do vão entre o elemento e o anel */
 
   /* ===== MOVIMENTO ===== */
@@ -1322,7 +1323,7 @@ body::before{height:3px; background:var(--coral-500)}   /* barra de leitura: man
 .skip{position:fixed; left:16px; top:16px; z-index:100; min-height:44px; display:inline-flex; align-items:center;
   padding:0 var(--s-5); border-radius:var(--r-pill); background:var(--ink); color:var(--text-inv-1);
   font:600 var(--fs-sm)/1 var(--font-text); text-decoration:none; transform:translateY(-200%)}
-.skip:focus, .skip:focus-visible{transform:none; --focus:var(--ink)}
+.skip:focus, .skip:focus-visible{transform:none; --focus:var(--ink-fg)}
 
 
 /* ===================================================================
@@ -1577,7 +1578,7 @@ body::before{height:3px; background:var(--coral-500)}   /* barra de leitura: man
 :where(.fc, .kf, .sg) svg.i{width:18px; height:18px; flex:none}
 @media (hover:hover){ :where(.fc, .kf, .sg):hover{border-color:var(--text-1); background:var(--surface-sunk)} }
 :where(.fc, .kf, .sg):active{transform:translateY(1px)}
-:where(.fc, .kf).on, :where(.fc, .kf)[aria-pressed="true"]{background:var(--ink); border-color:var(--ink); color:var(--text-inv-1)}
+:where(.fc, .kf).on, :where(.fc, .kf)[aria-pressed="true"]{background:var(--ink); border-color:var(--ink-fg); color:var(--text-inv-1)}
 .fc[data-g]::before{content:""; flex:none; width:10px; height:10px; border-radius:3px; background:var(--g-mid)}
 .fc[data-g="0"]::before, .fcf::before{display:none}
 .fcf svg{color:var(--coral-600)}
@@ -1629,7 +1630,7 @@ body::before{height:3px; background:var(--coral-500)}   /* barra de leitura: man
 .ob::before{content:""; flex:none; width:12px; height:12px; background:currentColor;
   -webkit-mask:var(--ico-shield) center/contain no-repeat; mask:var(--ico-shield) center/contain no-repeat}
 :where(.mustbar, li.must) .ob{color:var(--coral-300); background:var(--ink); box-shadow:0 0 0 2px var(--ink), 0 0 0 3.5px currentColor}
-.gold .gs.g2 .ob{color:var(--ink); background:var(--coral-50); border-color:var(--ink); box-shadow:0 0 0 2px var(--coral-500), 0 0 0 3.5px var(--ink)}
+.gold .gs.g2 .ob{color:var(--ink); background:var(--coral-50); border-color:var(--ink-fg); box-shadow:0 0 0 2px var(--coral-500), 0 0 0 3.5px var(--ink)}
 
 /* barra Obrigatório: tinta + carimbo */
 .mustbar{display:flex; align-items:center; gap:var(--s-4); max-width:none; margin:0 0 var(--block); padding:var(--s-5) var(--s-6);
@@ -1644,13 +1645,13 @@ body::before{height:3px; background:var(--coral-500)}   /* barra de leitura: man
    Balão branco com borda tinta de 2 px, sombra pixel e cauda em escada (3 pixels de 6 px).
    =================================================================== */
 :where(.bubble, .hcl > span, .ttb, .tsay, .empty p){position:relative; max-width:560px; margin:0; padding:var(--s-4) var(--s-5);
-  background:var(--surface); color:var(--text-1); border:2px solid var(--ink); border-radius:4px; box-shadow:var(--sh-pixel);
+  background:var(--surface); color:var(--text-1); border:2px solid var(--ink-fg); border-radius:4px; box-shadow:var(--sh-pixel);
   font:400 var(--fs-base)/1.55 var(--font-text); transform:none}
 /* cauda apontando para o mascote à esquerda */
 :where(.bubble, .hcl > span, .ttb, .tsay, .empty p)::before{content:""; position:absolute; left:-10px; bottom:10px; width:6px; height:6px;
-  border:0; background:var(--ink); box-shadow:-6px 6px 0 var(--ink), -12px 12px 0 var(--ink)}
+  border:0; background:var(--ink-fg); box-shadow:-6px 6px 0 var(--ink-fg), -12px 12px 0 var(--ink-fg)}
 /* variante cauda para baixo (mascote embaixo do balão) */
-.say-down::before, .hcl > span::before, .passos .bubble::before{left:22px; bottom:-10px; box-shadow:-6px 6px 0 var(--ink), -12px 12px 0 var(--ink)}
+.say-down::before, .hcl > span::before, .passos .bubble::before{left:22px; bottom:-10px; box-shadow:-6px 6px 0 var(--ink-fg), -12px 12px 0 var(--ink-fg)}
 /* o vídeo escala a fonte pela tela (fit no tour.js): o balão dele herda o tamanho */
 .tsay{font-size:inherit}
 .bubble b{display:flex; align-items:center; gap:6px; margin-bottom:var(--s-1);
@@ -1712,7 +1713,7 @@ body::before{height:3px; background:var(--coral-500)}   /* barra de leitura: man
 .pn2 small{display:block; font:500 var(--fs-xs)/1.3 var(--font-text); color:var(--text-2); text-transform:none; letter-spacing:0}
 .pn2 > svg.ci{flex:none; width:36px; height:36px; padding:9px; border-radius:50%; background:var(--paper-3); color:var(--text-1); stroke-width:2.2;
   transition:transform var(--t-2) var(--ease-out), background-color var(--t-2)}
-.pn2.nx{justify-content:flex-end; text-align:right; background:var(--surface); border-color:var(--ink); box-shadow:var(--elev)}
+.pn2.nx{justify-content:flex-end; text-align:right; background:var(--surface); border-color:var(--ink-fg); box-shadow:var(--elev)}
 .pn2.nx > svg.ci{background:var(--coral-500); color:var(--ink)}
 @media (hover:hover){
   .pn2:hover{transform:translateY(-2px); border-color:var(--text-1); background:var(--surface)}
@@ -1831,7 +1832,7 @@ footer span:last-child{margin-left:auto; padding:4px 12px; border-radius:var(--r
 
 /* busca do topo: pílula de 56 px, botão tinta "Buscar" (no celular só a lupa) */
 .hs{grid-area:form; position:relative; z-index:1; display:flex; flex-wrap:nowrap; align-items:center; gap:var(--s-2); max-width:none; min-height:56px;
-  margin:0; padding:6px 6px 6px var(--s-4); border:2px solid var(--ink); border-radius:var(--r-pill); background:var(--surface);
+  margin:0; padding:6px 6px 6px var(--s-4); border:2px solid var(--ink-fg); border-radius:var(--r-pill); background:var(--surface);
   box-shadow:var(--sh-2); transition:box-shadow var(--t-2) var(--ease-out)}
 .hs svg.hsi{width:20px; height:20px; flex:none; margin:0; color:var(--text-2)}
 .hs input{flex:1 1 0; min-width:0; height:44px; margin:0; padding:0; border:0; outline:0; background:transparent;
@@ -2081,7 +2082,7 @@ footer span:last-child{margin-left:auto; padding:4px 12px; border-radius:var(--r
 .pstep .pn{position:absolute; top:var(--s-4); right:var(--s-4); display:grid; place-items:center; width:28px; height:28px; margin:0; border-radius:50%;
   background:var(--paper-2); color:var(--text-1); font:600 var(--fs-sm)/1 var(--font-display); font-variant-numeric:lining-nums; text-align:center}
 .pstep > .bd{margin-bottom:var(--s-1)}
-.pstep:last-child{background:var(--ink); border-color:var(--ink); color:var(--text-inv-1); font-weight:600; box-shadow:var(--sh-stamp)}   /* passo 4: você confere */
+.pstep:last-child{background:var(--ink); border-color:var(--ink-fg); color:var(--text-inv-1); font-weight:600; box-shadow:var(--sh-stamp)}   /* passo 4: você confere */
 .pstep:last-child .pn{background:var(--coral-500); color:var(--ink)}
 .pstep:last-child > .bd{--g-tint:var(--ink-3); --g-mid:var(--coral-500); --g-deep:var(--coral-300)}
 .rv .path.rvx:not(.in) > .pstep::before{--draw:0}
@@ -2220,7 +2221,7 @@ footer span:last-child{margin-left:auto; padding:4px 12px; border-radius:var(--r
 .fn .ft{min-height:0; margin:0; font:600 var(--fs-md)/1.3 var(--font-text); color:var(--text-1); text-wrap:balance}
 .fn .fd{margin:0; font:400 var(--fs-base)/1.5 var(--font-text); color:var(--text-2); text-wrap:pretty}
 /* última etapa: tinta + carimbo ("você confere"); bloco de ícone preenchido de coral */
-.flow .fn:last-child{background:var(--ink); border-color:var(--ink); color:var(--text-inv-1); box-shadow:var(--sh-stamp)}
+.flow .fn:last-child{background:var(--ink); border-color:var(--ink-fg); color:var(--text-inv-1); box-shadow:var(--sh-stamp)}
 .flow .fn:last-child .fs{color:var(--coral-300)}
 .flow .fn:last-child .ft{color:var(--text-inv-1)}
 .flow .fn:last-child .fd{color:var(--text-inv-2)}
@@ -2419,7 +2420,7 @@ ul.plain li::before{content:""; position:absolute; left:2px; top:.62em; width:7p
    quando o .okd deixa de estar oculto: a animação reinicia ao sair de display:none. Não roda no reset.
    =================================================================== */
 .g2.ce{display:flex; flex-direction:column; align-items:stretch; gap:var(--block); margin-top:var(--section)}
-.okc{position:relative; display:block; margin:0 4px 0 0; padding:var(--s-7); border:2px solid var(--ink); border-radius:var(--r-md);
+.okc{position:relative; display:block; margin:0 4px 0 0; padding:var(--s-7); border:2px solid var(--ink-fg); border-radius:var(--r-md);
   background:var(--surface); box-shadow:var(--sh-stamp)}
 /* canto em escada de pixels */
 .okc::after{content:""; position:absolute; top:12px; right:12px; width:15px; height:15px; pointer-events:none;
@@ -2772,7 +2773,7 @@ ol.rules{list-style:none; margin:0; padding:0}
   background:var(--coral-500); -webkit-mask:var(--ico-right) center/contain no-repeat; mask:var(--ico-right) center/contain no-repeat; transform:rotate(-90deg); pointer-events:none}
 /* item 4: "você confere" (tinta + carimbo) */
 .itc:nth-child(4){grid-column:1 / -1; flex-direction:row; align-items:center; gap:var(--s-4); margin-right:4px; padding:var(--s-5) var(--s-6);
-  background:var(--ink); border-color:var(--ink); color:var(--text-inv-1); box-shadow:var(--sh-stamp)}
+  background:var(--ink); border-color:var(--ink-fg); color:var(--text-inv-1); box-shadow:var(--sh-stamp)}
 .itc:nth-child(4) .pn{background:var(--coral-500); border-color:var(--coral-500); color:var(--ink)}
 .itc:nth-child(4) b{color:var(--text-inv-1)}
 .itc:nth-child(4) > div{color:var(--text-inv-2)}
@@ -2925,7 +2926,7 @@ ol.rules{list-style:none; margin:0; padding:0}
 
 /* campo em pílula: o anel de foco fica no contêiner (identidade-fim.css) */
 .sfield{grid-area:f; display:flex; align-items:center; gap:var(--s-3); min-height:56px; margin-top:var(--s-7); padding:0 6px 0 var(--s-5);
-  border:2px solid var(--ink); border-radius:var(--r-pill); background:var(--surface); box-shadow:var(--sh-2);
+  border:2px solid var(--ink-fg); border-radius:var(--r-pill); background:var(--surface); box-shadow:var(--sh-2);
   transition:box-shadow var(--t-2) var(--ease-out)}
 .sfield:focus-within{box-shadow:var(--sh-2)}   /* sai o halo coral do legado */
 @media (hover:hover){ .sfield:hover{box-shadow:var(--sh-3)} }
@@ -3042,7 +3043,7 @@ ol.rules{list-style:none; margin:0; padding:0}
 .empty p{max-width:440px; text-align:left; font-size:var(--fs-read)}
 .empty p b{font-weight:600}
 /* cauda para cima, apontando para o mascote */
-.empty p::before{left:calc(50% - 15px); bottom:auto; top:-10px; box-shadow:6px -6px 0 var(--ink), 12px -12px 0 var(--ink)}
+.empty p::before{left:calc(50% - 15px); bottom:auto; top:-10px; box-shadow:6px -6px 0 var(--ink-fg), 12px -12px 0 var(--ink-fg)}
 /* ao aparecer: o balão sobe e o mascote pula uma vez */
 .empty:not([hidden]) > svg.clawd{animation:pp-hop 600ms steps(4) 120ms 1}
 .empty:not([hidden]) p{animation:pp-rise var(--t-3) var(--ease-out) backwards}
@@ -3141,7 +3142,7 @@ ol.rules{list-style:none; margin:0; padding:0}
   86%{opacity:1; transform:scale(.8)}
   100%{opacity:1; transform:none}
 }
-@keyframes pp-thot{to{background:var(--ink); border-color:var(--ink); color:var(--text-inv-1); transform:scale(1.03); box-shadow:var(--sh-2); --tnum:var(--g-mid)}}
+@keyframes pp-thot{to{background:var(--ink); border-color:var(--ink-fg); color:var(--text-inv-1); transform:scale(1.03); box-shadow:var(--sh-2); --tnum:var(--g-mid)}}
 @keyframes pp-ttab{0%, 100%{background:transparent; color:var(--text-2)} 30%, 70%{background:var(--ink); color:var(--text-inv-1)}}
 @keyframes pp-tck{to{background:var(--coral-500); color:var(--ink); transform:scale(1.06); --tdot:var(--ink); --tdotr:var(--coral-500)}}
 @keyframes pp-tstar{50%{transform:scale(1.3) rotate(-10deg)} 100%{background:var(--coral-500); border-color:var(--coral-500); color:var(--ink); transform:none}}
@@ -3199,7 +3200,7 @@ ol.rules{list-style:none; margin:0; padding:0}
   /* ===================================================================
      TELA DAS CENAS: papel com grade de pontos no canto
      =================================================================== */
-  #tour .tstage{--focus:var(--ink); --focus-gap:var(--paper);   /* foco escuro sobre o papel (o diálogo usa o anel marfim) */
+  #tour .tstage{--focus:var(--ink-fg); --focus-gap:var(--paper);   /* foco escuro sobre o papel (o diálogo usa o anel marfim) */
     position:relative; flex:1 1 auto; min-height:0; aspect-ratio:16 / 9; isolation:isolate; overflow:hidden;
     background:var(--paper); color:var(--text-1)}
   #tour .tstage::before{content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
@@ -3213,10 +3214,10 @@ ol.rules{list-style:none; margin:0; padding:0}
   #tour .tmasc{width:8em; width:round(down, 8em, 18px)}   /* largura múltipla de 18 px: pixels nítidos */
   #tour .tmasc svg{fill:var(--coral-500); shape-rendering:crispEdges}
   #tour .tsay{flex:1 1 auto; min-width:0; max-width:none; margin:0 0 .5em; padding:.95em 1.35em;
-    border:2px solid var(--ink); border-radius:4px; background:var(--surface); color:var(--text-1);
-    box-shadow:.22em .22em 0 var(--ink); font:400 1em/1.4 var(--font-text)}
+    border:2px solid var(--ink-fg); border-radius:4px; background:var(--surface); color:var(--text-1);
+    box-shadow:.22em .22em 0 var(--ink-fg); font:400 1em/1.4 var(--font-text)}
   #tour .tsay::before{left:calc(-.4em - 2px); bottom:.8em; width:.4em; height:.4em;
-    box-shadow:-.4em .4em 0 var(--ink), -.8em .8em 0 var(--ink)}
+    box-shadow:-.4em .4em 0 var(--ink-fg), -.8em .8em 0 var(--ink-fg)}
   #tour .tsay p{margin:0; font:500 1.4em/1.42 var(--font-text); color:var(--text-1); text-wrap:pretty}
   /* cena 9: um mascote só (o grande, na cena); a fala fica centrada, sem cauda */
   #tour .tstage.last .tmasc{display:none}
@@ -3267,7 +3268,7 @@ ol.rules{list-style:none; margin:0; padding:0}
   /* selo Obrigatório (único texto em caixa alta), versão sobre coral */
   #tour .tgs em{position:absolute; right:.9em; top:0; transform:translateY(-55%); display:inline-flex; align-items:center; gap:.4em;
     padding:.2em .6em .2em .5em; border-radius:var(--r-xs); font:600 .9em/1.2 var(--font-text); font-style:normal;
-    letter-spacing:var(--tr-seal); text-transform:uppercase; color:var(--ink); background:var(--coral-50); border:2px solid var(--ink);
+    letter-spacing:var(--tr-seal); text-transform:uppercase; color:var(--ink); background:var(--coral-50); border:2px solid var(--ink-fg);
     box-shadow:0 0 0 2px var(--coral-500), 0 0 0 3.5px var(--ink)}
   #tour .tgs em::before{content:""; flex:none; width:.95em; height:.95em; background:currentColor;
     -webkit-mask:var(--ico-shield) center/contain no-repeat; mask:var(--ico-shield) center/contain no-repeat}
@@ -3284,7 +3285,7 @@ ol.rules{list-style:none; margin:0; padding:0}
   /* cursor em seta, com sombra; para à direita do card, sem cobrir o texto */
   #tour .tcur{position:absolute; right:2.6em; top:1.6em; z-index:2; width:2.3em; height:2.3em; border:0; opacity:0; filter:none;
     transform-origin:20% 10%; animation:pp-tcur 1.5s .55s var(--ease-out) both}
-  #tour .tcur svg{display:block; width:100%; height:100%; fill:var(--ink); stroke:var(--surface); stroke-width:1.4; stroke-linejoin:round;
+  #tour .tcur svg{display:block; width:100%; height:100%; fill:var(--ink-fg); stroke:var(--surface); stroke-width:1.4; stroke-linejoin:round;
     filter:drop-shadow(0 .12em .18em rgb(20 20 19 / .35))}
   #tour .tar.big{font-size:3em; color:var(--coral-600)}
   #tour .tband{position:relative; flex:1.05 1 0; min-width:0; display:flex; flex-direction:column; align-items:flex-start; gap:.75em;
@@ -3336,10 +3337,10 @@ ol.rules{list-style:none; margin:0; padding:0}
   /* --- cena 7: busca (campo do site) e resultados com ponto de tipo --- */
   #tour .t7{display:flex; flex-direction:column; gap:.6em; max-width:40em; margin:0 auto}
   #tour .tfield{position:relative; display:flex; align-items:center; min-height:3.3em; margin-bottom:.35em; padding:0 1.3em 0 3em;
-    border:2px solid var(--ink); border-radius:var(--r-pill); background:var(--surface); box-shadow:0 0 0 .3em var(--coral-100), var(--sh-1); font-size:1em}
+    border:2px solid var(--ink-fg); border-radius:var(--r-pill); background:var(--surface); box-shadow:0 0 0 .3em var(--coral-100), var(--sh-1); font-size:1em}
   #tour .tfield::before{content:""; position:absolute; left:1.15em; top:50%; width:1.3em; height:1.3em; margin-top:-.65em; background:var(--text-2);
     -webkit-mask:var(--tv-ico-search) center/contain no-repeat; mask:var(--tv-ico-search) center/contain no-repeat}
-  #tour .tfield .ttype{font:400 1.5em/1.3 var(--font-text); --tw:3.86em; border-right:.08em solid var(--ink); padding-right:.06em;
+  #tour .tfield .ttype{font:400 1.5em/1.3 var(--font-text); --tw:3.86em; border-right:.08em solid var(--ink-fg); padding-right:.06em;
     animation:pp-ttype 1.2s steps(8) .8s both}
   #tour .tres{--k:var(--k-secao); display:flex; flex-direction:column; align-items:flex-start; gap:.3em; padding:.62em 1.05em;
     border:2px solid var(--line); border-left-width:1px; border-radius:.85em; background:var(--surface); box-shadow:var(--sh-1);
@@ -3646,7 +3647,7 @@ footer a.ftermo:focus-visible{outline:3px solid var(--coral-500); outline-offset
 /* ===== DEIXE ESTE PROMPT MELHOR (antes e depois) ===== */
 .melhor{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:0 0 8px}
 @media (max-width:760px){ .melhor{grid-template-columns:1fr} }
-.mel{border:2px solid var(--ink); border-radius:16px; padding:16px 18px; background:var(--paper)}
+.mel{border:2px solid var(--ink-fg); border-radius:16px; padding:16px 18px; background:var(--paper)}
 .mel-d{background:var(--paper-2)}
 .mel .mt{display:inline-block; margin-bottom:8px; padding:2px 10px; border-radius:var(--r-pill); font:700 var(--fs-xs)/1.4 var(--font-text); background:var(--paper-3); color:var(--text-2)}
 .mel-d .mt{background:var(--coral-600); color:#fff}
@@ -3662,7 +3663,7 @@ footer a.ftermo:focus-visible{outline:3px solid var(--coral-500); outline-offset
 
 /* ===== QUAL PROMPT É MELHOR? ===== */
 .quiz{display:grid; gap:16px; margin:0 0 8px}
-.qz{border:2px solid var(--ink); border-radius:16px; padding:16px 18px; background:var(--paper)}
+.qz{border:2px solid var(--ink-fg); border-radius:16px; padding:16px 18px; background:var(--paper)}
 .qz .qt{margin:0 0 10px; font:600 16px/1.5 var(--font-text); color:var(--text-1)}
 .qz .qos{display:grid; grid-template-columns:1fr 1fr; gap:12px}
 @media (max-width:760px){ .qz .qos{grid-template-columns:1fr} }
@@ -3671,8 +3672,8 @@ footer a.ftermo:focus-visible{outline:3px solid var(--coral-500); outline-offset
 @media (hover:hover){ .qz:not(.done) .qo:hover{border-color:var(--coral-300)} }
 .qo:focus-visible{outline:3px solid var(--coral-500); outline-offset:2px}
 .qo:disabled{cursor:default}
-.qo.ok{border-color:#5E7D4A; background:#EEF2E6}
-.qo.ok .ql{background:#5E7D4A; color:#fff}
+.qo.ok{border-color:var(--ok-500); background:var(--ok-50)}
+.qo.ok .ql{background:var(--ok-500); color:#fff}
 .qo.no{border-color:var(--coral-600); background:var(--coral-50)}
 .qo.no .ql{background:var(--coral-600); color:#fff}
 .qz .qw{margin:12px 0 0; font:400 15px/1.5 var(--font-text); color:var(--text-2)}
@@ -3735,4 +3736,107 @@ footer a.ftermo:focus-visible{outline:3px solid var(--coral-500); outline-offset
   .pcard .pt, .anat .line, .vsb .mono, .skv .mono{font-family:var(--font-text) !important}   /* JetBrains Mono saiu do link */
   .pn2 .bd, .sdrop{display:none !important}
 }
+
+/* ===== identidade-escuro.css ===== */
+/* identidade-escuro.css · tema escuro do "Papel e Pixel" (padrão do site)
+   Liga com <html data-theme="dark">. Troca só os tokens: papel vira carvão, texto vira marfim,
+   a "tinta" continua sendo a superfície mais escura e o coral continua sendo a cor de ação.
+   Os blocos de ícone (.bd) continuam claros, como selos de papel sobre a página escura.
+   Na impressão vale sempre o tema claro (os tokens daqui só valem na tela). */
+
+@media screen{
+html[data-theme="dark"]{
+  color-scheme: dark;
+
+  /* papel e superfícies */
+  --paper:        #1B1A17;
+  --paper-2:      #22201C;
+  --paper-3:      #2F2C27;
+  --surface:      #26241F;
+  --surface-sunk: #1F1D19;
+  --ink:          #0F0E0D;   /* a "tinta" fica mais escura que a página: os cards de prompt continuam se destacando */
+  --ink-2:        #1F1D1A;
+  --ink-3:        #36332D;
+  --ink-fg:       #E9E4D8;   /* contorno "pixel", foco e rabicho dos balões: marfim sobre o escuro */
+
+  /* texto */
+  --text-1: #F2EFE7;  --text-2: #CFC9BC;  --text-3: #A39D90;
+
+  /* linhas */
+  --line:         #36332D;
+  --line-2:       #47433C;
+  --line-ctl:     #8A8579;
+  --line-inv:     #36332D;
+  --dot:          #2C2A25;
+
+  /* coral: a ação continua igual; fundo suave escurece, texto coral clareia */
+  --coral-50:  #3A251C;
+  --coral-100: #4A2D21;
+  --coral-700: #F0A487;
+
+  /* semânticas: fundo escuro, texto claro */
+  --warn-50: #3A2F14; --warn-300: #8A6A22; --warn-800: #F1CD7A;
+  --err-50:  #3C2021; --err-300:  #7E3F42; --err-700: #F2A7AA;
+  --ok-50:   #232A1D; --ok-300:   #4E5E3C; --ok-700:  #BCD09C;
+  --info-50: #1C2731; --info-300: #3D5A72; --info-700: #A9C8E0;
+
+  /* partes do prompt */
+  --cat-ctx-bg: #1F2D3A; --cat-ctx: #A9C8E0;
+  --cat-tar-bg: #3A251C; --cat-tar: #F0A487;
+  --cat-fmt-bg: #26301F; --cat-fmt: #BCD09C;
+  --cat-exe-bg: #33222F; --cat-exe: #DDB3D6;
+
+  /* ponto da busca */
+  --k-prompt: #F2EFE7; --k-passo: #A9C8E0; --k-erro: #F2A7AA; --k-secao: #A39D90;
+
+  /* sombras: no escuro a sombra é preta e mais forte */
+  --sh-1: 0 1px 2px rgb(0 0 0 / .35), 0 6px 14px -6px rgb(0 0 0 / .55);
+  --sh-2: 0 2px 4px rgb(0 0 0 / .35), 0 16px 30px -12px rgb(0 0 0 / .65);
+  --sh-3: 0 4px 8px rgb(0 0 0 / .35), 0 28px 54px -18px rgb(0 0 0 / .75);
+
+  /* selo coral padrão (sem guia): continua papel claro */
+  --g-tint: #FBF1EC; --g-mid: #E8A48C; --g-deep: #9A4528;
+}
+html[data-theme="dark"] [data-g="sk"]{--g-tint:#FBF1EC; --g-mid:#E8A48C; --g-deep:#9A4528}
+html[data-theme="dark"] [data-g="ap"]{--g-tint:#ECE5D6; --g-mid:#D6CFBF; --g-deep:#3D3A35}
+
+/* texto escuro sobre fundo que ficou escuro */
+html[data-theme="dark"] ::selection{background:var(--coral-500); color:var(--ink)}
+html[data-theme="dark"] .gold .gs.g2 .ob,
+html[data-theme="dark"] #tour .tgs em{color:var(--coral-700)}
+html[data-theme="dark"] .skw.yes > b svg.ci{background:var(--ok-500)}
+
+/* chip selecionado: tinta sobre carvão some; ganha contorno marfim */
+html[data-theme="dark"] :where(.fc, .kf).on,
+html[data-theme="dark"] :where(.fc, .kf)[aria-pressed="true"]{border-color:var(--ink-fg)}
+
+/* barras translúcidas (abas do guia, topo do celular, filtro de exemplos): vidro escuro */
+html[data-theme="dark"] .tabs,
+html[data-theme="dark"] .top,
+html[data-theme="dark"] #prompts .filt{background:rgb(27 26 23 / .92)}
+
+/* ícone do guia sobre superfície escura: a cor média do guia (a escura some no carvão) */
+html[data-theme="dark"] .band > .bd,
+html[data-theme="dark"] .gcard{color:var(--g-mid)}
+html[data-theme="dark"] .band .gnum{opacity:.45}
+
+/* blocos coloridos das 4 partes: fundo claro, ícone escuro */
+html[data-theme="dark"] .akb{color:var(--ink)}
+
+/* "Bom prompt" no menu: o preto continua, com contorno coral para não sumir no fundo escuro */
+html[data-theme="dark"] .links a[data-v="bom-prompt"]{box-shadow:inset 0 0 0 1.5px var(--coral-500)}
+}
+
+/* ===== BOTÃO DE TEMA (menu lateral) ===== */
+.nav .thm{display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:40px; margin:0 0 8px; padding:0 12px;
+  border:2px solid var(--line-ctl); border-radius:var(--r-sm); background:transparent; color:var(--text-1);
+  font:500 var(--fs-sm)/1 var(--font-text); cursor:pointer}
+.nav .thm svg{width:18px; height:18px; flex:none; color:var(--coral-600)}
+html[data-theme="dark"] .nav .thm svg{color:var(--coral-500)}
+@media (hover:hover){ .nav .thm:hover{background:var(--paper-3); border-color:var(--text-1)} }
+.nav .thm:focus-visible{outline:3px solid var(--coral-500); outline-offset:2px}
+.nav .thm .t-dark, html[data-theme="dark"] .nav .thm .t-light{display:none}
+html[data-theme="dark"] .nav .thm .t-dark{display:inline-flex; align-items:center; gap:8px}
+.nav .thm .t-light{display:inline-flex; align-items:center; gap:8px}
+@media print{ .nav .thm{display:none} }
 

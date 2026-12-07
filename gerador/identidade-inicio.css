@@ -27,7 +27,7 @@
 
 /* busca do topo: pílula de 56 px, botão tinta "Buscar" (no celular só a lupa) */
 .hs{grid-area:form; position:relative; z-index:1; display:flex; flex-wrap:nowrap; align-items:center; gap:var(--s-2); max-width:none; min-height:56px;
-  margin:0; padding:6px 6px 6px var(--s-4); border:2px solid var(--ink); border-radius:var(--r-pill); background:var(--surface);
+  margin:0; padding:6px 6px 6px var(--s-4); border:2px solid var(--ink-fg); border-radius:var(--r-pill); background:var(--surface);
   box-shadow:var(--sh-2); transition:box-shadow var(--t-2) var(--ease-out)}
 .hs svg.hsi{width:20px; height:20px; flex:none; margin:0; color:var(--text-2)}
 .hs input{flex:1 1 0; min-width:0; height:44px; margin:0; padding:0; border:0; outline:0; background:transparent;
@@ -277,7 +277,7 @@
 .pstep .pn{position:absolute; top:var(--s-4); right:var(--s-4); display:grid; place-items:center; width:28px; height:28px; margin:0; border-radius:50%;
   background:var(--paper-2); color:var(--text-1); font:600 var(--fs-sm)/1 var(--font-display); font-variant-numeric:lining-nums; text-align:center}
 .pstep > .bd{margin-bottom:var(--s-1)}
-.pstep:last-child{background:var(--ink); border-color:var(--ink); color:var(--text-inv-1); font-weight:600; box-shadow:var(--sh-stamp)}   /* passo 4: você confere */
+.pstep:last-child{background:var(--ink); border-color:var(--ink-fg); color:var(--text-inv-1); font-weight:600; box-shadow:var(--sh-stamp)}   /* passo 4: você confere */
 .pstep:last-child .pn{background:var(--coral-500); color:var(--ink)}
 .pstep:last-child > .bd{--g-tint:var(--ink-3); --g-mid:var(--coral-500); --g-deep:var(--coral-300)}
 .rv .path.rvx:not(.in) > .pstep::before{--draw:0}

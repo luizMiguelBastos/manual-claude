@@ -636,7 +636,8 @@ page = '''<!doctype html>
 <meta name="robots" content="noindex">
 <title>Manual de uso do Claude · Remo Polímeros</title>
 <meta name="description" content="Manual interno da Remo Polímeros: regras, passos e exemplos de prompt para usar o Claude no trabalho.">
-<meta name="theme-color" content="#FAF9F5">
+<meta name="theme-color" content="#1B1A17">
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('manual-tema')||'dark')}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Remo Polímeros">
@@ -665,6 +666,7 @@ page = '''<!doctype html>
 <nav class="nav" id="nav" aria-label="Seções do manual">%s<div class="by">Remo Polímeros</div>
 <div class="srch"><label class="sr" for="q">Buscar no manual</label><input id="q" type="search" placeholder="Buscar tarefa ou prompt" autocomplete="off"><kbd>/</kbd><p id="rc" class="rc" aria-live="polite"></p><div class="sdrop"><div id="res"></div><a id="rall" class="rall" href="#buscar" hidden></a></div></div>
 <div class="links">%s</div>
+<button class="thm" id="thm" type="button" aria-pressed="true"><span class="t-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg> Tema claro</span><span class="t-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg> Tema escuro</span></button>
 <button class="pr" id="pr" type="button">Imprimir esta tela</button></nav>
 <main id="conteudo"><div class="doc">
 %s
@@ -697,7 +699,7 @@ GD = os.path.dirname(os.path.abspath(__file__))
 # 'BASE' = CSS de base do build_manual2.py.
 CSS_FILES = ['BASE', 'site2.css', 'css_final.css', 'css_tour.css']
 # Identidade visual "Papel e Pixel": fora de camada, vence o legado sem guerra de especificidade.
-IDENT_FILES = ['identidade-base.css', 'identidade-inicio.css', 'identidade-guias.css', 'identidade-paginas.css', 'identidade-biblioteca.css', 'identidade-video.css', 'identidade-ajustes.css', 'identidade-fim.css']
+IDENT_FILES = ['identidade-base.css', 'identidade-inicio.css', 'identidade-guias.css', 'identidade-paginas.css', 'identidade-biblioteca.css', 'identidade-video.css', 'identidade-ajustes.css', 'identidade-fim.css', 'identidade-escuro.css']
 # Scripts, juntados nesta ordem em assets/app.js.
 JS_FILES = ['site2.js']
 legado = ''.join(re.sub(r"@import url\('[^']+'\);\s*", '', M.CSS) if f == 'BASE' else open(os.path.join(GD, f), encoding='utf-8').read() for f in CSS_FILES)

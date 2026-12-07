@@ -1,0 +1,101 @@
+/* identidade-escuro.css · tema escuro do "Papel e Pixel" (padrão do site)
+   Liga com <html data-theme="dark">. Troca só os tokens: papel vira carvão, texto vira marfim,
+   a "tinta" continua sendo a superfície mais escura e o coral continua sendo a cor de ação.
+   Os blocos de ícone (.bd) continuam claros, como selos de papel sobre a página escura.
+   Na impressão vale sempre o tema claro (os tokens daqui só valem na tela). */
+
+@media screen{
+html[data-theme="dark"]{
+  color-scheme: dark;
+
+  /* papel e superfícies */
+  --paper:        #1B1A17;
+  --paper-2:      #22201C;
+  --paper-3:      #2F2C27;
+  --surface:      #26241F;
+  --surface-sunk: #1F1D19;
+  --ink:          #0F0E0D;   /* a "tinta" fica mais escura que a página: os cards de prompt continuam se destacando */
+  --ink-2:        #1F1D1A;
+  --ink-3:        #36332D;
+  --ink-fg:       #E9E4D8;   /* contorno "pixel", foco e rabicho dos balões: marfim sobre o escuro */
+
+  /* texto */
+  --text-1: #F2EFE7;  --text-2: #CFC9BC;  --text-3: #A39D90;
+
+  /* linhas */
+  --line:         #36332D;
+  --line-2:       #47433C;
+  --line-ctl:     #8A8579;
+  --line-inv:     #36332D;
+  --dot:          #2C2A25;
+
+  /* coral: a ação continua igual; fundo suave escurece, texto coral clareia */
+  --coral-50:  #3A251C;
+  --coral-100: #4A2D21;
+  --coral-700: #F0A487;
+
+  /* semânticas: fundo escuro, texto claro */
+  --warn-50: #3A2F14; --warn-300: #8A6A22; --warn-800: #F1CD7A;
+  --err-50:  #3C2021; --err-300:  #7E3F42; --err-700: #F2A7AA;
+  --ok-50:   #232A1D; --ok-300:   #4E5E3C; --ok-700:  #BCD09C;
+  --info-50: #1C2731; --info-300: #3D5A72; --info-700: #A9C8E0;
+
+  /* partes do prompt */
+  --cat-ctx-bg: #1F2D3A; --cat-ctx: #A9C8E0;
+  --cat-tar-bg: #3A251C; --cat-tar: #F0A487;
+  --cat-fmt-bg: #26301F; --cat-fmt: #BCD09C;
+  --cat-exe-bg: #33222F; --cat-exe: #DDB3D6;
+
+  /* ponto da busca */
+  --k-prompt: #F2EFE7; --k-passo: #A9C8E0; --k-erro: #F2A7AA; --k-secao: #A39D90;
+
+  /* sombras: no escuro a sombra é preta e mais forte */
+  --sh-1: 0 1px 2px rgb(0 0 0 / .35), 0 6px 14px -6px rgb(0 0 0 / .55);
+  --sh-2: 0 2px 4px rgb(0 0 0 / .35), 0 16px 30px -12px rgb(0 0 0 / .65);
+  --sh-3: 0 4px 8px rgb(0 0 0 / .35), 0 28px 54px -18px rgb(0 0 0 / .75);
+
+  /* selo coral padrão (sem guia): continua papel claro */
+  --g-tint: #FBF1EC; --g-mid: #E8A48C; --g-deep: #9A4528;
+}
+html[data-theme="dark"] [data-g="sk"]{--g-tint:#FBF1EC; --g-mid:#E8A48C; --g-deep:#9A4528}
+html[data-theme="dark"] [data-g="ap"]{--g-tint:#ECE5D6; --g-mid:#D6CFBF; --g-deep:#3D3A35}
+
+/* texto escuro sobre fundo que ficou escuro */
+html[data-theme="dark"] ::selection{background:var(--coral-500); color:var(--ink)}
+html[data-theme="dark"] .gold .gs.g2 .ob,
+html[data-theme="dark"] #tour .tgs em{color:var(--coral-700)}
+html[data-theme="dark"] .skw.yes > b svg.ci{background:var(--ok-500)}
+
+/* chip selecionado: tinta sobre carvão some; ganha contorno marfim */
+html[data-theme="dark"] :where(.fc, .kf).on,
+html[data-theme="dark"] :where(.fc, .kf)[aria-pressed="true"]{border-color:var(--ink-fg)}
+
+/* barras translúcidas (abas do guia, topo do celular, filtro de exemplos): vidro escuro */
+html[data-theme="dark"] .tabs,
+html[data-theme="dark"] .top,
+html[data-theme="dark"] #prompts .filt{background:rgb(27 26 23 / .92)}
+
+/* ícone do guia sobre superfície escura: a cor média do guia (a escura some no carvão) */
+html[data-theme="dark"] .band > .bd,
+html[data-theme="dark"] .gcard{color:var(--g-mid)}
+html[data-theme="dark"] .band .gnum{opacity:.45}
+
+/* blocos coloridos das 4 partes: fundo claro, ícone escuro */
+html[data-theme="dark"] .akb{color:var(--ink)}
+
+/* "Bom prompt" no menu: o preto continua, com contorno coral para não sumir no fundo escuro */
+html[data-theme="dark"] .links a[data-v="bom-prompt"]{box-shadow:inset 0 0 0 1.5px var(--coral-500)}
+}
+
+/* ===== BOTÃO DE TEMA (menu lateral) ===== */
+.nav .thm{display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:40px; margin:0 0 8px; padding:0 12px;
+  border:2px solid var(--line-ctl); border-radius:var(--r-sm); background:transparent; color:var(--text-1);
+  font:500 var(--fs-sm)/1 var(--font-text); cursor:pointer}
+.nav .thm svg{width:18px; height:18px; flex:none; color:var(--coral-600)}
+html[data-theme="dark"] .nav .thm svg{color:var(--coral-500)}
+@media (hover:hover){ .nav .thm:hover{background:var(--paper-3); border-color:var(--text-1)} }
+.nav .thm:focus-visible{outline:3px solid var(--coral-500); outline-offset:2px}
+.nav .thm .t-dark, html[data-theme="dark"] .nav .thm .t-light{display:none}
+html[data-theme="dark"] .nav .thm .t-dark{display:inline-flex; align-items:center; gap:8px}
+.nav .thm .t-light{display:inline-flex; align-items:center; gap:8px}
+@media print{ .nav .thm{display:none} }

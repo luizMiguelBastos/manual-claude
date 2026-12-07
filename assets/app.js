@@ -301,6 +301,20 @@
   tt.addEventListener('click', function () { window.scrollTo(0, 0); var h = current && current.querySelector('h1'); if (h) h.focus({ preventScroll: true }); });
 
   route(false); onScroll(); spy();
+  // tema: escuro por padrão; a escolha fica guardada neste navegador
+  var thm = d.getElementById('thm'), root = d.documentElement, meta = d.querySelector('meta[name="theme-color"]');
+  function paintTheme() {
+    var dark = root.getAttribute('data-theme') !== 'light';
+    if (thm) { thm.setAttribute('aria-pressed', dark ? 'true' : 'false'); thm.setAttribute('aria-label', dark ? 'Tema escuro ligado. Mudar para o tema claro' : 'Tema claro ligado. Mudar para o tema escuro'); }
+    if (meta) meta.setAttribute('content', dark ? '#1B1A17' : '#FAF9F5');
+  }
+  if (thm) thm.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('manual-tema', next); } catch (e) {}
+    paintTheme(); toast(next === 'dark' ? 'Tema escuro ligado.' : 'Tema claro ligado.');
+  });
+  paintTheme();
   // "Qual prompt é melhor?": um clique por pergunta, mostra a certa e o porquê
   $('.qz').forEach(function (q) {
     var ok = q.getAttribute('data-ok'), w = q.querySelector('.qw');

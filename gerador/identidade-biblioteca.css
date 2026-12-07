@@ -18,7 +18,7 @@
 
 /* campo em pílula: o anel de foco fica no contêiner (identidade-fim.css) */
 .sfield{grid-area:f; display:flex; align-items:center; gap:var(--s-3); min-height:56px; margin-top:var(--s-7); padding:0 6px 0 var(--s-5);
-  border:2px solid var(--ink); border-radius:var(--r-pill); background:var(--surface); box-shadow:var(--sh-2);
+  border:2px solid var(--ink-fg); border-radius:var(--r-pill); background:var(--surface); box-shadow:var(--sh-2);
   transition:box-shadow var(--t-2) var(--ease-out)}
 .sfield:focus-within{box-shadow:var(--sh-2)}   /* sai o halo coral do legado */
 @media (hover:hover){ .sfield:hover{box-shadow:var(--sh-3)} }
@@ -135,7 +135,7 @@
 .empty p{max-width:440px; text-align:left; font-size:var(--fs-read)}
 .empty p b{font-weight:600}
 /* cauda para cima, apontando para o mascote */
-.empty p::before{left:calc(50% - 15px); bottom:auto; top:-10px; box-shadow:6px -6px 0 var(--ink), 12px -12px 0 var(--ink)}
+.empty p::before{left:calc(50% - 15px); bottom:auto; top:-10px; box-shadow:6px -6px 0 var(--ink-fg), 12px -12px 0 var(--ink-fg)}
 /* ao aparecer: o balão sobe e o mascote pula uma vez */
 .empty:not([hidden]) > svg.clawd{animation:pp-hop 600ms steps(4) 120ms 1}
 .empty:not([hidden]) p{animation:pp-rise var(--t-3) var(--ease-out) backwards}
