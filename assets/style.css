@@ -3687,6 +3687,9 @@ footer a.ftermo:focus-visible{outline:3px solid var(--coral-500); outline-offset
 .links a[data-v="bom-prompt"][aria-current] svg.ni{color:var(--coral-500)}
 .links a[data-v="bom-prompt"]:focus-visible{outline:3px solid var(--coral-500); outline-offset:2px}
 
+/* Início: "Continuar de onde você parou" e "Meus favoritos" no canto de baixo à direita do topo */
+.hlinks{justify-self:stretch; justify-content:flex-end}
+
 /* ===== identidade-fim.css ===== */
 /* identidade-fim.css · "Papel e Pixel": fica por último de propósito.
    Foco único, movimento reduzido, alto contraste do Windows e o mínimo de impressão. */
@@ -3901,8 +3904,8 @@ html[data-theme="dark"] :is(.goal b, .more > a b, .skc > b, .fn .fs){
   padding-top:10px; background:linear-gradient(var(--coral-500), var(--coral-500)) left top / 22px 2px no-repeat}
 html[data-theme="dark"] .akey{border-top-color:var(--coral-500)}
 
-/* "Qual prompt é melhor?" e "Como conferir": sem contorno branco, só a linha discreta dos outros cards */
-html[data-theme="dark"] :is(.qz, .okc){border-color:var(--line)}
+/* "Qual prompt é melhor?", "Como conferir" e "Antes/Depois": sem contorno branco, só a linha discreta dos outros cards */
+html[data-theme="dark"] :is(.qz, .okc, .mel){border-color:var(--line)}
 
 /* títulos de seção: um traço coral embaixo da estrela, para marcar onde cada parte começa */
 html[data-theme="dark"] .lbl{text-decoration:underline 2px var(--coral-500); text-underline-offset:.32em; text-decoration-skip-ink:none}

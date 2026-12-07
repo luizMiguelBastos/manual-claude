@@ -233,3 +233,6 @@ footer a.ftermo:focus-visible{outline:3px solid var(--coral-500); outline-offset
 .links a[data-v="bom-prompt"][aria-current]{background:var(--ink); color:var(--coral-300); box-shadow:inset 0 0 0 2px var(--coral-500)}
 .links a[data-v="bom-prompt"][aria-current] svg.ni{color:var(--coral-500)}
 .links a[data-v="bom-prompt"]:focus-visible{outline:3px solid var(--coral-500); outline-offset:2px}
+
+/* Início: "Continuar de onde você parou" e "Meus favoritos" no canto de baixo à direita do topo */
+.hlinks{justify-self:stretch; justify-content:flex-end}
