@@ -225,3 +225,11 @@ footer a.ftermo:focus-visible{outline:3px solid var(--coral-500); outline-offset
 .qo.no .ql{background:var(--coral-600); color:#fff}
 .qz .qw{margin:12px 0 0; font:400 15px/1.5 var(--font-text); color:var(--text-2)}
 .qz .qw b{color:var(--text-1)}
+
+/* ===== MENU: "Bom prompt" em destaque (preto com laranja) ===== */
+.links a[data-v="bom-prompt"]{background:var(--ink); color:var(--text-inv-1); font-weight:700; margin:4px 0}
+.links a[data-v="bom-prompt"] svg.ni{color:var(--coral-500)}
+@media (hover:hover){ .links a[data-v="bom-prompt"]:hover{background:var(--ink-3); color:var(--text-inv-1)} .links a[data-v="bom-prompt"]:hover svg.ni{color:var(--coral-500)} }
+.links a[data-v="bom-prompt"][aria-current]{background:var(--ink); color:var(--coral-300); box-shadow:inset 0 0 0 2px var(--coral-500)}
+.links a[data-v="bom-prompt"][aria-current] svg.ni{color:var(--coral-500)}
+.links a[data-v="bom-prompt"]:focus-visible{outline:3px solid var(--coral-500); outline-offset:2px}
