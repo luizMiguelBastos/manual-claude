@@ -99,3 +99,51 @@ html[data-theme="dark"] .nav .thm svg{color:var(--coral-500)}
 html[data-theme="dark"] .nav .thm .t-dark{display:inline-flex; align-items:center; gap:8px}
 .nav .thm .t-light{display:inline-flex; align-items:center; gap:8px}
 @media print{ .nav .thm{display:none} }
+
+/* ===== DECORAÇÃO CORAL DO TEMA ESCURO =====
+   1) Card laranja atrás: o card principal fica por cima e só a ponta de baixo do laranja aparece.
+   2) Fio de luz: contorno que acende em coral nos cantos arredondados (alto à esquerda e baixo à direita). */
+@media screen{
+html[data-theme="dark"]{
+  --stamp-r: 5px 5px 0 var(--coral-500);    /* laranja atrás, aparece embaixo à direita */
+  --stamp-l: -5px 5px 0 var(--coral-500);   /* laranja atrás, aparece embaixo à esquerda */
+  --glow: linear-gradient(135deg, var(--coral-500) 0%, rgb(217 119 87 / .35) 12%, rgb(217 119 87 / 0) 30%, rgb(217 119 87 / 0) 70%, rgb(232 164 140 / .4) 88%, var(--coral-300) 100%);
+  --glow-on: linear-gradient(135deg, var(--coral-300) 0%, var(--coral-500) 40%, var(--coral-500) 60%, var(--coral-300) 100%);
+}
+
+/* 1) falas do Claude: balão branco, rabicho branco e laranja atrás */
+html[data-theme="dark"] :is(.bubble, .hcl > span, .ttb, .tsay, .empty p, #tour .tsay){
+  --surface:#FFFFFF; --ink-fg:#141413; --text-1:#141413; --text-2:#3D3A35; color:#141413;
+  box-shadow:var(--stamp-r)}
+html[data-theme="dark"] :is(.bubble, .hcl > span, .ttb, .tsay, .empty p, #tour .tsay)::before{--ink-fg:#FFFFFF}
+html[data-theme="dark"] :is(.say-down, .hcl > span, .passos .bubble)::before{--ink-fg:#FFFFFF}
+
+/* 1) partes que pedem destaque: topo das telas, regra de ouro, o "Depois", o prompt bom e o molde */
+html[data-theme="dark"] :is(.hero, .band){box-shadow:var(--stamp-l)}
+html[data-theme="dark"] :is(.sh, .skhero, .gold, .mel-d, .vsb.good, .anat){box-shadow:var(--stamp-r)}
+
+/* 2) fio de luz nos cards escuros (fundo = superfície) */
+html[data-theme="dark"] :is(.goal, .rule, .use, .fn:not(:last-child), .errc, .skc, .more > a, .pstep:not(:last-child), .rcard,
+  .itc:not(:nth-child(4)), .anat, .xbox, ol.tl.big, .tthumb){
+  border-color:transparent;
+  background:linear-gradient(var(--surface), var(--surface)) padding-box, var(--glow) border-box}
+/* fio de luz nos cards de fundo "papel" */
+html[data-theme="dark"] :is(.qz, .mel-a){border-color:transparent; background:linear-gradient(var(--paper), var(--paper)) padding-box, var(--glow) border-box}
+html[data-theme="dark"] .mel-d{border-color:transparent; background:linear-gradient(var(--paper-2), var(--paper-2)) padding-box, var(--glow) border-box}
+/* topo das telas: o fio de luz entra também, junto do laranja atrás */
+html[data-theme="dark"] :is(.hero, .sh, .skhero, .band){border:1.5px solid transparent;
+  background:linear-gradient(var(--paper-2), var(--paper-2)) padding-box, var(--glow) border-box}
+/* cards de prompt (tinta): fio de luz mais forte, porque é o que a pessoa copia */
+html[data-theme="dark"] .pcard{border:1.5px solid transparent;
+  background:linear-gradient(var(--ink), var(--ink)) padding-box, var(--glow) border-box}
+
+/* ao passar o mouse, o fio de luz acende inteiro */
+@media (hover:hover){
+  html[data-theme="dark"] :is(.goal, .rule, .use, .skc, .more > a, .rcard, .tthumb):hover{
+    background:linear-gradient(var(--surface), var(--surface)) padding-box, var(--glow-on) border-box}
+  html[data-theme="dark"] .pcard:hover{background:linear-gradient(var(--ink), var(--ink)) padding-box, var(--glow-on) border-box}
+}
+
+/* títulos de seção: um traço coral embaixo da estrela, para marcar onde cada parte começa */
+html[data-theme="dark"] .lbl{text-decoration:underline 2px var(--coral-500); text-underline-offset:.32em; text-decoration-skip-ink:none}
+}
