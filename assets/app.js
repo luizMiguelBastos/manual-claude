@@ -294,6 +294,21 @@
   tt.addEventListener('click', function () { window.scrollTo(0, 0); var h = current && current.querySelector('h1'); if (h) h.focus({ preventScroll: true }); });
 
   route(false); onScroll(); spy();
+  // "Qual prompt é melhor?": um clique por pergunta, mostra a certa e o porquê
+  $('.qz').forEach(function (q) {
+    var ok = q.getAttribute('data-ok'), w = q.querySelector('.qw');
+    $('.qo', q).forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (q.classList.contains('done')) return;
+        var hit = b.getAttribute('data-i') === ok;
+        q.classList.add('done');
+        $('.qo', q).forEach(function (o) { o.disabled = true; if (o.getAttribute('data-i') === ok) o.classList.add('ok'); });
+        if (!hit) b.classList.add('no');
+        w.querySelector('b').textContent = hit ? 'Isso!' : 'O melhor é o ' + 'AB'.charAt(+ok) + '.';
+        w.hidden = false;
+      });
+    });
+  });
 })();
 
 /* revelar ao rolar (identidade, parte 9.3): seguro por padrão.

@@ -35,7 +35,7 @@ O Claude prepara. Você confere e decide.
 | Contexto | Quem você é e qual a situação | Trabalho na Remo Polímeros. |
 | Tarefa | O que o Claude deve fazer | Responda este e-mail. |
 | Formato | Tom, tamanho e tipo de saída | Em tom formal, em até 5 linhas. |
-| Exemplo | Um modelo ou um dado a incluir | Informe que o retorno sai em 2 dias. |
+| Modelo a seguir | Um modelo ou um dado a incluir | Informe que o retorno sai em 2 dias. |
 
 **Como ajustar a resposta:**
 
