@@ -392,6 +392,22 @@
         }
       }
     }
+    /* setas e ícones feitos com ::before/::after (ex.: a seta dos cards "Mais") */
+    [el].concat(Array.prototype.slice.call(el.querySelectorAll('*'))).forEach(function (n) {
+      ['::before', '::after'].forEach(function (ps) {
+        var c = getComputedStyle(n, ps);
+        if (c.content === 'none' || c.display === 'none' || c.position !== 'absolute') return;
+        var w = parseFloat(c.width), h = parseFloat(c.height);
+        if (!(w > 0 && h > 0)) return;
+        var b = n.getBoundingClientRect(), bl = parseFloat(getComputedStyle(n).borderLeftWidth) || 0, bt = parseFloat(getComputedStyle(n).borderTopWidth) || 0;
+        var L = c.left !== 'auto' ? b.left + bl + parseFloat(c.left) : b.right - bl - parseFloat(c.right) - w;
+        var T = c.top !== 'auto' ? b.top + bt + parseFloat(c.top) : b.bottom - bt - parseFloat(c.bottom) - h;
+        if (isNaN(L) || isNaN(T)) return;
+        var er = el.getBoundingClientRect();
+        if (w * h > er.width * er.height * 0.4) return; /* fundo decorativo grande não conta */
+        out.push({ left: L, top: T, right: L + w, bottom: T + h });
+      });
+    });
     return out;
   }
   function area(bx, k, q) {
