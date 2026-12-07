@@ -36,6 +36,16 @@
 .hs button{flex:none; min-height:44px; border-radius:var(--r-pill); padding:0 var(--s-6)}
 .hs button svg{display:none}
 @media (hover:hover){ .hs:hover{box-shadow:var(--sh-3)} }
+/* dica do atalho "/" dentro do campo; no toque (celular) não há teclado, então some */
+.hs kbd{flex:none; margin-right:var(--s-1); pointer-events:none}
+@media (hover:none), (max-width:599px){ .hs kbd{display:none} }
+
+/* regra de ouro no Início: uma linha com link (o bloco grande fica só em Regras de uso) */
+.goldline{display:flex; align-items:flex-start; gap:var(--s-3); max-width:var(--measure); margin:var(--block) 0 0;
+  font:400 var(--fs-base)/1.5 var(--font-text); color:var(--text-2)}
+.goldline svg.i{flex:none; width:20px; height:20px; margin-top:2px; color:var(--coral-700)}
+.goldline b{color:var(--text-1)}
+.goldline a{color:var(--coral-700); font-weight:600; text-decoration:underline; text-underline-offset:3px}
 
 /* atalhos que o JS mostra (Continuar de onde parou, Meus favoritos): botões de contorno pequenos com ícone */
 .hlinks{grid-area:links; display:flex; flex-wrap:wrap; gap:var(--s-2); margin:0}
@@ -110,13 +120,20 @@
   .goal:hover > svg.ci{background:var(--coral-500); color:var(--ink); transform:translateX(3px)}
 }
 .goal:active{transform:translateY(0) scale(.995)}
-@media (min-width:600px){ .goals{--cols:2} }
+@media (min-width:600px){ .goals{--cols:2} #inicio .goal:last-child{flex-basis:100%} }   /* 2 colunas: o 7º card ocupa a linha toda (sem card órfão) */
 @media (min-width:1061px){
-  .goals{--cols:3}
+  .goals{--cols:2}
   .goal{grid-template-columns:minmax(0,1fr) auto; grid-template-rows:auto 1fr; grid-template-areas:"ico go" "txt txt"; align-items:start; row-gap:var(--s-5); min-height:196px}
   .goal > span:not(.bd){align-self:end}
 }
-@media (min-width:1400px){ .goals{--cols:4} }
+@media (min-width:1061px) and (max-width:1279px){   /* computador estreito com o menu: 2 colunas, card na horizontal (ícone, texto, seta) */
+  #inicio .goal{grid-template-columns:auto minmax(0,1fr) auto; grid-template-rows:none; grid-template-areas:"ico txt go"; align-items:center; row-gap:0; min-height:0}
+  #inicio .goal > span:not(.bd){align-self:center}
+}
+@media (min-width:1280px){   /* 4 + 3: a última linha de 3 fica centralizada (o menu lateral já ocupa espaço, então 4 colunas só a partir daqui) */
+  .goals{--cols:4}
+  #inicio .goal:last-child{flex-basis:calc((100% - 3 * var(--grid-gap)) / 4)}
+}
 @media (max-width:599px){
   .goal{min-height:76px; padding:var(--s-4); column-gap:var(--s-3)}
   .goal > .bd{--tile:40px}
@@ -248,23 +265,8 @@
 
 
 /* ===================================================================
-   8.20 "COMO USAR ESTE MANUAL": lead dividido (lead2 + verbete .dfn + nota com cadeado) e trilha de 4 passos
+   8.20 "COMO USAR ESTE MANUAL": só a trilha de 4 passos (a definição de prompt e o aviso dos [colchetes] ficam em "Como escrever um bom prompt")
    =================================================================== */
-#inicio .lead2{margin-bottom:var(--s-5)}
-.dfn{position:relative; max-width:var(--measure); margin:0 0 var(--s-4); padding:var(--s-5) var(--s-6) var(--s-5) calc(var(--s-6) + 48px);
-  border:2px solid var(--line); border-top:3px solid var(--coral-500); border-radius:var(--r-md); background:var(--surface); box-shadow:var(--sh-1);
-  font:400 var(--fs-read)/var(--lh-body) var(--font-text); color:var(--text-1)}
-.dfn::before{content:""; position:absolute; left:var(--s-5); top:var(--s-5); width:36px; height:36px; border-radius:var(--r-blob); background:var(--coral-50)}
-.dfn::after{content:""; position:absolute; left:calc(var(--s-5) + 9px); top:calc(var(--s-5) + 9px); width:18px; height:18px; background:var(--coral-700);
-  -webkit-mask:var(--ico-chat) center/contain no-repeat; mask:var(--ico-chat) center/contain no-repeat}
-.dfn b{font:600 var(--fs-lg)/1 var(--font-display); letter-spacing:var(--tr-title)}
-@media (max-width:599px){   /* mesmo recuo da nota no celular */
-  .dfn{padding:var(--s-4) var(--s-5) var(--s-4) calc(var(--s-5) + 40px)}
-  .dfn::before{left:var(--s-4); top:var(--s-4); width:32px; height:32px}
-  .dfn::after{left:calc(var(--s-4) + 7px); top:calc(var(--s-4) + 7px)}
-}
-#inicio .note{margin:0}
-
 .path{position:relative; display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); align-items:stretch; gap:var(--grid-gap); margin:var(--block) 0 0}
 .pstep{position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:var(--s-3); min-width:0; margin:0; padding:var(--s-5);
   border:2px solid var(--line); border-radius:var(--r-md); background:var(--surface); box-shadow:var(--sh-1);
@@ -336,5 +338,4 @@
 @media print{
   .pstep .bd{display:none !important}
   #inicio .gold{margin-top:8mm}
-  #inicio .dfn, #inicio .note{margin:0 0 2.5mm}
 }

@@ -268,31 +268,6 @@ body::before{height:3px; background:var(--coral-500)}   /* barra de leitura: man
 
 
 /* ===================================================================
-   8.4 BUSCA DO MENU (resultados num painel: div.sdrop)
-   =================================================================== */
-.srch{position:relative; margin:var(--s-2) 0 var(--s-1)}
-.srch input#q{width:100%; min-height:44px; padding:0 40px 0 var(--s-4); border:2px solid var(--line-ctl); border-radius:var(--r-sm);
-  background:var(--surface); color:var(--text-1); font:400 var(--fs-base)/1 var(--font-text); transition:border-color var(--t-2)}
-.srch input#q::placeholder{color:var(--text-3); opacity:1}
-@media (hover:hover){ .srch input#q:hover{border-color:var(--text-2)} }
-.srch kbd{position:absolute; right:10px; top:12px; pointer-events:none}
-.srch .rc{margin:var(--s-2) var(--s-1) 0; font:500 var(--fs-xs)/1.4 var(--font-text); color:var(--text-2)}
-.sdrop{position:absolute; left:0; right:0; top:calc(100% + 4px); z-index:45; padding:6px; border-radius:var(--r-md);
-  background:var(--surface); border:2px solid var(--line); box-shadow:var(--sh-3); max-height:60vh; overflow:auto;
-  animation:pp-rise var(--t-2) var(--ease-out) backwards}
-.sdrop:has(> #res:empty):has(> #rall[hidden]){display:none}
-#res{position:static; display:flex; flex-direction:column; gap:2px; margin:0; padding:0; background:none; border-radius:0; box-shadow:none}
-#res a{display:flex; flex-direction:column; gap:2px; min-height:44px; padding:var(--s-2) var(--s-3);
-  border-radius:var(--r-sm); background:none; color:var(--text-1); font:500 var(--fs-sm)/1.35 var(--font-text); text-decoration:none;
-  transition:background-color var(--t-1)}
-#res a:hover, #res a:focus-visible{background:var(--paper-2)}
-#res a small{display:block; font:500 var(--fs-xs)/1.4 var(--font-text); color:var(--text-2); text-transform:none; letter-spacing:0}
-#res a span{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-size:var(--fs-sm)}
-#res mark{background:var(--coral-100); color:inherit; border-radius:3px; padding:0 1px}
-#rall{display:flex; width:100%; margin-top:6px}   /* estilo de botão secundário pequeno (8.9) */
-
-
-/* ===================================================================
    8.2 BARRA DO CELULAR, BOTÃO MENU E GAVETA (abaixo de 1061 px)
    =================================================================== */
 @media (max-width:1060px){
@@ -325,8 +300,6 @@ body::before{height:3px; background:var(--coral-500)}   /* barra de leitura: man
   body.open .ovl{animation:pp-fade 280ms var(--ease-out) both}
   .nav > .brand, .nav > .by{display:none}   /* a marca já está na barra de cima */
   .links a{min-height:44px}
-  .srch{margin-top:0}
-  .sdrop{position:static; margin-top:var(--s-2); box-shadow:none; max-height:none; animation:none}
 }
 @media (max-width:1060px) and (max-height:480px){ .top{position:sticky} }
 
@@ -444,8 +417,8 @@ body::before{height:3px; background:var(--coral-500)}   /* barra de leitura: man
    =================================================================== */
 /* barra flutuante: 12 px abaixo do topo (8 px abaixo da barra do celular) */
 .tabs{position:sticky; top:calc(var(--top-h) + var(--s-3)); z-index:5; display:flex; flex-wrap:nowrap; gap:var(--s-1); padding:6px; margin:var(--s-6) 0 var(--block);
-  border:2px solid var(--line); border-radius:var(--r-pill); background:rgb(250 249 245 / .92);
-  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); box-shadow:var(--sh-1);
+  border:2px solid var(--line); border-radius:var(--r-pill); background:var(--paper); box-shadow:var(--sh-1);
+  outline:var(--s-3) solid var(--paper);   /* fundo opaco e moldura de papel: nada do conteúdo aparece pelas frestas da barra */
   overflow-x:auto; scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tabs a{flex:none; display:inline-flex; align-items:center; gap:var(--s-2); min-height:40px; padding:0 var(--s-4);
@@ -458,7 +431,7 @@ body::before{height:3px; background:var(--coral-500)}   /* barra de leitura: man
 .tabs a[href^="#conferir"]::after, .tabs a[href="#sk-conferir"]::after{content:""; flex:none; width:8px; height:8px; border-radius:50%; background:var(--coral-500)}
 .tabs a.cur[href^="#conferir"], .tabs a.cur[href="#sk-conferir"]{background:var(--ink); color:var(--text-inv-1)}
 @media (max-width:1060px){
-  .tabs{top:calc(var(--top-h) + var(--s-2))}
+  .tabs{top:calc(var(--top-h) + var(--s-2)); outline-width:var(--s-2)}
   /* as bordas esmaecem só do lado que ainda tem aba escondida (a rolagem da própria barra move o esmaecido) */
   .tabs{border-radius:var(--r-md); padding-right:24px; scroll-padding-inline:24px;
     -webkit-mask:linear-gradient(90deg, transparent 0, #000 var(--tabs-fl), #000 calc(100% - var(--tabs-fr)), transparent);
@@ -467,7 +440,6 @@ body::before{height:3px; background:var(--coral-500)}   /* barra de leitura: man
     .tabs{animation:pp-tabs-fade linear both; animation-timeline:scroll(self inline)}
   }
 }
-@supports not (backdrop-filter:blur(1px)){ .tabs{background:var(--paper)} }
 
 /* chips de filtro e sugestões */
 :where(.fc, .kf, .sg){--elev:0 0 #0000; flex:none; display:inline-flex; align-items:center; gap:var(--s-2); min-height:40px; padding:0 var(--s-4);
@@ -565,26 +537,26 @@ body::before{height:3px; background:var(--coral-500)}   /* barra de leitura: man
 
 
 /* ===================================================================
-   8.13 CARD DE PROMPT (continua escuro; nada de decoração dentro do .pt)
+   8.13 CARD DE PROMPT (fundo claro, borda de 2 px na cor do guia, como o "Prompt bom"; nada de decoração dentro do .pt)
    =================================================================== */
 .pgrid{display:grid; gap:var(--grid-gap); grid-template-columns:repeat(auto-fill, minmax(min(100%, 340px), 1fr))}
 .pgrid:not(#lib) > .pcard:last-child:nth-child(odd){grid-column:1 / -1}
 .pcard, .pgrid.light .pcard{--elev:var(--sh-2);
   position:relative; display:flex; flex-direction:column; gap:var(--s-4); min-width:0; padding:var(--card-pad);
-  border:0; border-radius:var(--r-md); background:var(--ink); color:var(--text-inv-1); box-shadow:var(--elev); transform:none;
+  border:2px solid var(--g-mid); border-radius:var(--r-md); background:var(--surface); color:var(--text-1); box-shadow:var(--elev); transform:none;
   transition:box-shadow var(--t-2) var(--ease-out)}
 .pcard .pl, .pgrid.light .pcard .pl{display:flex; align-items:center; gap:var(--s-2); margin:0;
-  font:600 var(--fs-base)/1.35 var(--font-text); letter-spacing:0; text-transform:none; color:var(--text-inv-1)}
+  font:600 var(--fs-base)/1.35 var(--font-text); letter-spacing:0; text-transform:none; color:var(--text-1)}
 .pcard .pl::before{content:""; flex:none; width:10px; height:10px; border-radius:3px; background:var(--g-mid)}   /* ponto na cor do guia */
 .pcard .pt{display:block; flex:1; margin:0; padding:var(--s-4) var(--s-5);
-  border-radius:var(--r-sm) var(--r-sm) var(--r-sm) 4px;   /* cara de mensagem */
-  background:var(--ink-2); color:var(--text-inv-1); font:400 var(--fs-base)/var(--lh-prompt) var(--font-text); overflow-wrap:break-word}
-.pcard .pt .ph{background:rgb(217 119 87 / .18); color:var(--coral-200); box-shadow:inset 0 -1.5px 0 var(--coral-500)}
-.pcard .pact{display:flex; align-items:center; gap:var(--s-2); padding-top:var(--s-3); border-top:1px solid var(--line-inv)}
+  border:2px solid var(--line); border-radius:var(--r-sm) var(--r-sm) var(--r-sm) 4px;   /* cara de mensagem */
+  background:var(--surface-sunk); color:var(--text-1); font:400 var(--fs-base)/var(--lh-prompt) var(--font-text); overflow-wrap:break-word}
+.pcard .pt .ph{background:var(--coral-50); color:var(--coral-700); box-shadow:inset 0 -1.5px 0 var(--coral-500)}
+.pcard .pact{display:flex; align-items:center; gap:var(--s-2); padding-top:var(--s-3); border-top:1px solid var(--line)}
 .pcard .cp{align-self:auto}
-.pcard .fav, .pgrid.light .fav{border:2px solid var(--line-ctl-inv); border-radius:var(--r-sm); background:transparent; color:var(--text-inv-2);
+.pcard .fav, .pgrid.light .fav{border:2px solid var(--line-ctl); border-radius:var(--r-sm); background:transparent; color:var(--text-2);
   transition:border-color var(--t-2), color var(--t-2), background-color var(--t-2)}
-@media (hover:hover){ .pcard .fav:hover{border-color:var(--coral-300); color:var(--coral-300)} }
+@media (hover:hover){ .pcard .fav:hover{border-color:var(--coral-600); color:var(--coral-600)} }
 .pcard .fav svg{transform-origin:50% 55%}
 .pcard .fav[aria-pressed="true"], .pgrid.light .fav[aria-pressed="true"]{background:var(--coral-500); border-color:var(--coral-500); color:var(--ink)}
 .pcard .fav[aria-pressed="true"] svg{fill:currentColor}

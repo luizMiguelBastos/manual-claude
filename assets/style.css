@@ -1369,31 +1369,6 @@ body::before{height:3px; background:var(--coral-500)}   /* barra de leitura: man
 
 
 /* ===================================================================
-   8.4 BUSCA DO MENU (resultados num painel: div.sdrop)
-   =================================================================== */
-.srch{position:relative; margin:var(--s-2) 0 var(--s-1)}
-.srch input#q{width:100%; min-height:44px; padding:0 40px 0 var(--s-4); border:2px solid var(--line-ctl); border-radius:var(--r-sm);
-  background:var(--surface); color:var(--text-1); font:400 var(--fs-base)/1 var(--font-text); transition:border-color var(--t-2)}
-.srch input#q::placeholder{color:var(--text-3); opacity:1}
-@media (hover:hover){ .srch input#q:hover{border-color:var(--text-2)} }
-.srch kbd{position:absolute; right:10px; top:12px; pointer-events:none}
-.srch .rc{margin:var(--s-2) var(--s-1) 0; font:500 var(--fs-xs)/1.4 var(--font-text); color:var(--text-2)}
-.sdrop{position:absolute; left:0; right:0; top:calc(100% + 4px); z-index:45; padding:6px; border-radius:var(--r-md);
-  background:var(--surface); border:2px solid var(--line); box-shadow:var(--sh-3); max-height:60vh; overflow:auto;
-  animation:pp-rise var(--t-2) var(--ease-out) backwards}
-.sdrop:has(> #res:empty):has(> #rall[hidden]){display:none}
-#res{position:static; display:flex; flex-direction:column; gap:2px; margin:0; padding:0; background:none; border-radius:0; box-shadow:none}
-#res a{display:flex; flex-direction:column; gap:2px; min-height:44px; padding:var(--s-2) var(--s-3);
-  border-radius:var(--r-sm); background:none; color:var(--text-1); font:500 var(--fs-sm)/1.35 var(--font-text); text-decoration:none;
-  transition:background-color var(--t-1)}
-#res a:hover, #res a:focus-visible{background:var(--paper-2)}
-#res a small{display:block; font:500 var(--fs-xs)/1.4 var(--font-text); color:var(--text-2); text-transform:none; letter-spacing:0}
-#res a span{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-size:var(--fs-sm)}
-#res mark{background:var(--coral-100); color:inherit; border-radius:3px; padding:0 1px}
-#rall{display:flex; width:100%; margin-top:6px}   /* estilo de botão secundário pequeno (8.9) */
-
-
-/* ===================================================================
    8.2 BARRA DO CELULAR, BOTÃO MENU E GAVETA (abaixo de 1061 px)
    =================================================================== */
 @media (max-width:1060px){
@@ -1426,8 +1401,6 @@ body::before{height:3px; background:var(--coral-500)}   /* barra de leitura: man
   body.open .ovl{animation:pp-fade 280ms var(--ease-out) both}
   .nav > .brand, .nav > .by{display:none}   /* a marca já está na barra de cima */
   .links a{min-height:44px}
-  .srch{margin-top:0}
-  .sdrop{position:static; margin-top:var(--s-2); box-shadow:none; max-height:none; animation:none}
 }
 @media (max-width:1060px) and (max-height:480px){ .top{position:sticky} }
 
@@ -1545,8 +1518,8 @@ body::before{height:3px; background:var(--coral-500)}   /* barra de leitura: man
    =================================================================== */
 /* barra flutuante: 12 px abaixo do topo (8 px abaixo da barra do celular) */
 .tabs{position:sticky; top:calc(var(--top-h) + var(--s-3)); z-index:5; display:flex; flex-wrap:nowrap; gap:var(--s-1); padding:6px; margin:var(--s-6) 0 var(--block);
-  border:2px solid var(--line); border-radius:var(--r-pill); background:rgb(250 249 245 / .92);
-  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); box-shadow:var(--sh-1);
+  border:2px solid var(--line); border-radius:var(--r-pill); background:var(--paper); box-shadow:var(--sh-1);
+  outline:var(--s-3) solid var(--paper);   /* fundo opaco e moldura de papel: nada do conteúdo aparece pelas frestas da barra */
   overflow-x:auto; scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tabs a{flex:none; display:inline-flex; align-items:center; gap:var(--s-2); min-height:40px; padding:0 var(--s-4);
@@ -1559,7 +1532,7 @@ body::before{height:3px; background:var(--coral-500)}   /* barra de leitura: man
 .tabs a[href^="#conferir"]::after, .tabs a[href="#sk-conferir"]::after{content:""; flex:none; width:8px; height:8px; border-radius:50%; background:var(--coral-500)}
 .tabs a.cur[href^="#conferir"], .tabs a.cur[href="#sk-conferir"]{background:var(--ink); color:var(--text-inv-1)}
 @media (max-width:1060px){
-  .tabs{top:calc(var(--top-h) + var(--s-2))}
+  .tabs{top:calc(var(--top-h) + var(--s-2)); outline-width:var(--s-2)}
   /* as bordas esmaecem só do lado que ainda tem aba escondida (a rolagem da própria barra move o esmaecido) */
   .tabs{border-radius:var(--r-md); padding-right:24px; scroll-padding-inline:24px;
     -webkit-mask:linear-gradient(90deg, transparent 0, #000 var(--tabs-fl), #000 calc(100% - var(--tabs-fr)), transparent);
@@ -1568,7 +1541,6 @@ body::before{height:3px; background:var(--coral-500)}   /* barra de leitura: man
     .tabs{animation:pp-tabs-fade linear both; animation-timeline:scroll(self inline)}
   }
 }
-@supports not (backdrop-filter:blur(1px)){ .tabs{background:var(--paper)} }
 
 /* chips de filtro e sugestões */
 :where(.fc, .kf, .sg){--elev:0 0 #0000; flex:none; display:inline-flex; align-items:center; gap:var(--s-2); min-height:40px; padding:0 var(--s-4);
@@ -1666,26 +1638,26 @@ body::before{height:3px; background:var(--coral-500)}   /* barra de leitura: man
 
 
 /* ===================================================================
-   8.13 CARD DE PROMPT (continua escuro; nada de decoração dentro do .pt)
+   8.13 CARD DE PROMPT (fundo claro, borda de 2 px na cor do guia, como o "Prompt bom"; nada de decoração dentro do .pt)
    =================================================================== */
 .pgrid{display:grid; gap:var(--grid-gap); grid-template-columns:repeat(auto-fill, minmax(min(100%, 340px), 1fr))}
 .pgrid:not(#lib) > .pcard:last-child:nth-child(odd){grid-column:1 / -1}
 .pcard, .pgrid.light .pcard{--elev:var(--sh-2);
   position:relative; display:flex; flex-direction:column; gap:var(--s-4); min-width:0; padding:var(--card-pad);
-  border:0; border-radius:var(--r-md); background:var(--ink); color:var(--text-inv-1); box-shadow:var(--elev); transform:none;
+  border:2px solid var(--g-mid); border-radius:var(--r-md); background:var(--surface); color:var(--text-1); box-shadow:var(--elev); transform:none;
   transition:box-shadow var(--t-2) var(--ease-out)}
 .pcard .pl, .pgrid.light .pcard .pl{display:flex; align-items:center; gap:var(--s-2); margin:0;
-  font:600 var(--fs-base)/1.35 var(--font-text); letter-spacing:0; text-transform:none; color:var(--text-inv-1)}
+  font:600 var(--fs-base)/1.35 var(--font-text); letter-spacing:0; text-transform:none; color:var(--text-1)}
 .pcard .pl::before{content:""; flex:none; width:10px; height:10px; border-radius:3px; background:var(--g-mid)}   /* ponto na cor do guia */
 .pcard .pt{display:block; flex:1; margin:0; padding:var(--s-4) var(--s-5);
-  border-radius:var(--r-sm) var(--r-sm) var(--r-sm) 4px;   /* cara de mensagem */
-  background:var(--ink-2); color:var(--text-inv-1); font:400 var(--fs-base)/var(--lh-prompt) var(--font-text); overflow-wrap:break-word}
-.pcard .pt .ph{background:rgb(217 119 87 / .18); color:var(--coral-200); box-shadow:inset 0 -1.5px 0 var(--coral-500)}
-.pcard .pact{display:flex; align-items:center; gap:var(--s-2); padding-top:var(--s-3); border-top:1px solid var(--line-inv)}
+  border:2px solid var(--line); border-radius:var(--r-sm) var(--r-sm) var(--r-sm) 4px;   /* cara de mensagem */
+  background:var(--surface-sunk); color:var(--text-1); font:400 var(--fs-base)/var(--lh-prompt) var(--font-text); overflow-wrap:break-word}
+.pcard .pt .ph{background:var(--coral-50); color:var(--coral-700); box-shadow:inset 0 -1.5px 0 var(--coral-500)}
+.pcard .pact{display:flex; align-items:center; gap:var(--s-2); padding-top:var(--s-3); border-top:1px solid var(--line)}
 .pcard .cp{align-self:auto}
-.pcard .fav, .pgrid.light .fav{border:2px solid var(--line-ctl-inv); border-radius:var(--r-sm); background:transparent; color:var(--text-inv-2);
+.pcard .fav, .pgrid.light .fav{border:2px solid var(--line-ctl); border-radius:var(--r-sm); background:transparent; color:var(--text-2);
   transition:border-color var(--t-2), color var(--t-2), background-color var(--t-2)}
-@media (hover:hover){ .pcard .fav:hover{border-color:var(--coral-300); color:var(--coral-300)} }
+@media (hover:hover){ .pcard .fav:hover{border-color:var(--coral-600); color:var(--coral-600)} }
 .pcard .fav svg{transform-origin:50% 55%}
 .pcard .fav[aria-pressed="true"], .pgrid.light .fav[aria-pressed="true"]{background:var(--coral-500); border-color:var(--coral-500); color:var(--ink)}
 .pcard .fav[aria-pressed="true"] svg{fill:currentColor}
@@ -1841,6 +1813,16 @@ footer span:last-child{margin-left:auto; padding:4px 12px; border-radius:var(--r
 .hs button{flex:none; min-height:44px; border-radius:var(--r-pill); padding:0 var(--s-6)}
 .hs button svg{display:none}
 @media (hover:hover){ .hs:hover{box-shadow:var(--sh-3)} }
+/* dica do atalho "/" dentro do campo; no toque (celular) não há teclado, então some */
+.hs kbd{flex:none; margin-right:var(--s-1); pointer-events:none}
+@media (hover:none), (max-width:599px){ .hs kbd{display:none} }
+
+/* regra de ouro no Início: uma linha com link (o bloco grande fica só em Regras de uso) */
+.goldline{display:flex; align-items:flex-start; gap:var(--s-3); max-width:var(--measure); margin:var(--block) 0 0;
+  font:400 var(--fs-base)/1.5 var(--font-text); color:var(--text-2)}
+.goldline svg.i{flex:none; width:20px; height:20px; margin-top:2px; color:var(--coral-700)}
+.goldline b{color:var(--text-1)}
+.goldline a{color:var(--coral-700); font-weight:600; text-decoration:underline; text-underline-offset:3px}
 
 /* atalhos que o JS mostra (Continuar de onde parou, Meus favoritos): botões de contorno pequenos com ícone */
 .hlinks{grid-area:links; display:flex; flex-wrap:wrap; gap:var(--s-2); margin:0}
@@ -1915,13 +1897,20 @@ footer span:last-child{margin-left:auto; padding:4px 12px; border-radius:var(--r
   .goal:hover > svg.ci{background:var(--coral-500); color:var(--ink); transform:translateX(3px)}
 }
 .goal:active{transform:translateY(0) scale(.995)}
-@media (min-width:600px){ .goals{--cols:2} }
+@media (min-width:600px){ .goals{--cols:2} #inicio .goal:last-child{flex-basis:100%} }   /* 2 colunas: o 7º card ocupa a linha toda (sem card órfão) */
 @media (min-width:1061px){
-  .goals{--cols:3}
+  .goals{--cols:2}
   .goal{grid-template-columns:minmax(0,1fr) auto; grid-template-rows:auto 1fr; grid-template-areas:"ico go" "txt txt"; align-items:start; row-gap:var(--s-5); min-height:196px}
   .goal > span:not(.bd){align-self:end}
 }
-@media (min-width:1400px){ .goals{--cols:4} }
+@media (min-width:1061px) and (max-width:1279px){   /* computador estreito com o menu: 2 colunas, card na horizontal (ícone, texto, seta) */
+  #inicio .goal{grid-template-columns:auto minmax(0,1fr) auto; grid-template-rows:none; grid-template-areas:"ico txt go"; align-items:center; row-gap:0; min-height:0}
+  #inicio .goal > span:not(.bd){align-self:center}
+}
+@media (min-width:1280px){   /* 4 + 3: a última linha de 3 fica centralizada (o menu lateral já ocupa espaço, então 4 colunas só a partir daqui) */
+  .goals{--cols:4}
+  #inicio .goal:last-child{flex-basis:calc((100% - 3 * var(--grid-gap)) / 4)}
+}
 @media (max-width:599px){
   .goal{min-height:76px; padding:var(--s-4); column-gap:var(--s-3)}
   .goal > .bd{--tile:40px}
@@ -2053,23 +2042,8 @@ footer span:last-child{margin-left:auto; padding:4px 12px; border-radius:var(--r
 
 
 /* ===================================================================
-   8.20 "COMO USAR ESTE MANUAL": lead dividido (lead2 + verbete .dfn + nota com cadeado) e trilha de 4 passos
+   8.20 "COMO USAR ESTE MANUAL": só a trilha de 4 passos (a definição de prompt e o aviso dos [colchetes] ficam em "Como escrever um bom prompt")
    =================================================================== */
-#inicio .lead2{margin-bottom:var(--s-5)}
-.dfn{position:relative; max-width:var(--measure); margin:0 0 var(--s-4); padding:var(--s-5) var(--s-6) var(--s-5) calc(var(--s-6) + 48px);
-  border:2px solid var(--line); border-top:3px solid var(--coral-500); border-radius:var(--r-md); background:var(--surface); box-shadow:var(--sh-1);
-  font:400 var(--fs-read)/var(--lh-body) var(--font-text); color:var(--text-1)}
-.dfn::before{content:""; position:absolute; left:var(--s-5); top:var(--s-5); width:36px; height:36px; border-radius:var(--r-blob); background:var(--coral-50)}
-.dfn::after{content:""; position:absolute; left:calc(var(--s-5) + 9px); top:calc(var(--s-5) + 9px); width:18px; height:18px; background:var(--coral-700);
-  -webkit-mask:var(--ico-chat) center/contain no-repeat; mask:var(--ico-chat) center/contain no-repeat}
-.dfn b{font:600 var(--fs-lg)/1 var(--font-display); letter-spacing:var(--tr-title)}
-@media (max-width:599px){   /* mesmo recuo da nota no celular */
-  .dfn{padding:var(--s-4) var(--s-5) var(--s-4) calc(var(--s-5) + 40px)}
-  .dfn::before{left:var(--s-4); top:var(--s-4); width:32px; height:32px}
-  .dfn::after{left:calc(var(--s-4) + 7px); top:calc(var(--s-4) + 7px)}
-}
-#inicio .note{margin:0}
-
 .path{position:relative; display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); align-items:stretch; gap:var(--grid-gap); margin:var(--block) 0 0}
 .pstep{position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:var(--s-3); min-width:0; margin:0; padding:var(--s-5);
   border:2px solid var(--line); border-radius:var(--r-md); background:var(--surface); box-shadow:var(--sh-1);
@@ -2141,7 +2115,6 @@ footer span:last-child{margin-left:auto; padding:4px 12px; border-radius:var(--r
 @media print{
   .pstep .bd{display:none !important}
   #inicio .gold{margin-top:8mm}
-  #inicio .dfn, #inicio .note{margin:0 0 2.5mm}
 }
 
 /* ===== identidade-guias.css ===== */
@@ -2503,6 +2476,23 @@ ul.plain li::before{content:""; position:absolute; left:2px; top:.62em; width:7p
   .er > span::before{margin-right:6px}
 }
 
+/* ===================================================================
+   MENU FLUTUANTE DO GUIA (ponto 4): 4 itens, fundo opaco, o item da seção que está na tela fica marcado
+   No celular a linha vira 4 colunas iguais, com o texto quebrando em 2 linhas quando precisa.
+   Escolha: linha de 4 itens (e não o seletor "Ir para…") porque o leitor vê todos os destinos e o
+   marcado de uma vez, vai a cada parte com 1 toque (o seletor pede 2) e nada rola nem é cortado.
+   =================================================================== */
+.tabs.gtabs a{flex:1 1 auto; justify-content:center}
+@media (max-width:1060px){
+  .tabs.gtabs{padding:6px; overflow:visible; -webkit-mask:none; mask:none; animation:none}
+}
+@media (max-width:599px){
+  .tabs.gtabs{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:2px; padding:4px; border-radius:var(--r-md)}
+  .tabs.gtabs a{min-width:0; min-height:48px; padding:6px 2px; gap:5px; border-radius:var(--r-sm); justify-content:center; text-align:center;
+    font:500 var(--fs-xs)/1.2 var(--font-text); white-space:normal; text-wrap:balance}
+  .tabs.gtabs a svg.i{display:none}
+}
+
 }  /* fim do @media screen */
 
 /* ===== identidade-paginas.css ===== */
@@ -2512,8 +2502,6 @@ ul.plain li::before{content:""; position:absolute; left:2px; top:.62em; width:7p
 
 /* Regras: div.rules virou ol.rules (leitor de tela conta "4 itens"). Sem marcador também na impressão. */
 ol.rules{list-style:none; margin:0; padding:0}
-/* impressão (continua com o legado): o ícone novo do glossário ganha um respiro antes do termo */
-@media print{ .gloss dt{display:flex; align-items:center; gap:2mm} }
 
 @media screen{
 
@@ -2598,9 +2586,9 @@ ol.rules{list-style:none; margin:0; padding:0}
 @media (min-width:1200px){
   /* a janela acompanha a altura da legenda (o crédito fica logo embaixo dela) */
   .tela{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); grid-template-rows:auto auto auto;
-    grid-template-areas:"scr lgh" "scr leg" "cap ."; column-gap:var(--s-7); row-gap:var(--s-4)}
+    grid-template-areas:"scr lgh" "scr leg" "cap ."; column-gap:var(--s-6); row-gap:var(--s-3)}
   .tela > .scr{grid-area:scr; align-self:stretch; display:flex; flex-direction:column}
-  .tela > .scr > .rs-app{flex:1 1 auto; height:auto; min-height:420px}
+  .tela > .scr > .rs-app{flex:1 1 auto; height:auto; min-height:340px}
   .tela > .capt{grid-area:cap} .tela > .lgh{grid-area:lgh; align-self:end} .tela > .legend{grid-area:leg}
 }
 
@@ -2612,7 +2600,7 @@ ol.rules{list-style:none; margin:0; padding:0}
 .tela .wbar .url{margin-left:var(--s-3); padding:3px 10px; border-radius:var(--r-pill); background:var(--surface); font:400 var(--fs-xs)/1.4 var(--font-text); color:var(--text-2)}
 
 /* o desenho */
-.scr .rs-app{display:flex; flex-direction:row; height:420px; background:var(--paper); color:var(--text-2); font:400 var(--fs-xs)/1.35 var(--font-text)}
+.scr .rs-app{display:flex; flex-direction:row; height:340px; background:var(--paper); color:var(--text-2); font:400 var(--fs-xs)/1.35 var(--font-text)}
 .scr .rs-side{flex:none; display:flex; flex-direction:column; gap:1px; width:186px; padding:14px 10px 12px;
   background:var(--paper-2); border-right:1px solid var(--line); border-bottom:0; color:var(--text-2)}
 .scr .rs-top{display:flex; align-items:center; justify-content:space-between; margin:0 6px 10px}
@@ -2630,7 +2618,7 @@ ol.rules{list-style:none; margin:0; padding:0}
 .scr .rs-user{display:flex; align-items:center; gap:8px; margin-top:auto; padding:10px 6px 0; border-top:1px solid var(--line); color:var(--text-2); white-space:nowrap}
 .scr .rs-user b{color:var(--text-1)}
 .scr .rs-av{display:inline-grid; place-items:center; flex:none; width:24px; height:24px; border-radius:50%; background:var(--text-2); color:var(--paper); font-weight:600}
-.scr .rs-main{flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; padding:20px 18px}
+.scr .rs-main{flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:12px 18px}
 .scr .rs-greet{display:flex; align-items:center; gap:10px; font:400 22px/1.2 var(--font-display); color:var(--text-2); text-align:center}
 .scr .rs-greet svg{flex:none; width:28px; height:28px}
 .scr .rs-box{width:100%; padding:12px 12px 10px; border:2px solid var(--line-2); border-radius:16px; background:var(--surface); box-shadow:var(--sh-2)}
@@ -2671,9 +2659,9 @@ ol.rules{list-style:none; margin:0; padding:0}
   -webkit-mask:var(--ico-info) center/contain no-repeat; mask:var(--ico-info) center/contain no-repeat}
 @media (hover:none){ .tela .lgh{display:none} }   /* "passe o mouse" não vale no toque (antes também ficava oculto no celular) */
 .tela .legend.l5{display:flex; flex-direction:column; gap:var(--s-2); margin:0}
-.tela .lg{--elev:0 0 #0000; position:relative; display:block; width:100%; min-height:56px; margin:0; padding:var(--s-3) var(--s-4) var(--s-3) calc(var(--s-4) + 36px);
+.tela .lg{--elev:0 0 #0000; position:relative; display:block; width:100%; min-height:0; margin:0; padding:var(--s-2) var(--s-4) var(--s-2) calc(var(--s-4) + 36px);
   border:2px solid var(--line); border-radius:var(--r-sm); background:var(--surface); color:var(--text-2); text-align:left; cursor:pointer;
-  font:400 var(--fs-base)/1.45 var(--font-text); box-shadow:var(--elev); transform:none; -webkit-tap-highlight-color:transparent;
+  font:400 var(--fs-sm)/1.4 var(--font-text); box-shadow:var(--elev); transform:none; -webkit-tap-highlight-color:transparent;
   transition:background-color var(--t-2), border-color var(--t-2), box-shadow var(--t-2)}
 .tela .lg b{display:flex; align-items:center; gap:var(--s-3); margin:0 0 2px -36px; font:600 var(--fs-base)/1.35 var(--font-text); color:var(--text-1); text-decoration:none}
 @media (hover:hover){
@@ -2750,7 +2738,7 @@ ol.rules{list-style:none; margin:0; padding:0}
 /* -------------------------------------------------------------------
    CICLO DE AJUSTE (8.33): 1 > 2 > 3 em linha, volta tracejada do 3 para o 2, item 4 obrigatório embaixo
    ------------------------------------------------------------------- */
-.iter{position:relative; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); column-gap:var(--grid-gap); row-gap:calc(var(--grid-gap) + var(--s-8))}
+.iter{position:relative; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); column-gap:var(--grid-gap); row-gap:var(--grid-gap)}
 .itc{position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:var(--s-3); min-width:0; margin:0;
   padding:var(--s-5) var(--s-5) var(--s-6); border:2px solid var(--line); border-radius:var(--r-md); background:var(--surface); box-shadow:var(--sh-1);
   color:var(--text-1); font:400 var(--fs-base)/1.55 var(--font-text)}
@@ -2766,11 +2754,6 @@ ol.rules{list-style:none; margin:0; padding:0}
   background:linear-gradient(90deg, var(--coral-300) calc(100% - 16px), var(--coral-600) 0); pointer-events:none;
   -webkit-mask:repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 11px) left center / calc(100% - 14px) 2px no-repeat, var(--ico-right) right center / 16px 16px no-repeat;
           mask:repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 11px) left center / calc(100% - 14px) 2px no-repeat, var(--ico-right) right center / 16px 16px no-repeat}
-/* volta do 3 para o 2, desenhada embaixo dos cards, com a ponta subindo para o 2 */
-.itc:nth-child(3)::after{content:""; position:absolute; top:calc(100% + 6px); right:50%; width:calc(100% + var(--grid-gap)); height:22px;
-  border:2px dashed var(--coral-300); border-top:0; border-radius:0 0 22px 22px; pointer-events:none}
-.itc:nth-child(2)::before{content:""; position:absolute; left:50%; top:calc(100% + 1px); width:14px; height:14px; margin-left:-7px;
-  background:var(--coral-500); -webkit-mask:var(--ico-right) center/contain no-repeat; mask:var(--ico-right) center/contain no-repeat; transform:rotate(-90deg); pointer-events:none}
 /* item 4: "você confere" (tinta + carimbo) */
 .itc:nth-child(4){grid-column:1 / -1; flex-direction:row; align-items:center; gap:var(--s-4); margin-right:4px; padding:var(--s-5) var(--s-6);
   background:var(--ink); border-color:var(--ink-fg); color:var(--text-inv-1); box-shadow:var(--sh-stamp)}
@@ -2781,9 +2764,8 @@ ol.rules{list-style:none; margin:0; padding:0}
   .iter{grid-template-columns:minmax(0,1fr); row-gap:var(--s-6)}
   .itc{display:grid; grid-template-columns:36px minmax(0,1fr); column-gap:var(--s-4); align-items:start; padding:var(--s-4) var(--s-5) var(--s-5) var(--s-4)}
   .itc > div{padding-top:6px}
-  .itc:nth-child(2)::before{display:none}
   /* setas descem entre os cards empilhados */
-  .itc:nth-child(-n+3)::after{top:calc(100% + 4px); left:calc(var(--s-4) + 10px); right:auto; width:16px; height:16px; border:0; border-radius:0;
+  .itc:nth-child(-n+2)::after{top:calc(100% + 4px); left:calc(var(--s-4) + 10px); right:auto; width:16px; height:16px; border:0; border-radius:0;
     background:var(--coral-600); -webkit-mask:var(--ico-right) center/contain no-repeat; mask:var(--ico-right) center/contain no-repeat; transform:rotate(90deg)}
   .itc:nth-child(4){margin-right:4px; padding:var(--s-4) var(--s-5) var(--s-4) var(--s-4)}
   .itc:nth-child(4) > div{padding-top:0; align-self:center}
@@ -2793,18 +2775,14 @@ ol.rules{list-style:none; margin:0; padding:0}
 /* -------------------------------------------------------------------
    GLOSSÁRIO (8.34): painel único, divisórias finas, ícone no termo
    ------------------------------------------------------------------- */
-.gloss{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:0; margin:0; overflow:hidden;
-  border:2px solid var(--line); border-radius:var(--r-md); background:var(--surface); box-shadow:var(--sh-1)}
-/* divisórias por sombra de 1 px; células sem fundo próprio (senão a célula seguinte cobre a linha da anterior) */
-.gloss > div{display:flex; flex-direction:column; gap:var(--s-2); min-width:0; margin:0; padding:var(--s-5) var(--s-5) var(--s-6);
-  border-radius:0; background:transparent; box-shadow:1px 0 0 var(--line), 0 1px 0 var(--line)}
-.gloss dt{display:flex; align-items:center; gap:var(--s-3); margin:0; font:600 var(--fs-md)/1.3 var(--font-text); color:var(--text-1)}
-.gloss dt > .bd{--tile:36px}
-.gloss dd{margin:0; padding-left:48px; font:400 var(--fs-base)/1.5 var(--font-text); color:var(--text-2)}
-@media (max-width:1060px){ .gloss{grid-template-columns:repeat(2, minmax(0,1fr))} }
+.gloss{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); column-gap:var(--s-8); row-gap:0; margin:0; padding:0}
+.gloss > div{display:grid; grid-template-columns:minmax(140px, 36%) minmax(0,1fr); column-gap:var(--s-4); align-items:baseline; min-width:0; margin:0; padding:var(--s-3) 0; border-radius:0; background:transparent;
+  border-bottom:1px solid var(--line)}
+.gloss dt{margin:0; font:600 var(--fs-base)/1.45 var(--font-text); color:var(--text-1)}
+.gloss dd{margin:0; font:400 var(--fs-base)/1.5 var(--font-text); color:var(--text-2)}
 @media (max-width:599px){
   .gloss{grid-template-columns:minmax(0,1fr)}
-  .gloss > div{padding:var(--s-4) var(--s-5)}
+  .gloss > div{grid-template-columns:minmax(0,1fr); row-gap:2px}
 }
 
 
@@ -2899,7 +2877,7 @@ ol.rules{list-style:none; margin:0; padding:0}
 
 /* ALTO CONTRASTE DO WINDOWS: desenhos por máscara e fundos decorativos ganham as cores do sistema */
 @media (forced-colors: active){
-  .tela .lgh::before, .itc:nth-child(-n+2)::after, .itc:nth-child(2)::before{background:CanvasText}
+  .tela .lgh::before, .itc:nth-child(-n+2)::after{background:CanvasText}
   .anat .seg, :is(.k1, .k2, .k3, .k4){box-shadow:none; text-decoration:underline}
   .skkey i{background:CanvasText}
   .scr [data-k].hl{outline:3px solid Highlight}
@@ -3504,11 +3482,11 @@ ol.rules{list-style:none; margin:0; padding:0}
   /* ===== INTERAÇÃO ===== */
   @media (hover:hover){
     /* blocos de leitura: não se mexem, mas reagem (borda coral e sombra maior) */
-    :where(li.rule, .gloss > div, .er, .use, .flow .fn:not(:last-child), .skc, .ak){
+    :where(li.rule, .er, .use, .flow .fn:not(:last-child), .skc, .ak){
       transition:box-shadow var(--t-2) var(--ease-out), border-color var(--t-2), background-color var(--t-2)}
     :where(li.rule, .use, .flow .fn:not(:last-child), .skc, .ak):hover{border-color:var(--coral-300); box-shadow:var(--sh-2)}
     :where(li.rule, .use, .flow .fn:not(:last-child), .skc, .ak):hover .bd{background:var(--g-deep); color:#fff}
-    .gloss > div:hover, .er:hover{background:var(--coral-50)}
+    .er:hover{background:var(--coral-50)}
 
     /* passo a passo: a linha acende e o número preenche */
     ol.tl.big > li{transition:background-color var(--t-2) var(--ease-out); border-radius:var(--r-sm)}
@@ -3575,9 +3553,6 @@ ol.rules{list-style:none; margin:0; padding:0}
   /* fluxo "Como funciona": sai o trilho atrás dos cards; entram setas entre eles */
   .flow::before{display:none}
 
-  /* volta do 3 para o 2 em "Como ajustar a resposta": linha cheia */
-  .itc:nth-child(3)::after{border-style:solid; border-width:0 2.5px 2.5px}
-
   /* --- seta para baixo (cards empilhados) --- */
   @media (max-width:599px){
     #primeiros ol.tl.big{gap:var(--s-7)}
@@ -3585,7 +3560,7 @@ ol.rules{list-style:none; margin:0; padding:0}
       -webkit-mask:var(--chev-d) center bottom 7px / 14px 9px no-repeat, linear-gradient(#000 0 0) center top 3px / 2.5px calc(100% - 20px) no-repeat;
               mask:var(--chev-d) center bottom 7px / 14px 9px no-repeat, linear-gradient(#000 0 0) center top 3px / 2.5px calc(100% - 20px) no-repeat}
     #primeiros ol.tl.big li:last-child::after{display:none}
-    .itc:nth-child(-n+3)::after{left:50%; right:auto; top:100%; width:14px; height:var(--s-7); margin:0 0 0 -7px; border:0; border-radius:0; transform:none;
+    .itc:nth-child(-n+2)::after{left:50%; right:auto; top:100%; width:14px; height:var(--s-7); margin:0 0 0 -7px; border:0; border-radius:0; transform:none;
       background:var(--coral-300);
       -webkit-mask:var(--chev-d) center bottom 7px / 14px 9px no-repeat, linear-gradient(#000 0 0) center top 3px / 2.5px calc(100% - 20px) no-repeat;
               mask:var(--chev-d) center bottom 7px / 14px 9px no-repeat, linear-gradient(#000 0 0) center top 3px / 2.5px calc(100% - 20px) no-repeat}
@@ -3622,17 +3597,8 @@ ol.rules{list-style:none; margin:0; padding:0}
     #primeiros ol.tl.big li > .bd{top:var(--s-4); right:var(--s-4)}
   }
 
-  /* ===== CARD DE PROMPT: selo "Exemplo" no canto, para ficar claro que é para adaptar ===== */
-  .pcard .pl::after{content:"Exemplo"; flex:none; margin-left:auto; padding:2px 10px; border-radius:999px;
-    border:1.5px solid var(--line-ctl-inv); color:var(--text-inv-2); font:500 var(--fs-xs)/1.4 var(--font-text)}
-  #pp-pref .pl::after{content:none}
-
-  /* ===== AVISO "SÃO EXEMPLOS" acima dos cards de prompt: nota em destaque ===== */
-  .lead2.exnote{max-width:var(--measure); padding:var(--s-4) var(--s-5) var(--s-4) calc(var(--s-5) + 30px); position:relative;
-    background:var(--coral-50); border:2px solid var(--coral-200); border-radius:var(--r-md); box-shadow:var(--sh-1); color:var(--text-2)}
-  .lead2.exnote::before{content:""; position:absolute; left:var(--s-5); top:calc(var(--s-4) + 3px); width:18px; height:18px; background:var(--coral-600);
-    -webkit-mask:var(--spark) center/contain no-repeat; mask:var(--spark) center/contain no-repeat}
-  .lead2.exnote b{color:var(--text-1)}
+  /* ===== AVISO sob "Exemplos de prompt" nos guias e em Skills: uma linha discreta (o aviso completo fica em Bom prompt e em Exemplos de prompt) ===== */
+  .exmini{max-width:var(--measure); margin:calc(var(--s-2) * -1) 0 var(--s-4); font:400 var(--fs-sm)/1.5 var(--font-text); color:var(--text-2)}
 }
 
 /* ===== RODAPÉ: link do termo de uso ===== */
@@ -3641,8 +3607,8 @@ footer a.ftermo{display:inline-flex; align-items:center; padding:4px 12px; borde
 footer a.ftermo:focus-visible{outline:3px solid var(--coral-500); outline-offset:2px}
 
 /* ===== CARD QUE DEPENDE DE OUTRO: "Use depois de" ===== */
-.pcard .pdep{margin:0 0 6px; font:500 var(--fs-xs)/1.4 var(--font-text); color:var(--text-inv-2)}
-.pcard .pdep b{font-weight:700; color:var(--coral-300)}
+.pcard .pdep{margin:0 0 6px; font:500 var(--fs-xs)/1.4 var(--font-text); color:var(--text-2)}
+.pcard .pdep b{font-weight:700; color:var(--coral-700)}
 
 /* ===== DEIXE ESTE PROMPT MELHOR (antes e depois) ===== */
 .melhor{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:0 0 8px}
@@ -3675,17 +3641,32 @@ footer a.ftermo:focus-visible{outline:3px solid var(--coral-500); outline-offset
 .qo.ok{border-color:var(--ok-500); background:var(--ok-50)}
 .qo.ok .ql{background:var(--ok-500); color:#fff}
 .qo.no{border-color:var(--coral-600); background:var(--coral-50)}
+
+/* ===== FAIXA "TREINAR" (no fim do guia, fechada por padrão): Deixe este prompt melhor + Qual prompt é melhor? ===== */
+.treinar{margin:var(--section) 0 0; border:var(--bw) solid var(--ink-fg); border-radius:var(--r-md); background:var(--surface)}
+.treinar > summary{display:flex; align-items:center; gap:var(--s-4); padding:var(--s-5) var(--card-pad); border-radius:calc(var(--r-md) - 2px); cursor:pointer; list-style:none}
+.treinar > summary::-webkit-details-marker{display:none}
+.treinar > summary::after{content:""; flex:none; width:10px; height:10px; margin:0 var(--s-2) 0 auto; border:solid var(--coral-700); border-width:0 3px 3px 0; transform:translateY(-3px) rotate(45deg); transition:transform var(--t-2) var(--ease-out)}
+.treinar[open] > summary::after{transform:translateY(2px) rotate(-135deg)}
+.treinar > summary:focus-visible{outline:3px solid var(--coral-500); outline-offset:3px}
+.treinar .trt{flex:none; font:600 var(--fs-lg)/1.25 var(--font-display); letter-spacing:var(--tr-title); color:var(--text-1)}
+.treinar .trd{min-width:0; font:400 var(--fs-base)/1.5 var(--font-text); color:var(--text-2)}
+@media (hover:hover){ .treinar > summary:hover .trt{color:var(--coral-700)} }
+.treinar .trb{padding:0 var(--card-pad) var(--card-pad); border-top:1.5px dashed var(--line-2)}
+.treinar .trb > .lbl{margin-top:var(--block); font-size:var(--fs-lg)}
+.treinar .trb > .lbl::before{width:14px; height:14px}
+@media (max-width:599px){
+  .treinar > summary{flex-wrap:wrap; row-gap:var(--s-1)}
+  .treinar .trd{flex:1 1 100%; order:3}
+  .treinar > summary::after{margin-left:auto}
+}
 .qo.no .ql{background:var(--coral-600); color:#fff}
 .qz .qw{margin:12px 0 0; font:400 15px/1.5 var(--font-text); color:var(--text-2)}
 .qz .qw b{color:var(--text-1)}
 
-/* ===== MENU: "Bom prompt" em destaque (preto com laranja) ===== */
-.links a[data-v="bom-prompt"]{background:var(--ink); color:var(--text-inv-1); font-weight:700; margin:4px 0}
-.links a[data-v="bom-prompt"] svg.ni{color:var(--coral-500)}
-@media (hover:hover){ .links a[data-v="bom-prompt"]:hover{background:var(--ink-3); color:var(--text-inv-1)} .links a[data-v="bom-prompt"]:hover svg.ni{color:var(--coral-500)} }
-.links a[data-v="bom-prompt"][aria-current]{background:var(--ink); color:var(--coral-300); box-shadow:inset 0 0 0 2px var(--coral-500)}
-.links a[data-v="bom-prompt"][aria-current] svg.ni{color:var(--coral-500)}
-.links a[data-v="bom-prompt"]:focus-visible{outline:3px solid var(--coral-500); outline-offset:2px}
+/* ===== MENU: "Bom prompt" igual aos outros itens, com bolinha coral de "novo" ===== */
+.links a .nv{width:8px; height:8px; margin-left:auto; flex:none; border-radius:var(--r-pill); background:var(--coral-500); box-shadow:0 0 0 3px var(--coral-100)}
+html[data-theme="dark"] .links a .nv{box-shadow:0 0 0 3px rgb(217 119 87 / .28)}
 
 /* Início: "Continuar de onde você parou" e "Meus favoritos" no canto de baixo à direita do topo */
 .hlinks{justify-self:stretch; justify-content:flex-end}
@@ -3698,7 +3679,7 @@ footer a.ftermo:focus-visible{outline:3px solid var(--coral-500); outline-offset
   /* FOCO ÚNICO (parte 5): anel de 3 px + vão preenchido; a sombra do componente (--elev) continua */
   :focus-visible{outline:3px solid var(--focus); outline-offset:2px; box-shadow:0 0 0 2px var(--focus-gap), var(--elev)}
   /* dentro de superfícies escuras: anel marfim, vão escuro */
-  :is(.gold, .pcard, .skfile, .mustbar, li.must, .flow .fn:last-child, .path .pstep:last-child, #tour, .toast){
+  :is(.gold, .skfile, .mustbar, li.must, .flow .fn:last-child, .path .pstep:last-child, #tour, .toast){
     --focus:var(--text-inv-1); --focus-gap:var(--ink)}
   /* campos em pílula: anel no contêiner, para não ficar cortado */
   :is(.hs, .sfield):focus-within{outline:3px solid var(--focus); outline-offset:3px}
@@ -3813,8 +3794,7 @@ html[data-theme="dark"] .skw.yes > b svg.ci{background:var(--ok-500)}
 html[data-theme="dark"] :where(.fc, .kf).on,
 html[data-theme="dark"] :where(.fc, .kf)[aria-pressed="true"]{border-color:var(--ink-fg)}
 
-/* barras translúcidas (abas do guia, topo do celular, filtro de exemplos): vidro escuro */
-html[data-theme="dark"] .tabs,
+/* barras translúcidas (topo do celular, filtro de exemplos): vidro escuro. As abas do guia são opacas (usam --paper). */
 html[data-theme="dark"] .top,
 html[data-theme="dark"] #prompts .filt{background:rgb(27 26 23 / .92)}
 
@@ -3826,8 +3806,6 @@ html[data-theme="dark"] .band .gnum{opacity:.45}
 /* blocos coloridos das 4 partes: fundo claro, ícone escuro */
 html[data-theme="dark"] .akb{color:var(--ink)}
 
-/* "Bom prompt" no menu: o preto continua, com contorno coral para não sumir no fundo escuro */
-html[data-theme="dark"] .links a[data-v="bom-prompt"]{box-shadow:inset 0 0 0 1.5px var(--coral-500)}
 }
 
 /* ===== BOTÃO DE TEMA (menu lateral) ===== */

@@ -70,8 +70,7 @@ html[data-theme="dark"] .skw.yes > b svg.ci{background:var(--ok-500)}
 html[data-theme="dark"] :where(.fc, .kf).on,
 html[data-theme="dark"] :where(.fc, .kf)[aria-pressed="true"]{border-color:var(--ink-fg)}
 
-/* barras translúcidas (abas do guia, topo do celular, filtro de exemplos): vidro escuro */
-html[data-theme="dark"] .tabs,
+/* barras translúcidas (topo do celular, filtro de exemplos): vidro escuro. As abas do guia são opacas (usam --paper). */
 html[data-theme="dark"] .top,
 html[data-theme="dark"] #prompts .filt{background:rgb(27 26 23 / .92)}
 
@@ -83,8 +82,6 @@ html[data-theme="dark"] .band .gnum{opacity:.45}
 /* blocos coloridos das 4 partes: fundo claro, ícone escuro */
 html[data-theme="dark"] .akb{color:var(--ink)}
 
-/* "Bom prompt" no menu: o preto continua, com contorno coral para não sumir no fundo escuro */
-html[data-theme="dark"] .links a[data-v="bom-prompt"]{box-shadow:inset 0 0 0 1.5px var(--coral-500)}
 }
 
 /* ===== BOTÃO DE TEMA (menu lateral) ===== */

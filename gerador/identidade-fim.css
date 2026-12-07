@@ -5,7 +5,7 @@
   /* FOCO ÚNICO (parte 5): anel de 3 px + vão preenchido; a sombra do componente (--elev) continua */
   :focus-visible{outline:3px solid var(--focus); outline-offset:2px; box-shadow:0 0 0 2px var(--focus-gap), var(--elev)}
   /* dentro de superfícies escuras: anel marfim, vão escuro */
-  :is(.gold, .pcard, .skfile, .mustbar, li.must, .flow .fn:last-child, .path .pstep:last-child, #tour, .toast){
+  :is(.gold, .skfile, .mustbar, li.must, .flow .fn:last-child, .path .pstep:last-child, #tour, .toast){
     --focus:var(--text-inv-1); --focus-gap:var(--ink)}
   /* campos em pílula: anel no contêiner, para não ficar cortado */
   :is(.hs, .sfield):focus-within{outline:3px solid var(--focus); outline-offset:3px}

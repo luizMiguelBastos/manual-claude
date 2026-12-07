@@ -92,9 +92,9 @@ def build(out_dir):
 
     # componentes reais
     goals = grab(ini, r'<div class="goals">')
-    gold = grab(ini, r'<div class="gold"')
+    gold = grab(reg, r'<div class="gold"')   # o bloco grande fica só em Regras de uso (o Início tem só uma linha com link)
     path = grab(ini, r'<div class="path">')
-    note = grab(ini, r'<p class="note note--lock"')
+    note = grab(pri, r'<p class="capt note"')
     hero = grab(ini, r'<div class="hero">')
     tabs = grab(g1, r'<div class="tabs"')
     flow = grab(g1, r'<div class="flow">')
@@ -126,7 +126,7 @@ def build(out_dir):
         ('forma', 'Forma: raios e sombras', '<div class="ig-rs">%s</div><div class="ig-rs">%s</div>' % (raios, sombras)),
         ('decoracao', 'Decoração', '<p class="ig-lead">Grão de papel, grade de pontos, blob atrás do mascote, sublinhado à mão, estrela do Claude e borda de pixels no rodapé. Cada uma tem lugar fixo, e nunca fica atrás de texto de leitura.</p>' + wrap(ini_tag, hero) + '<div class="ig-gap"></div>' + footer),
         ('mascote', 'Mascote', '<p class="ig-lead">O mascote em pixel sempre em largura múltipla de 18 px, para os pixels ficarem nítidos. Ele aparece onde o Claude fala, prepara ou comemora.</p><div class="ig-ms">%s</div>' % mascote),
-        ('regra', 'Regra de ouro', wrap(ini_tag, gold)),
+        ('regra', 'Regra de ouro', wrap(reg_tag, gold)),
         ('trilha', 'Trilha e nota', wrap(ini_tag, note + path)),
         ('abas', 'Abas, fluxo e passos', wrap(g1_tag, tabs + '<div class="ig-gap"></div>' + flow + '<div class="ig-gap"></div>' + passos)),
         ('prompt', 'Card de exemplo de prompt', '<p class="ig-lead">Sempre escuro, como uma mensagem pronta para usar. Os [colchetes] ficam marcados; o botão Copiar vira um check; a estrela guarda nos favoritos.</p>' + wrap(g1_tag, '<div class="pgrid">%s%s</div>' % (p1, p2))),

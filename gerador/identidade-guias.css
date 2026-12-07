@@ -356,4 +356,21 @@ ul.plain li::before{content:""; position:absolute; left:2px; top:.62em; width:7p
   .er > span::before{margin-right:6px}
 }
 
+/* ===================================================================
+   MENU FLUTUANTE DO GUIA (ponto 4): 4 itens, fundo opaco, o item da seção que está na tela fica marcado
+   No celular a linha vira 4 colunas iguais, com o texto quebrando em 2 linhas quando precisa.
+   Escolha: linha de 4 itens (e não o seletor "Ir para…") porque o leitor vê todos os destinos e o
+   marcado de uma vez, vai a cada parte com 1 toque (o seletor pede 2) e nada rola nem é cortado.
+   =================================================================== */
+.tabs.gtabs a{flex:1 1 auto; justify-content:center}
+@media (max-width:1060px){
+  .tabs.gtabs{padding:6px; overflow:visible; -webkit-mask:none; mask:none; animation:none}
+}
+@media (max-width:599px){
+  .tabs.gtabs{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:2px; padding:4px; border-radius:var(--r-md)}
+  .tabs.gtabs a{min-width:0; min-height:48px; padding:6px 2px; gap:5px; border-radius:var(--r-sm); justify-content:center; text-align:center;
+    font:500 var(--fs-xs)/1.2 var(--font-text); white-space:normal; text-wrap:balance}
+  .tabs.gtabs a svg.i{display:none}
+}
+
 }  /* fim do @media screen */

@@ -26,9 +26,11 @@
     links.forEach(function (a) { if (a.getAttribute('data-v') === view.id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     d.title = view.getAttribute('data-title') + ' · Manual de uso do Claude';
     closeMenu();
+    // faixa recolhível (Treinar): abre quando o alvo está dentro dela
+    var cd = el !== view && el.closest('details'); if (cd) cd.open = true;
     if (el === view) { if (changed) window.scrollTo(0, 0); }
     else { el.scrollIntoView(); el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit'); (function (x) { setTimeout(function () { x.classList.remove('hit'); }, 1900); })(el); }
-    if (changed && el === view) { $('.tabs a', view).forEach(function (a, n) { a.classList.toggle('cur', n === 0); }); }
+    if (changed && el === view) { $('.tabs a', view).forEach(function (a, n) { a.classList.toggle('cur', n === 0 && !a.parentNode.classList.contains('gtabs')); a.removeAttribute('aria-current'); }); }
     if (focus) {
       var t = el === view ? (changed ? view.querySelector('h1') : null) : el;
       if (t) { if (!t.hasAttribute('tabindex') && !/^(A|BUTTON|INPUT)$/.test(t.tagName)) t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); }
@@ -142,7 +144,7 @@
   // atalhos do guia: marca a parte que esta na tela
   function spy() {
     var bar = current && current.querySelector('.tabs'); if (!bar) return;
-    var tabs = $('a', bar), line = bar.getBoundingClientRect().bottom + 70, best = null, bestTop = -1e9;
+    var tabs = $('a', bar), line = Math.max(bar.getBoundingClientRect().bottom + 70, window.innerHeight * 0.35), best = null, bestTop = -1e9;
     var atEnd = window.innerHeight + window.scrollY >= d.documentElement.scrollHeight - 2;
     tabs.forEach(function (a) {
       var e = d.getElementById(a.getAttribute('href').slice(1)); if (!e) return;
@@ -153,7 +155,8 @@
         }
       }
     });
-    if (!best) best = tabs[0];
+    // no topo do guia (Como funciona, Exemplo na tela) nenhum item corresponde: fica sem marca; nas outras telas o 1º item vale
+    if (!best && !bar.classList.contains('gtabs')) best = tabs[0];
     tabs.forEach(function (a) { var on = a === best; a.classList.toggle('cur', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
     // identidade 10.2 (1): quando a barra rola (celular), centraliza a aba ativa
     if (best && best !== bar._cur) {
@@ -173,9 +176,8 @@
   }
   paintCont(); window.addEventListener('hashchange', paintCont);
 
-  // ===== busca: uma lista so, usada na barra lateral e na tela Buscar =====
+  // ===== busca: um campo so (o do topo do Inicio) e o atalho /; os dois abrem a tela Buscar =====
   var idx = [], Q = '', kind = '';
-  var inp = d.getElementById('q'), res = d.getElementById('res'), rc = d.getElementById('rc'), rall = d.getElementById('rall');
   var bq = d.getElementById('bq'), bres = d.getElementById('bres'), bcount = d.getElementById('bcount'), bempty = d.getElementById('bempty'), bstart = d.getElementById('bstart'), bkinds = d.getElementById('bkinds'), bclear = d.getElementById('bclear'), hq = d.getElementById('hq');
   var ORDER = { 'Guia': 0, 'Prompt': 1, 'Passo': 2, 'Erro comum': 3, 'Seção': 4 };
   function normCh(c) { return c.toLowerCase().normalize('NFD').charAt(0); }
@@ -223,19 +225,6 @@
   }
   function plural(n, a, b) { return n + ' ' + (n === 1 ? a : b); }
   function go(id) { if (!id) return; if (location.hash === '#' + id) show(id, true); else location.hash = '#' + id; }
-  function renderSide(r) {
-    res.innerHTML = ''; rall.hidden = true;
-    if (!r || (current && current.id === 'buscar')) { rc.textContent = ''; return; }
-    rc.textContent = r.items.length ? plural(r.items.length, 'resultado', 'resultados') : 'Nada encontrado. Tente outra palavra.';
-    r.items.slice(0, 5).forEach(function (h) {
-      var a = d.createElement('a'), s = d.createElement('small'), t = d.createElement('span');
-      a.href = '#' + h.id; s.textContent = h.kind + (h.where ? ' · ' + h.where : ''); t.appendChild(mark(h.title.length > 80 ? h.title.slice(0, 78) + '…' : h.title, r.words));
-      a.appendChild(s); a.appendChild(t);
-      a.addEventListener('click', function (e) { e.preventDefault(); go(h.id); });
-      res.appendChild(a);
-    });
-    if (r.items.length) { rall.hidden = false; rall.textContent = r.items.length > 5 ? 'Ver os ' + r.items.length + ' resultados' : 'Abrir na tela de busca'; }
-  }
   function renderPage(r) {
     bres.innerHTML = ''; bclear.hidden = !Q;
     var bmust = d.getElementById('bmust');
@@ -273,15 +262,12 @@
   }
   function setQ(v, src) {
     Q = v;
-    [inp, bq, hq].forEach(function (i) { if (i && i !== src && i.value !== v) i.value = v; });
-    var r = find(Q); renderSide(r); renderPage(r);
+    [bq, hq].forEach(function (i) { if (i && i !== src && i.value !== v) i.value = v; });
+    renderPage(find(Q));
     if (current && current.id === 'buscar') { try { history.replaceState(null, '', Q.trim() ? '#buscar?q=' + encodeURIComponent(Q.trim()) : '#buscar'); } catch (e) {} }
   }
   function openSearch(focus) { if (!current || current.id !== 'buscar') location.hash = Q.trim() ? '#buscar?q=' + encodeURIComponent(Q.trim()) : '#buscar'; if (focus) setTimeout(function () { bq.focus(); bq.setSelectionRange(bq.value.length, bq.value.length); }, 60); }
-  inp.addEventListener('input', function () { kind = ''; setQ(inp.value, inp); });
   bq.addEventListener('input', function () { kind = ''; setQ(bq.value, bq); });
-  inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); openSearch(true); } });
-  rall.addEventListener('click', function (e) { e.preventDefault(); openSearch(true); });
   bclear.addEventListener('click', function () { setQ('', null); bq.focus(); });
   d.getElementById('hs').addEventListener('submit', function (e) { e.preventDefault(); setQ(hq.value, hq); openSearch(true); });
   $('.sg').forEach(function (b) { b.addEventListener('click', function () { kind = ''; setQ(b.getAttribute('data-q'), null); bq.focus(); }); });
@@ -289,7 +275,7 @@
   d.addEventListener('keydown', function (e) {
     var t = d.activeElement, typing = t && /INPUT|TEXTAREA|SELECT/.test(t.tagName);
     if (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); openSearch(true); }
-    if (e.key === 'Escape') { if (d.body.classList.contains('open')) { closeMenu(); menuBtn.focus(); } else if (Q && (t === inp || t === bq || t === hq)) setQ('', null); }
+    if (e.key === 'Escape') { if (d.body.classList.contains('open')) { closeMenu(); menuBtn.focus(); } else if (Q && (t === bq || t === hq)) setQ('', null); }
   });
 
   // voltar ao topo
