@@ -362,8 +362,8 @@
 /* Fio de luz (tema escuro): cada card recebe data-sh = canto mais vazio (br, tr, bl, tl).
    Mede onde há texto, botão, ícone ou caixa dentro do card e escolhe o canto com menos coisa. */
 (function () {
-  var SEL = '.goal,.rule,.use,.fn,.errc,.skc,.more>a,.pstep,.rcard,.itc,.anat,.xbox,ol.tl.big,.tthumb,.qz,.mel-a,.mel-d,.hero,.sh,.skhero,.band,.pcard';
-  var Q = 46, Q2 = 120, Q3 = 260, PAD = 6, ORDER = ['br', 'tr', 'bl', 'tl'];
+  var SEL = '.hero,.band,.sh,.skhero,.gold,.mel-d,.vsb.good,.anat';
+  var Q = 30, Q2 = 120, Q3 = 260, PAD = 0, ORDER = ['br', 'tr', 'bl', 'tl'];
   function boxes(el) {
     var out = [], w = document.createTreeWalker(el, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT), n, rg = document.createRange();
     while ((n = w.nextNode())) {
@@ -432,6 +432,9 @@
     });
     /* nenhum canto livre: sem fio de luz, para não ficar em cima do conteúdo */
     el.setAttribute('data-sh', min && min[0] > 150 ? 'none' : best);
+    /* raio do canto do card, para o fio acompanhar a curva */
+    var rad = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 16;
+    el.setAttribute('data-shr', rad >= 28 ? '32' : rad >= 20 ? '24' : '16');
   }
   var t;
   function run() { clearTimeout(t); t = setTimeout(function () { document.querySelectorAll(SEL).forEach(pick); }, 80); }
