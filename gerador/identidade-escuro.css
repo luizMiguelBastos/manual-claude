@@ -164,4 +164,9 @@ html[data-theme="dark"] :is(.qz, .okc, .mel){border-color:var(--line)}
 
 /* títulos de seção: um traço coral embaixo da estrela, para marcar onde cada parte começa */
 html[data-theme="dark"] .lbl{text-decoration:underline 2px var(--coral-500); text-underline-offset:.32em; text-decoration-skip-ink:none}
+
+/* contraste: partes que vinham com cor fixa do tema claro e sumiam no escuro */
+html[data-theme="dark"] .q:not(.band .q){background:var(--surface-sunk); border-color:var(--line); color:var(--text-1)}   /* frase de prompt no meio do texto */
+html[data-theme="dark"] .bubble b{color:#9A4528}   /* "Dica do Claude": o balão é branco, então usa o coral escuro do tema claro */
+html[data-theme="dark"] ol.tl.big li span span{color:inherit}   /* palavra sem quebra (e-mail) dentro do passo */
 }
