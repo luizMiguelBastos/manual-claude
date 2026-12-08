@@ -2910,6 +2910,11 @@ ol.rules{list-style:none; margin:0; padding:0}
   .scr [data-k].hl{outline:3px solid Highlight}
 }
 
+/* "Pode colar": 4º card de "O que não colar", na tinta (escuro) para separar o que pode do que não pode */
+.rule.ok{background:var(--ink); border-color:var(--ink-3)}
+.rule.ok > span:not(.bd){color:var(--text-inv-2)}
+.rule.ok b{color:var(--text-inv-1)}
+
 /* ===== identidade-biblioteca.css ===== */
 /* identidade-biblioteca.css · "Papel e Pixel": Buscar, Exemplos de prompt e Aprender sozinho
    (design/identidade.md 8.22, 8.23, 8.36, 8.37 e 10.4). Usa os tokens e primitivos de identidade-base.css:

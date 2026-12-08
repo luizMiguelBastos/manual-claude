@@ -384,3 +384,8 @@ ol.rules{list-style:none; margin:0; padding:0}
   .skkey i{background:CanvasText}
   .scr [data-k].hl{outline:3px solid Highlight}
 }
+
+/* "Pode colar": 4º card de "O que não colar", na tinta (escuro) para separar o que pode do que não pode */
+.rule.ok{background:var(--ink); border-color:var(--ink-3)}
+.rule.ok > span:not(.bd){color:var(--text-inv-2)}
+.rule.ok b{color:var(--text-inv-1)}

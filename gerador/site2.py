@@ -419,9 +419,9 @@ V.append('<section class="view" id="inicio" data-title="Início">'
 V.append('<section class="view" id="regras" data-title="Regras de uso"><nav class="crumb"><a href="#inicio">Início</a><span>›</span><b>Regras de uso</b></nav>'
          '<div class="sh"><span class="n">%s</span><div><h1 tabindex="-1">Regras de uso</h1><p class="shs">Valem para todas as tarefas, em todos os setores.</p></div></div>%s'
          '<div class="lbl">As 4 regras</div><ol class="rules">%s</ol><p class="lead2 acc"><b>Como conferir a conta:</b> no canto de baixo da barra lateral do Claude aparecem o seu nome e “REMO”.</p>'
-         '<div class="lbl" id="nao-colar">O que não colar no Claude</div><ol class="rules">%s</ol><p class="lead2"><b>Pode colar:</b> documentos de trabalho, como pedidos, notas, planilhas, e-mails, boletos e comprovantes, mesmo que tragam o CPF ou a conta de quem pagou ou recebeu.</p>%s</section>'
+         '<div class="lbl" id="nao-colar">O que não colar no Claude</div><ol class="rules">%s<li class="rule ok">%s<span><b>Pode colar:</b> documentos de trabalho, como pedidos, notas, planilhas, e-mails, boletos e comprovantes, mesmo que tragam o CPF ou a conta de quem pagou ou recebeu.</span></li></ol>%s</section>'
          % (ico('lock', 'i shi'), gold(), ''.join('<li class="rule">%s<span><b>%s</b> %s</span></li>' % (badge(a), b, c) for a, b, c in RULES),
-            ''.join('<li class="rule">%s<span><b>%s</b> %s</span></li>' % (badge(a), b, c) for a, b, c in NAO_COLAR),
+            ''.join('<li class="rule">%s<span><b>%s</b> %s</span></li>' % (badge(a), b, c) for a, b, c in NAO_COLAR), badge('check'),
             tipc('Na dúvida, não envie. Confira de novo ou pergunte a um colega.')))
 # primeiros passos
 PREF = ('<div class="lbl" id="pp-regra">Um exemplo de regra para todo prompt</div>'
