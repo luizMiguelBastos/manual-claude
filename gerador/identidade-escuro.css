@@ -131,6 +131,7 @@ html[data-theme="dark"] :is(.say-down, .hcl > span, .passos .bubble)::before{--i
 /* 1) partes que pedem destaque: topo das telas, regra de ouro, o "Depois", o prompt bom e o molde */
 html[data-theme="dark"] :is(.hero, .band){box-shadow:var(--stamp-l)}
 html[data-theme="dark"] :is(.sh, .skhero, .gold, .mel-d, .vsb.good, .anat){box-shadow:var(--stamp-r)}
+html[data-theme="dark"] footer .ft-termo{box-shadow:var(--stamp-r)}
 
 /* 2) fio de luz: só nos cards de destaque (os mesmos que têm o laranja atrás).
    O JS marca data-sh (canto mais vazio) e data-shr (raio do canto do card). */

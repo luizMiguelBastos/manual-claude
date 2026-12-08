@@ -1700,15 +1700,42 @@ body::before{height:3px; background:var(--coral-500)}   /* barra de leitura: man
 /* ===================================================================
    8.15 RODAPÉ, VOLTAR AO TOPO E TOAST
    =================================================================== */
-footer{display:flex; align-items:center; flex-wrap:wrap; gap:var(--s-3) var(--s-4); margin-top:var(--s-10); padding:var(--s-7);
-  border:0; border-radius:var(--r-lg); background:var(--paper-2); color:var(--text-2); font:400 var(--fs-sm)/1.4 var(--font-text)}
+footer{display:flex; flex-direction:column; align-items:stretch; gap:var(--s-6); margin-top:var(--s-10); padding:var(--s-7);
+  border:0; border-radius:var(--r-lg); background:var(--paper-2); color:var(--text-2); font:400 var(--fs-sm)/1.5 var(--font-text)}
 footer::before{content:""; position:absolute; left:24px; right:24px; top:0; height:6px; transform:translateY(-50%); z-index:1;
   background:repeating-linear-gradient(90deg, var(--coral-200) 0 6px, transparent 6px 12px)}   /* borda de pixels */
+/* termo em destaque: o que a pessoa precisa fazer antes de usar */
+footer .ft-termo{display:flex; align-items:center; gap:var(--s-5); padding:var(--s-5) var(--s-6);
+  border:2px solid var(--coral-500); border-radius:var(--r-md); background:var(--surface)}
+footer .ft-tx{flex:1; min-width:0}
+footer .ft-eye{display:block; margin:0 0 4px; font:700 var(--fs-xs)/1.3 var(--font-text); color:var(--coral-700); text-transform:uppercase; letter-spacing:.06em}
+footer .ft-h{display:block; margin:0 0 6px; font:600 var(--fs-lg)/1.25 var(--font-display); color:var(--text-1)}
+footer .ft-tx p{margin:0; color:var(--text-2)}
+footer .ft-btn{flex:none; display:inline-flex; align-items:center; gap:8px; min-height:48px; padding:0 var(--s-5); border-radius:var(--r-pill);
+  background:var(--coral-500); color:var(--ink); font:700 var(--fs-base)/1 var(--font-text); text-decoration:none; white-space:nowrap}
+footer .ft-btn span{margin-left:0}
+@media (hover:hover){ footer .ft-btn:hover{background:var(--coral-600); color:#fff} }
+footer .ft-btn:focus-visible{outline:3px solid var(--focus); outline-offset:3px}
+/* resumo do termo e o que fazer em caso de incidente */
+footer .ft-row{display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:var(--s-6)}
+footer .ft-col b{display:block; margin:0 0 var(--s-2); font:600 var(--fs-sm)/1.35 var(--font-text); color:var(--text-1)}
+footer .ft-col ul{margin:0; padding:0 0 0 1.1em}
+footer .ft-col li{margin:0 0 4px}
+footer .ft-col li::marker{color:var(--coral-500)}
+footer .ft-col p{margin:0}
+/* linha de baixo: mascote, nome e versão */
+footer .ft-base{display:flex; align-items:center; flex-wrap:wrap; gap:var(--s-3); padding-top:var(--s-4); border-top:1px solid var(--line)}
 footer svg.clawd{width:var(--m-xs); height:20px; fill:var(--coral-500)}
-footer span:first-of-type{font-weight:600; color:var(--text-1)}
-footer span:last-child{margin-left:auto; padding:4px 12px; border-radius:var(--r-pill); background:var(--paper-3); color:var(--text-2); font-size:var(--fs-xs)}
+footer .ft-nome{font-weight:600; color:var(--text-1)}
+footer .ft-ver{margin-left:auto; padding:4px 12px; border-radius:var(--r-pill); background:var(--paper-3); color:var(--text-2); font-size:var(--fs-xs)}
 @media (hover:hover){ footer:hover svg.clawd{animation:pp-hop 480ms steps(4) 1} }
-@media (max-width:599px){ footer{flex-direction:column; text-align:center; padding:var(--s-6) var(--s-5)} footer span:last-child{margin-left:0} }
+@media (max-width:767px){
+  footer{padding:var(--s-6) var(--s-5)}
+  footer .ft-termo{flex-direction:column; align-items:stretch; text-align:left}
+  footer .ft-btn{justify-content:center}
+  footer .ft-row{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:599px){ footer .ft-base{justify-content:center; text-align:center} footer .ft-ver{margin-left:0} }
 
 #totop{--elev:var(--sh-3); position:fixed; right:24px; bottom:calc(24px + env(safe-area-inset-bottom)); z-index:30; width:48px; height:48px;
   border:0; border-radius:50%; background:var(--ink); color:var(--coral-300); box-shadow:var(--elev);
@@ -3601,11 +3628,6 @@ ol.rules{list-style:none; margin:0; padding:0}
   .exmini{max-width:var(--measure); margin:calc(var(--s-2) * -1) 0 var(--s-4); font:400 var(--fs-sm)/1.5 var(--font-text); color:var(--text-2)}
 }
 
-/* ===== RODAPÉ: link do termo de uso ===== */
-footer a.ftermo{display:inline-flex; align-items:center; padding:4px 12px; border:2px solid var(--coral-300); border-radius:var(--r-pill); background:var(--coral-50); color:var(--coral-700); font:600 var(--fs-xs)/1.4 var(--font-text); text-decoration:none}
-@media (hover:hover){ footer a.ftermo:hover{background:var(--coral-600); border-color:var(--coral-600); color:#fff} }
-footer a.ftermo:focus-visible{outline:3px solid var(--coral-500); outline-offset:2px}
-
 /* ===== CARD QUE DEPENDE DE OUTRO: "Use depois de" ===== */
 .pcard .pdep{margin:0 0 6px; font:500 var(--fs-xs)/1.4 var(--font-text); color:var(--text-2)}
 .pcard .pdep b{font-weight:700; color:var(--coral-700)}
@@ -3855,6 +3877,7 @@ html[data-theme="dark"] :is(.say-down, .hcl > span, .passos .bubble)::before{--i
 /* 1) partes que pedem destaque: topo das telas, regra de ouro, o "Depois", o prompt bom e o molde */
 html[data-theme="dark"] :is(.hero, .band){box-shadow:var(--stamp-l)}
 html[data-theme="dark"] :is(.sh, .skhero, .gold, .mel-d, .vsb.good, .anat){box-shadow:var(--stamp-r)}
+html[data-theme="dark"] footer .ft-termo{box-shadow:var(--stamp-r)}
 
 /* 2) fio de luz: só nos cards de destaque (os mesmos que têm o laranja atrás).
    O JS marca data-sh (canto mais vazio) e data-shr (raio do canto do card). */
