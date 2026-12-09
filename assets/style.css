@@ -3828,7 +3828,6 @@ html[data-theme="dark"] #prompts .filt{background:rgb(27 26 23 / .92)}
 /* ícone do guia sobre superfície escura: a cor média do guia (a escura some no carvão) */
 html[data-theme="dark"] .band > .bd,
 html[data-theme="dark"] .gcard{color:var(--g-mid)}
-html[data-theme="dark"] .band .gnum{opacity:.45}
 
 /* blocos coloridos das 4 partes: fundo claro, ícone escuro */
 html[data-theme="dark"] .akb{color:var(--ink)}
@@ -3848,77 +3847,12 @@ html[data-theme="dark"] .nav .thm .t-dark{display:inline-flex; align-items:cente
 .nav .thm .t-light{display:inline-flex; align-items:center; gap:8px}
 @media print{ .nav .thm{display:none} }
 
-/* ===== DECORAÇÃO CORAL DO TEMA ESCURO =====
-   1) Card laranja atrás: o card principal fica por cima e só a ponta de baixo do laranja aparece.
-   2) Fio de luz colado na curva do canto, só nos cards de destaque.
-   3) Separadores laranja curtos entre título e subtítulo e entre ícone e título. */
+/* ===== SÓ COR =====
+   O tema escuro é uma cópia do claro: mesmas formas, sombras, bordas e enfeites.
+   Aqui ficam só as cores que vinham fixas do tema claro (fora dos tokens) e sumiam no escuro. */
 @media screen{
-html[data-theme="dark"]{
-  --stamp-r: 5px 5px 0 var(--coral-500);    /* laranja atrás, aparece embaixo à direita */
-  --stamp-l: -5px 5px 0 var(--coral-500);   /* laranja atrás, aparece embaixo à esquerda */
-  /* fio de luz: traço cinza (branco bem transparente) colado na curva do canto do card,
-     com um fiozinho branco na borda de fora. Um desenho por canto e por raio de card (16, 24, 32). */
-  --sh-br-16: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2029%2029'%20fill='none'%20stroke-linecap='round'%3E%3Cg%3E%3Cpath%20d='M24%203V13A11%2011%200%200%201%2013%2024H3'%20stroke='%23FFFFFF'%20stroke-opacity='.34'%20stroke-width='4'/%3E%3Cpath%20d='M25.4%203V13A12.4%2012.4%200%200%201%2013%2025.4H3'%20stroke='%23FFFFFF'%20stroke-opacity='.9'%20stroke-width='1.2'/%3E%3C/g%3E%3C/svg%3E");
-  --sh-bl-16: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2029%2029'%20fill='none'%20stroke-linecap='round'%3E%3Cg%20transform='translate%2829%200%29%20scale%28-1%201%29'%3E%3Cpath%20d='M24%203V13A11%2011%200%200%201%2013%2024H3'%20stroke='%23FFFFFF'%20stroke-opacity='.34'%20stroke-width='4'/%3E%3Cpath%20d='M25.4%203V13A12.4%2012.4%200%200%201%2013%2025.4H3'%20stroke='%23FFFFFF'%20stroke-opacity='.9'%20stroke-width='1.2'/%3E%3C/g%3E%3C/svg%3E");
-  --sh-tr-16: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2029%2029'%20fill='none'%20stroke-linecap='round'%3E%3Cg%20transform='translate%280%2029%29%20scale%281%20-1%29'%3E%3Cpath%20d='M24%203V13A11%2011%200%200%201%2013%2024H3'%20stroke='%23FFFFFF'%20stroke-opacity='.34'%20stroke-width='4'/%3E%3Cpath%20d='M25.4%203V13A12.4%2012.4%200%200%201%2013%2025.4H3'%20stroke='%23FFFFFF'%20stroke-opacity='.9'%20stroke-width='1.2'/%3E%3C/g%3E%3C/svg%3E");
-  --sh-tl-16: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2029%2029'%20fill='none'%20stroke-linecap='round'%3E%3Cg%20transform='translate%2829%2029%29%20scale%28-1%20-1%29'%3E%3Cpath%20d='M24%203V13A11%2011%200%200%201%2013%2024H3'%20stroke='%23FFFFFF'%20stroke-opacity='.34'%20stroke-width='4'/%3E%3Cpath%20d='M25.4%203V13A12.4%2012.4%200%200%201%2013%2025.4H3'%20stroke='%23FFFFFF'%20stroke-opacity='.9'%20stroke-width='1.2'/%3E%3C/g%3E%3C/svg%3E");
-  --sh-br-24: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2037%2037'%20fill='none'%20stroke-linecap='round'%3E%3Cg%3E%3Cpath%20d='M32%203V13A19%2019%200%200%201%2013%2032H3'%20stroke='%23FFFFFF'%20stroke-opacity='.34'%20stroke-width='4'/%3E%3Cpath%20d='M33.4%203V13A20.4%2020.4%200%200%201%2013%2033.4H3'%20stroke='%23FFFFFF'%20stroke-opacity='.9'%20stroke-width='1.2'/%3E%3C/g%3E%3C/svg%3E");
-  --sh-bl-24: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2037%2037'%20fill='none'%20stroke-linecap='round'%3E%3Cg%20transform='translate%2837%200%29%20scale%28-1%201%29'%3E%3Cpath%20d='M32%203V13A19%2019%200%200%201%2013%2032H3'%20stroke='%23FFFFFF'%20stroke-opacity='.34'%20stroke-width='4'/%3E%3Cpath%20d='M33.4%203V13A20.4%2020.4%200%200%201%2013%2033.4H3'%20stroke='%23FFFFFF'%20stroke-opacity='.9'%20stroke-width='1.2'/%3E%3C/g%3E%3C/svg%3E");
-  --sh-tr-24: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2037%2037'%20fill='none'%20stroke-linecap='round'%3E%3Cg%20transform='translate%280%2037%29%20scale%281%20-1%29'%3E%3Cpath%20d='M32%203V13A19%2019%200%200%201%2013%2032H3'%20stroke='%23FFFFFF'%20stroke-opacity='.34'%20stroke-width='4'/%3E%3Cpath%20d='M33.4%203V13A20.4%2020.4%200%200%201%2013%2033.4H3'%20stroke='%23FFFFFF'%20stroke-opacity='.9'%20stroke-width='1.2'/%3E%3C/g%3E%3C/svg%3E");
-  --sh-tl-24: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2037%2037'%20fill='none'%20stroke-linecap='round'%3E%3Cg%20transform='translate%2837%2037%29%20scale%28-1%20-1%29'%3E%3Cpath%20d='M32%203V13A19%2019%200%200%201%2013%2032H3'%20stroke='%23FFFFFF'%20stroke-opacity='.34'%20stroke-width='4'/%3E%3Cpath%20d='M33.4%203V13A20.4%2020.4%200%200%201%2013%2033.4H3'%20stroke='%23FFFFFF'%20stroke-opacity='.9'%20stroke-width='1.2'/%3E%3C/g%3E%3C/svg%3E");
-  --sh-br-32: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2045%2045'%20fill='none'%20stroke-linecap='round'%3E%3Cg%3E%3Cpath%20d='M40%203V13A27%2027%200%200%201%2013%2040H3'%20stroke='%23FFFFFF'%20stroke-opacity='.34'%20stroke-width='4'/%3E%3Cpath%20d='M41.4%203V13A28.4%2028.4%200%200%201%2013%2041.4H3'%20stroke='%23FFFFFF'%20stroke-opacity='.9'%20stroke-width='1.2'/%3E%3C/g%3E%3C/svg%3E");
-  --sh-bl-32: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2045%2045'%20fill='none'%20stroke-linecap='round'%3E%3Cg%20transform='translate%2845%200%29%20scale%28-1%201%29'%3E%3Cpath%20d='M40%203V13A27%2027%200%200%201%2013%2040H3'%20stroke='%23FFFFFF'%20stroke-opacity='.34'%20stroke-width='4'/%3E%3Cpath%20d='M41.4%203V13A28.4%2028.4%200%200%201%2013%2041.4H3'%20stroke='%23FFFFFF'%20stroke-opacity='.9'%20stroke-width='1.2'/%3E%3C/g%3E%3C/svg%3E");
-  --sh-tr-32: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2045%2045'%20fill='none'%20stroke-linecap='round'%3E%3Cg%20transform='translate%280%2045%29%20scale%281%20-1%29'%3E%3Cpath%20d='M40%203V13A27%2027%200%200%201%2013%2040H3'%20stroke='%23FFFFFF'%20stroke-opacity='.34'%20stroke-width='4'/%3E%3Cpath%20d='M41.4%203V13A28.4%2028.4%200%200%201%2013%2041.4H3'%20stroke='%23FFFFFF'%20stroke-opacity='.9'%20stroke-width='1.2'/%3E%3C/g%3E%3C/svg%3E");
-  --sh-tl-32: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2045%2045'%20fill='none'%20stroke-linecap='round'%3E%3Cg%20transform='translate%2845%2045%29%20scale%28-1%20-1%29'%3E%3Cpath%20d='M40%203V13A27%2027%200%200%201%2013%2040H3'%20stroke='%23FFFFFF'%20stroke-opacity='.34'%20stroke-width='4'/%3E%3Cpath%20d='M41.4%203V13A28.4%2028.4%200%200%201%2013%2041.4H3'%20stroke='%23FFFFFF'%20stroke-opacity='.9'%20stroke-width='1.2'/%3E%3C/g%3E%3C/svg%3E");
-}
-
-/* 1) falas do Claude: balão branco, rabicho branco e laranja atrás */
-html[data-theme="dark"] :is(.bubble, .hcl > span, .ttb, .tsay, .empty p, #tour .tsay){
-  --surface:#FFFFFF; --ink-fg:#141413; --text-1:#141413; --text-2:#3D3A35; color:#141413;
-  box-shadow:var(--stamp-r)}
-html[data-theme="dark"] :is(.bubble, .hcl > span, .ttb, .tsay, .empty p, #tour .tsay)::before{--ink-fg:#FFFFFF}
-html[data-theme="dark"] :is(.say-down, .hcl > span, .passos .bubble)::before{--ink-fg:#FFFFFF}
-
-/* 1) partes que pedem destaque: topo das telas, regra de ouro, o "Depois", o prompt bom e o molde */
-html[data-theme="dark"] :is(.hero, .band){box-shadow:var(--stamp-l)}
-html[data-theme="dark"] :is(.sh, .skhero, .gold, .mel-d, .vsb.good, .anat){box-shadow:var(--stamp-r)}
-html[data-theme="dark"] footer .ft-termo{box-shadow:var(--stamp-r)}
-
-/* 2) fio de luz: só nos cards de destaque (os mesmos que têm o laranja atrás).
-   O JS marca data-sh (canto mais vazio) e data-shr (raio do canto do card). */
-html[data-theme="dark"] :is(.hero, .band, .sh, .skhero, .gold, .mel-d, .vsb.good, .anat){
-  background-image:var(--sh, none); background-position:var(--shp, 0 0); background-size:var(--shs, 0) var(--shs, 0); background-repeat:no-repeat}
-html[data-theme="dark"] [data-sh="br"][data-shr="16"]{--sh:var(--sh-br-16); --shp:right 0 bottom 0; --shs:29px}
-html[data-theme="dark"] [data-sh="bl"][data-shr="16"]{--sh:var(--sh-bl-16); --shp:left 0 bottom 0; --shs:29px}
-html[data-theme="dark"] [data-sh="tr"][data-shr="16"]{--sh:var(--sh-tr-16); --shp:right 0 top 0; --shs:29px}
-html[data-theme="dark"] [data-sh="tl"][data-shr="16"]{--sh:var(--sh-tl-16); --shp:left 0 top 0; --shs:29px}
-html[data-theme="dark"] [data-sh="br"][data-shr="24"]{--sh:var(--sh-br-24); --shp:right 0 bottom 0; --shs:37px}
-html[data-theme="dark"] [data-sh="bl"][data-shr="24"]{--sh:var(--sh-bl-24); --shp:left 0 bottom 0; --shs:37px}
-html[data-theme="dark"] [data-sh="tr"][data-shr="24"]{--sh:var(--sh-tr-24); --shp:right 0 top 0; --shs:37px}
-html[data-theme="dark"] [data-sh="tl"][data-shr="24"]{--sh:var(--sh-tl-24); --shp:left 0 top 0; --shs:37px}
-html[data-theme="dark"] [data-sh="br"][data-shr="32"]{--sh:var(--sh-br-32); --shp:right 0 bottom 0; --shs:45px}
-html[data-theme="dark"] [data-sh="bl"][data-shr="32"]{--sh:var(--sh-bl-32); --shp:left 0 bottom 0; --shs:45px}
-html[data-theme="dark"] [data-sh="tr"][data-shr="32"]{--sh:var(--sh-tr-32); --shp:right 0 top 0; --shs:45px}
-html[data-theme="dark"] [data-sh="tl"][data-shr="32"]{--sh:var(--sh-tl-32); --shp:left 0 top 0; --shs:45px}
-html[data-theme="dark"] [data-sh="none"]{--sh:none}
-
-/* 3) separadores laranja: traço curto entre título e subtítulo (topo das telas)
-   e entre ícone e título (cards com ícone em cima) */
-html[data-theme="dark"] :is(.hero h1, .sh h1, .skhero h1, .band h1.name){
-  padding-bottom:14px; background:linear-gradient(var(--coral-500), var(--coral-500)) left bottom / 40px 3px no-repeat}
-html[data-theme="dark"] :is(.goal b, .more > a b, .skc > b, .fn .fs){
-  padding-top:10px; background:linear-gradient(var(--coral-500), var(--coral-500)) left top / 22px 2px no-repeat}
-html[data-theme="dark"] .akey{border-top-color:var(--coral-500)}
-
-/* "Qual prompt é melhor?", "Como conferir" e "Antes/Depois": sem contorno branco, só a linha discreta dos outros cards */
-html[data-theme="dark"] :is(.qz, .okc, .mel){border-color:var(--line)}
-
-/* títulos de seção: um traço coral embaixo da estrela, para marcar onde cada parte começa */
-html[data-theme="dark"] .lbl{text-decoration:underline 2px var(--coral-500); text-underline-offset:.32em; text-decoration-skip-ink:none}
-
-/* contraste: partes que vinham com cor fixa do tema claro e sumiam no escuro */
 html[data-theme="dark"] .q:not(.band .q){background:var(--surface-sunk); border-color:var(--line); color:var(--text-1)}   /* frase de prompt no meio do texto */
-html[data-theme="dark"] .bubble b{color:#9A4528}   /* "Dica do Claude": o balão é branco, então usa o coral escuro do tema claro */
 html[data-theme="dark"] ol.tl.big li span span{color:inherit}   /* palavra sem quebra (e-mail) dentro do passo */
+html[data-theme="dark"] :is(.flow .fn:last-child, .pstep:last-child, .itc:nth-child(4)){border-color:var(--ink)}   /* card de tinta: no claro a borda some no fundo preto; aqui também */
 }
 
